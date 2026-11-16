@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #1E40AF;
+  --color-secondary: #0D9488;
+  --color-bg-dark: #0F172A;
+  --color-bg-light: #1E293B;
+  --color-text-light: #F1F5F9;
+  --color-text-dark: #0F172A;
+  --color-border: #334155;
+  --color-error: #EF4444;
+  --color-success: #10B981;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  --transition-quick: 150ms ease-out;
+  --transition-base: 200ms ease-out;
+  --transition-slow: 300ms ease-out;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans;
+  }
+
+  h1 {
+    @apply text-4xl font-bold leading-tight;
+  }
+
+  h2 {
+    @apply text-3xl font-bold leading-tight;
+  }
+
+  h3 {
+    @apply text-2xl font-semibold leading-tight;
+  }
+
+  h4 {
+    @apply text-xl font-semibold leading-tight;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  button {
+    @apply transition-all duration-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-blue-800 text-slate-100 rounded-md font-medium hover:bg-blue-900 active:bg-blue-950 disabled:bg-slate-700 disabled:text-slate-500 transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-slate-600 text-slate-100 rounded-md font-medium hover:bg-slate-800 hover:border-blue-800 active:bg-slate-700 transition-colors duration-200;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 text-blue-800 rounded-md font-medium hover:bg-slate-900 active:bg-slate-800 transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-lg p-6 shadow-md hover:border-slate-700 hover:shadow-lg transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-md text-slate-100 placeholder-slate-500 focus:border-blue-800 focus:ring-2 focus:ring-blue-800/20 focus:ring-offset-0 transition-colors duration-200;
+  }
+
+  .container-base {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "amazon-ev-chargers",
+    "title": "Amazon EV Chargers Hyper Scaling",
+    "subtitle": "Custom Revit Solution for Data Center Infrastructure",
+    "company": "Amazon / AWS",
+    "date": "2026-05",
+    "challenge": "Amazon's data center hyper-scaling initiative required designing and placing EV chargers at scale. The manual process was time-consuming and error-prone.",
+    "solution": "Developed a custom Revit add-in that automates the design process end-to-end within Revit.",
+    "outcome": "Automation reduced design time by 80%, enabled scaling to 100+ locations.",
+    "impact": "80% time reduction, 100+ locations, Phase 1 of ongoing engagement",
+    "technologies": ["Revit API", "C#", ".NET Framework", "Revit Add-in Development"],
+    "highlights": [
+      "Automated parking lot design and charger placement",
+      "Integrated circuiting calculations",
+      "Auto-generated annotated sheets",
+      "Phase 1 of ongoing multi-year engagement"
+    ]
+  },
+  {
+    "id": "spx-flow-cpo",
+    "title": "E-Sales CPQ: PoC to Production",
+    "subtitle": "APS-Powered 3D Model Configurator",
+    "company": "SPX Flow",
+    "date": "2023-09",
+    "challenge": "SPX Flow lacked a modern, scalable way for distributors to configure products and generate quotes.",
+    "solution": "Architected and delivered a web-based 3D configurator powered by Autodesk APS.",
+    "outcome": "Solution deployed to production, adopted by distributors for streamlined configuration.",
+    "impact": "Real-time quote generation, multiple distributor adoption",
+    "technologies": ["Autodesk APS", "3D Viewer", "JavaScript/React", "Node.js"],
+    "highlights": [
+      "3D model configurator interface",
+      "Real-time pricing integration",
+      "ERP system connectivity",
+      "Multi-distributor support"
+    ]
+  },
+  {
+    "id": "asc-tools-revit",
+    "title": "ASC Tools for Revit",
+    "subtitle": "In-House BIM Content & Workflow Acceleration",
+    "company": "ASC Engineered Solutions",
+    "date": "2018-2022",
+    "challenge": "Design teams spent significant time on repetitive BIM tasks without standardization.",
+    "solution": "Created a suite of custom Revit add-ins and tools to automate workflows and enforce standards.",
+    "outcome": "Improved design efficiency by 40%, established ASC as a BIM solutions provider.",
+    "impact": "40% efficiency gain, new product line, revenue stream",
+    "technologies": ["Revit API", "C#", ".NET", "BIM Standards"],
+    "highlights": [
+      "Custom Revit add-ins for automation",
+      "BIM content libraries and standards",
+      "Training and support programs",
+      "Continuous product improvements"
+    ]
+  }
+]
