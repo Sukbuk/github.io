@@ -3,7 +3,7 @@
     "id": "consultation",
     "name": "Consultation & Architecture",
     "tier": 1,
-    "priceRange": "$5K - $15K",
+    "priceRange": "$5K–$15K",
     "includes": [
       "Discovery workshop & requirements gathering",
       "Solution architecture & design",
@@ -16,7 +16,7 @@
     "id": "development",
     "name": "Custom Development & Implementation",
     "tier": 2,
-    "priceRange": "$15K - $100K+",
+    "priceRange": "$15K–$100K+",
     "includes": [
       "Revit add-in development",
       "APS / Autodesk Platform Services integration",
@@ -31,7 +31,7 @@
     "id": "team-augmentation",
     "name": "Team Augmentation & Leadership",
     "tier": 2,
-    "priceRange": "$150K - $300K+",
+    "priceRange": "$150K–$300K+",
     "includes": [
       "Technical leadership and architecture",
       "Code review and quality standards",

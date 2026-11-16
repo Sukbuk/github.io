@@ -1,81 +1,136 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from './Button';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
+import { cx } from '../lib/cx';
+import { Icon } from './Icon';
 
-const Navigation: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const NAV = [
+  { label: 'Home', to: '/' },
+  { label: 'Resume', to: '/resume' },
+  { label: 'Services', to: '/services' },
+  { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const iconButton =
+  'inline-flex size-11 items-center justify-center rounded-sm text-ink transition-[background-color,box-shadow] duration-300 ease-standard hover:bg-panel-alt hover:shadow-halo-hover active:shadow-halo-press';
+
+export default function Navigation() {
+  const [open, setOpen] = useState(false);
   const { isDark, toggleTheme } = useTheme();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const navItems = [
-    { label: 'Home', path: '/' },
-    { label: 'Resume', path: '/resume' },
-    { label: 'Services', path: '/services' },
-    { label: 'Portfolio', path: '/portfolio' },
-    { label: 'Contact', path: '/contact' },
-  ];
+  // Disclosure behaviour: Escape closes and returns focus to the trigger; so does a click outside.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointer = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onPointer);
+    };
+  }, [open]);
 
   return (
-    <nav className="sticky top-0 z-50 bg-slate-950 border-b border-slate-800">
-      <div className="container-base flex justify-between items-center h-16">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">
-            SUKO
-          </div>
+    <header ref={headerRef} className="sticky top-0 z-40 bg-panel shadow-bar print:hidden">
+      <div className="container-base flex h-14 items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5 rounded-sm font-semibold tracking-tight text-ink no-underline">
+          <span aria-hidden className="size-2.5 rounded-xs bg-accent" />
+          Suko Sulaimon
         </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className="text-slate-300 hover:text-blue-400 transition-colors duration-200 text-sm font-medium"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        <nav aria-label="Primary" className="hidden h-full md:block">
+          <ul className="flex h-full items-center gap-8">
+            {NAV.map((item) => (
+              <li key={item.to} className="h-full">
+                <NavLink
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    cx(
+                      'group relative flex h-full items-center rounded-sm text-sm no-underline transition-colors duration-300 ease-standard',
+                      isActive ? 'font-bold text-ink' : 'text-ink-muted hover:text-ink',
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {/* Zero-height bold ghost: reserves bold width so the active link never shifts its neighbours. */}
+                      <span
+                        data-label={item.label}
+                        className="block before:invisible before:block before:h-0 before:overflow-hidden before:font-bold before:content-[attr(data-label)]"
+                      >
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden
+                        className={cx(
+                          'absolute inset-x-0 bottom-0 block transition-[height] duration-300 ease-standard',
+                          isActive ? 'h-0.5 bg-accent' : 'h-0 bg-rule-strong group-hover:h-0.5',
+                        )}
+                      />
+                    </>
+                  )}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {/* Theme Toggle & Mobile Menu */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={toggleTheme}
-            className="p-2 hover:bg-slate-800 rounded-md transition-colors"
-            aria-label="Toggle theme"
+            className={iconButton}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
           >
-            {isDark ? '☀️' : '🌙'}
+            <Icon name={isDark ? 'sun' : 'moon'} size={24} />
           </button>
-
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 hover:bg-slate-800 rounded-md"
-            aria-label="Toggle menu"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className={cx(iconButton, 'md:hidden')}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
           >
-            <span className="text-2xl">{isOpen ? '✕' : '☰'}</span>
+            <Icon name={open ? 'x' : 'menu'} size={24} />
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-slate-900 border-t border-slate-800 py-4">
-          <div className="container-base flex flex-col gap-3">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className="text-slate-300 hover:text-blue-400 transition-colors py-2 font-medium"
-                onClick={() => setIsOpen(false)}
+      <nav id="mobile-nav" aria-label="Primary mobile" hidden={!open} className="border-t border-rule bg-panel md:hidden">
+        <ul className="container-base py-2">
+          {NAV.map((item) => (
+            <li key={item.to}>
+              <NavLink
+                to={item.to}
+                end={item.to === '/'}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  cx(
+                    'flex min-h-11 items-center border-l-2 pl-3 no-underline',
+                    isActive ? 'border-accent font-semibold text-ink' : 'border-transparent text-ink-muted hover:text-ink',
+                  )
+                }
               >
                 {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
-};
-
-export default Navigation;
+}

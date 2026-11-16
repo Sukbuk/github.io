@@ -100,3 +100,16 @@ docs/plan/
 
 **Result**: Complete, production-ready static website showcasing professional expertise, fully deployable to GitHub.io with room for expansion. All infrastructure in place for continuous deployment via GitHub Actions.
 
+---
+
+## UI/UX rebuild (feat/ui-updates)
+
+**Date**: 2026-11-15
+
+**Prompt**:
+
+> /ui-ux-pro-max /ui-skills /ui-ux-designer Analyze the project and reference projects. Plan to implement a new and improved UI/UX. reference the @docs/project-references/aps-configurator-inventor for design tokens and color pallet. be creative and make this UI innovative and attractive
+
+**Follow-up**: approved the plan ("approved start implmentation") after choosing a dark-first dual theme and a configurator-style hero with bill-of-materials project rows.
+
+**Result**: tokens adapted from the reference, light and dark themes, configurator-driven portfolio, rebuilt shell and pages. See `docs/tasks/todo.md` section 9.

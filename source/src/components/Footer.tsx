@@ -1,104 +1,69 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import professional from '../data/professional.json';
+import { Button } from './Button';
+import { Icon } from './Icon';
 
-const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+const YEAR = new Date().getFullYear();
+const NAV = [
+  { label: 'Home', to: '/' },
+  { label: 'Resume', to: '/resume' },
+  { label: 'Services', to: '/services' },
+  { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Contact', to: '/contact' },
+];
+const tel = professional.phone.replace(/[^\d+]/g, '');
+const linkClass = 'inline-flex min-h-8 items-center gap-2 rounded-sm text-ink-muted no-underline transition-colors duration-300 ease-standard hover:text-ink';
 
+export default function Footer() {
   return (
-    <footer className="bg-slate-900 border-t border-slate-800 py-12">
-      <div className="container-base">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
+    <footer className="border-t border-rule bg-panel print:hidden">
+      <div className="container-base py-12">
+        <div className="grid gap-10 md:grid-cols-4">
           <div>
-            <h3 className="text-lg font-bold mb-2">Suko Sulaimon</h3>
-            <p className="text-slate-400 text-sm">
-              Senior Technical Consultant specializing in enterprise software solutions.
+            <p className="flex items-center gap-2.5 font-semibold text-ink">
+              <span aria-hidden className="size-2.5 rounded-xs bg-accent" />
+              {professional.name}
             </p>
+            <p className="mt-3 text-sm text-ink-muted">{professional.title}. {professional.tagline}</p>
           </div>
 
-          {/* Navigation */}
+          <nav aria-label="Footer">
+            <h2 className="spec-label">Navigate</h2>
+            <ul className="mt-3 space-y-1 text-sm">
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <Link to={n.to} className={linkClass}>{n.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div>
-            <h4 className="font-semibold mb-4">Navigate</h4>
-            <ul className="space-y-2 text-sm">
+            <h2 className="spec-label">Contact</h2>
+            <ul className="mt-3 space-y-1 text-sm">
+              <li><a href={`mailto:${professional.email}`} className={linkClass}><Icon name="mail" />Email</a></li>
+              <li><a href={`tel:${tel}`} className={linkClass}><Icon name="phone" />{professional.phone}</a></li>
               <li>
-                <Link to="/" className="text-slate-400 hover:text-blue-400 transition-colors">
-                  Home
-                </Link>
+                <a href={professional.social.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <Icon name="linkedin" />LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </li>
-              <li>
-                <Link to="/resume" className="text-slate-400 hover:text-blue-400 transition-colors">
-                  Resume
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-slate-400 hover:text-blue-400 transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/portfolio" className="text-slate-400 hover:text-blue-400 transition-colors">
-                  Portfolio
-                </Link>
-              </li>
+              <li><span className={`${linkClass} cursor-default hover:text-ink-muted`}><Icon name="map-pin" />{professional.location}</span></li>
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href="mailto:SukoSulaimon@gmail.com"
-                  className="text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+14019190063"
-                  className="text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  +1 (401) 919-0063
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/SukoSulaimon"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-blue-400 transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* CTA */}
-          <div>
-            <h4 className="font-semibold mb-4">Ready to Build?</h4>
-            <p className="text-sm text-slate-400 mb-4">
-              Let's discuss your next project.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-block px-4 py-2 bg-blue-800 text-white rounded-md text-sm font-medium hover:bg-blue-900 transition-colors"
-            >
-              Get in Touch
-            </Link>
+            <h2 className="spec-label">Next step</h2>
+            <p className="mt-3 text-sm text-ink-muted">Have a project in mind? Let's scope it.</p>
+            <Button to="/contact" size="sm" iconRight="arrow-right" className="mt-4">Get in touch</Button>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
-          <p>&copy; {currentYear} Suko Sulaimon. All rights reserved.</p>
-          <p>Crafted with React, TypeScript & Tailwind CSS</p>
+        <div className="mt-10 flex flex-col gap-2 border-t border-rule pt-6 text-sm text-ink-muted sm:flex-row sm:justify-between">
+          <p>&copy; {YEAR} {professional.name}. All rights reserved.</p>
+          <p className="font-mono text-xs">REV. {YEAR} · SF, CA</p>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

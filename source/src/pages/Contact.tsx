@@ -1,214 +1,138 @@
-import React, { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
+import { Field } from '../components/Field';
+import { Icon } from '../components/Icon';
+import { Panel } from '../components/Panel';
+import { SpecList, SpecRow } from '../components/SpecRow';
 import professional from '../data/professional.json';
 
-const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
+type Values = { name: string; email: string; company: string; message: string };
+type Errors = Partial<Record<keyof Values, string>>;
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+const EMPTY: Values = { name: '', email: '', company: '', message: '' };
+const FIELD_ORDER: Array<keyof Values> = ['name', 'email', 'company', 'message'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(v: Values): Errors {
+  const e: Errors = {};
+  if (!v.name.trim()) e.name = 'Enter your name.';
+  if (!v.email.trim()) e.email = 'Enter your email address.';
+  else if (!EMAIL_RE.test(v.email.trim())) e.email = 'Enter an email address like name@company.com.';
+  if (!v.message.trim()) e.message = 'Tell me a little about your initiative.';
+  return e;
+}
+
+const tel = professional.phone.replace(/[^\d+]/g, '');
+
+export default function Contact() {
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const [composed, setComposed] = useState(false);
+
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setValues((p) => ({ ...p, [name]: value }));
+    // Clear a field's error as soon as the user starts correcting it.
+    if (errors[name as keyof Values]) setErrors((p) => ({ ...p, [name]: undefined }));
+    setComposed(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    
-    // Simulate form submission
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    
-    setTimeout(() => {
-      setFormData({ name: '', email: '', company: '', message: '' });
-      setSubmitted(false);
-    }, 3000);
+    const found = validate(values);
+    setErrors(found);
+    const first = FIELD_ORDER.find((k) => found[k]);
+    if (first) {
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
+    // There is no form backend yet, so this opens the visitor's email client with the message prefilled.
+    const subject = `Enquiry from ${values.name.trim()}${values.company.trim() ? `, ${values.company.trim()}` : ''}`;
+    const body = `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`;
+    window.location.href = `mailto:${professional.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setComposed(true);
   };
 
   return (
-    <div>
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-teal-900/20 to-slate-950">
-        <div className="container-base">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Ready to discuss your initiative? Let's connect.
-          </p>
+    <>
+      <section className="relative overflow-hidden border-b border-rule">
+        <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
+        <div className="container-base relative py-16 md:py-20">
+          <p className="spec-label mb-3">Contact</p>
+          <h1>Get in touch</h1>
+          <p className="mt-4 max-w-2xl text-lg text-ink-muted">Ready to discuss your initiative? Let's connect.</p>
         </div>
       </section>
 
-      <div className="container-base py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div>
-            <h2 className="text-2xl font-bold mb-8">Send a Message</h2>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="Your name"
-                />
-              </div>
+      <div className="container-base grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14">
+        <section aria-labelledby="form-heading">
+          <h2 id="form-heading" className="mb-8 text-2xl">Send a message</h2>
+          <form onSubmit={onSubmit} noValidate className="space-y-6">
+            <Field id="contact-name" name="name" label="Name" required autoComplete="name" value={values.name} onChange={onChange} error={errors.name} />
+            <Field id="contact-email" name="email" type="email" label="Email" required autoComplete="email" value={values.email} onChange={onChange} error={errors.email} />
+            <Field id="contact-company" name="company" label="Company" autoComplete="organization" value={values.company} onChange={onChange} />
+            <Field
+              id="contact-message"
+              name="message"
+              multiline
+              label="Message"
+              required
+              hint="What are you trying to achieve, and by when?"
+              value={values.message}
+              onChange={onChange}
+              error={errors.message}
+            />
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="your@email.com"
-                />
-              </div>
+            <Button type="submit" size="lg" icon="mail" className="w-full sm:w-auto">
+              Compose email
+            </Button>
 
-              <div>
-                <label htmlFor="company" className="block text-sm font-medium text-slate-300 mb-2">
-                  Company
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  className="input-field"
-                  placeholder="Your company"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="input-field resize-none"
-                  placeholder="Tell me about your initiative..."
-                />
-              </div>
-
-              {submitted ? (
-                <div className="p-4 bg-green-900/20 border border-green-700 rounded-lg text-green-300">
-                  ✓ Thank you! I'll be in touch soon.
-                </div>
-              ) : (
-                <Button variant="primary" size="lg" type="submit" className="w-full">
-                  Send Message
-                </Button>
-              )}
-            </form>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <Card>
-              <h3 className="text-xl font-bold mb-4">Direct Contact</h3>
-              
-              <div className="space-y-4">
-                <div>
-                  <p className="text-sm text-slate-400 mb-1">Email</p>
-                  <a
-                    href={`mailto:${professional.email}`}
-                    className="text-lg font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-                  >
-                    {professional.email}
-                  </a>
-                </div>
-
-                <div className="border-t border-slate-700 pt-4">
-                  <p className="text-sm text-slate-400 mb-1">Phone</p>
-                  <a
-                    href={`tel:${professional.phone.replace(/[^\d]/g, '')}`}
-                    className="text-lg font-semibold text-teal-400 hover:text-teal-300 transition-colors"
-                  >
-                    {professional.phone}
-                  </a>
-                </div>
-
-                <div className="border-t border-slate-700 pt-4">
-                  <p className="text-sm text-slate-400 mb-1">Location</p>
-                  <p className="text-lg font-semibold">
-                    {professional.location} {professional.remote && '(Remote)'}
-                  </p>
-                </div>
-              </div>
-            </Card>
-
-            <Card>
-              <h3 className="text-xl font-bold mb-4">Connect Online</h3>
-              <div className="space-y-3">
-                <a
-                  href={professional.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 hover:bg-slate-800 rounded transition-colors"
-                >
-                  <span className="text-2xl">in</span>
-                  <div>
-                    <p className="font-semibold text-blue-400">LinkedIn</p>
-                    <p className="text-xs text-slate-400">Connect and follow</p>
-                  </div>
-                </a>
-              </div>
-            </Card>
-
-            <Card>
-              <h3 className="text-xl font-bold mb-4">Response Time</h3>
-              <p className="text-slate-300">
-                I typically respond to inquiries within <span className="font-semibold text-teal-400">24 hours</span>.
-              </p>
-            </Card>
-          </div>
-        </div>
-
-        {/* Availability */}
-        <section className="mt-16 bg-blue-900/20 border border-blue-800 rounded-lg p-8">
-          <h2 className="text-2xl font-bold mb-4">Availability</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <p className="text-sm text-slate-400 mb-2">Current Status</p>
-              <p className="text-lg font-semibold text-teal-400">Available for Engagements</p>
-            </div>
-            <div>
-              <p className="text-sm text-slate-400 mb-2">Engagement Types</p>
-              <ul className="space-y-1 text-slate-300">
-                <li>• Full-time engagements</li>
-                <li>• Part-time / advisory roles</li>
-                <li>• Project-based work</li>
-              </ul>
-            </div>
-          </div>
+            <p role="status" className="text-sm text-ink-muted">
+              {composed
+                ? `Your email app should open with the message ready to send. If it doesn't, write to ${professional.email}.`
+                : 'This opens your email app with the message prefilled.'}
+            </p>
+          </form>
         </section>
-      </div>
-    </div>
-  );
-};
 
-export default Contact;
+        <aside aria-label="Contact details" className="space-y-6">
+          <Panel>
+            <h2 className="spec-label mb-2">Direct contact</h2>
+            <SpecList>
+              <SpecRow label="Email" stacked>
+                <a href={`mailto:${professional.email}`} className="break-all font-semibold text-accent-ink">{professional.email}</a>
+              </SpecRow>
+              <SpecRow label="Phone" stacked>
+                <a href={`tel:${tel}`} className="font-semibold text-accent-ink">{professional.phone}</a>
+              </SpecRow>
+              <SpecRow label="Location" stacked>
+                {professional.location}{professional.remote && ' · Remote'}
+              </SpecRow>
+              <SpecRow label="Response" stacked>Typically within 24 hours</SpecRow>
+            </SpecList>
+          </Panel>
+
+          <Panel>
+            <h2 className="spec-label mb-4">Connect online</h2>
+            <Button href={professional.social.linkedin} target="_blank" rel="noopener noreferrer" variant="secondary" icon="linkedin" iconRight="arrow-up-right" className="w-full">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </Button>
+          </Panel>
+
+          <Panel tone="alt">
+            <h2 className="spec-label mb-3">Availability</h2>
+            <p className="flex items-center gap-2 font-semibold text-success-ink">
+              <Icon name="check" />
+              Available for engagements
+            </p>
+            <ul className="mt-3 space-y-1 text-sm text-ink-muted">
+              <li>Full-time engagements</li>
+              <li>Part-time or advisory roles</li>
+              <li>Project-based work</li>
+            </ul>
+          </Panel>
+        </aside>
+      </div>
+    </>
+  );
+}

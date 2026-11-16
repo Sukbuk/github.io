@@ -1,122 +1,38 @@
-import React from 'react';
-import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+import { Configurator } from '../components/Configurator';
+import { Panel } from '../components/Panel';
 import projects from '../data/projects.json';
+import type { Project } from '../types';
 
-const Portfolio: React.FC = () => {
+const PROJECTS: Project[] = projects;
+
+export default function Portfolio() {
   return (
-    <div>
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-blue-900/20 to-slate-950">
-        <div className="container-base">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Project Portfolio</h1>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Featured case studies demonstrating impact, expertise, and delivery excellence
+    <>
+      <section className="relative overflow-hidden border-b border-rule">
+        <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
+        <div className="container-base relative py-16 md:py-20">
+          <p className="spec-label mb-3">Portfolio</p>
+          <h1>Selected work</h1>
+          <p className="mt-4 max-w-2xl text-lg text-ink-muted">
+            Case studies with the problem, the solution, and the measured outcome. Set parameters to filter the list.
           </p>
         </div>
       </section>
 
-      <div className="container-base py-16 md:py-24">
-        <div className="space-y-8">
-          {projects.map((project, idx) => (
-            <Card key={project.id} className="hover:shadow-xl">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* Content */}
-                <div className="md:col-span-2">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <h3 className="text-2xl font-bold">{project.title}</h3>
-                      <p className="text-teal-400 font-medium mt-1">{project.subtitle}</p>
-                    </div>
-                    <span className="text-sm bg-blue-900/50 text-blue-200 px-3 py-1 rounded">
-                      {project.date}
-                    </span>
-                  </div>
+      <div className="container-base py-12 md:py-16">
+        <Configurator projects={PROJECTS} openFirst />
 
-                  <div className="space-y-4 mb-6">
-                    <div>
-                      <p className="text-sm text-slate-400 font-semibold mb-1">Challenge</p>
-                      <p className="text-slate-300">{project.challenge}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-400 font-semibold mb-1">Solution</p>
-                      <p className="text-slate-300">{project.solution}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-400 font-semibold mb-1">Outcome</p>
-                      <p className="text-slate-300 text-lg font-semibold text-teal-400">
-                        {project.outcome}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="text-sm text-slate-400 font-semibold mb-3">Key Highlights</p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {project.highlights.map((highlight, hIdx) => (
-                        <p
-                          key={hIdx}
-                          className="text-sm text-slate-300 flex items-start gap-2"
-                        >
-                          <span className="text-teal-400 text-lg leading-none">✓</span>
-                          <span>{highlight}</span>
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sidebar */}
-                <div className="bg-slate-800/50 rounded-lg p-6">
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-xs text-slate-400 font-semibold uppercase mb-2">
-                        Client
-                      </p>
-                      <p className="text-lg font-semibold">{project.company}</p>
-                    </div>
-
-                    <div>
-                      <p className="text-xs text-slate-400 font-semibold uppercase mb-2">
-                        Impact
-                      </p>
-                      <p className="text-sm text-teal-400 font-semibold">{project.impact}</p>
-                    </div>
-
-                    <div>
-                      <p className="text-xs text-slate-400 font-semibold uppercase mb-2">
-                        Technologies
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="text-xs bg-blue-900/50 text-blue-200 px-2 py-1 rounded"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-
-        {/* CTA */}
-        <section className="mt-16 text-center">
-          <h2 className="text-3xl font-bold mb-6">Interested in Similar Results?</h2>
-          <p className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
-            Let's discuss your initiative and explore how similar approaches can deliver impact for your organization.
-          </p>
-          <a href="/contact" className="inline-block px-8 py-3 bg-blue-800 text-white rounded-md font-medium hover:bg-blue-900 transition-colors">
-            Start a Conversation
-          </a>
-        </section>
+        <Panel className="mt-16 flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="max-w-xl">
+            <h2>Interested in similar results?</h2>
+            <p className="mt-3 text-lg text-ink-muted">
+              Let's discuss your initiative and how a similar approach could deliver impact for your organization.
+            </p>
+          </div>
+          <Button to="/contact" size="lg" iconRight="arrow-right">Start a conversation</Button>
+        </Panel>
       </div>
-    </div>
+    </>
   );
-};
-
-export default Portfolio;
+}

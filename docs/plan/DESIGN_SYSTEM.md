@@ -1,4 +1,6 @@
 # Design System
+> **Superseded.** The palette, typography, radii and shadows below describe the original plan and no longer match the build. The shipped design system is defined in `source/src/styles/globals.css` and documented in `docs/tasks/todo.md` (section 3). It adapts the APS Configurator for Inventor token set, with WCAG-corrected colours, a light and dark theme, Inter plus JetBrains Mono, and 2px radii.
+
 **Suko Sulaimon Professional Portfolio**
 
 ---

@@ -2,9 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>source</title>
+    <title>Suko Sulaimon | Senior Technical Consultant</title>
+    <meta name="description" content="Senior Technical Consultant at Autodesk. Custom software integrations, Revit add-ins, and APS-powered 3D configurators for enterprise customers." />
+    <link rel="canonical" href="https://suko.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Suko Sulaimon" />
+    <meta property="og:title" content="Suko Sulaimon | Senior Technical Consultant" />
+    <meta property="og:description" content="Solutioning. Process. Execution. Custom software integrations and 3D configurators for enterprise customers." />
+    <meta property="og:url" content="https://suko.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      // Apply theme before first paint to avoid a flash. Explicit user choice wins; otherwise follow the OS.
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

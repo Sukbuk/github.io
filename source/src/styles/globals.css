@@ -1,95 +1,218 @@
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
 @import "tailwindcss";
 
+/* Latin subset only: the package's wght.css declares every unicode range and bloats the CSS. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Class-based theming: <html class="dark">. The inline script in index.html sets it pre-paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Shape, spacing and interaction model are adapted from the APS Configurator for
+ * Inventor UI layer (tokens.css, a flattening of Autodesk HIG lightGrayMediumDensityTheme).
+ * Colours that fail WCAG in the reference are corrected here; every pair is checked by
+ * scripts/check-contrast.mjs.
+ *
+ * `@theme inline` makes utilities reference the variables below instead of inlining values, so a
+ * single class such as `bg-panel` resolves correctly in both themes.
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-alt: var(--panel-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-icon: var(--icon);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-mat: var(--mat);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-error: var(--error);
+  --color-error-ink: var(--error-ink);
+}
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* Tight radii read as precision tooling, not consumer-soft. */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+
+  /* Spread-only halos: interaction state that never shifts layout. */
+  --shadow-halo-hover: 0 0 0 2px rgb(128 128 128 / 0.15);
+  --shadow-halo-press: 0 0 0 4px rgb(128 128 128 / 0.25);
+  --shadow-halo-focus: 0 0 0 2px rgb(6 150 215 / 0.35);
+  --shadow-bar: 0 4px 4px -4px rgb(0 0 0 / 0.25);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-comet: comet 0.8s var(--ease-standard) 1 forwards;
+
+  @keyframes comet {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100vw); }
+  }
+}
+
 :root {
-  --color-primary: #1E40AF;
-  --color-secondary: #0D9488;
-  --color-bg-dark: #0F172A;
-  --color-bg-light: #1E293B;
-  --color-text-light: #F1F5F9;
-  --color-text-dark: #0F172A;
-  --color-border: #334155;
-  --color-error: #EF4444;
-  --color-success: #10B981;
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --panel: #ffffff;
+  --panel-alt: #eeeeee;
+  --ink: #3c3c3c;
+  --ink-muted: #6b6b6b;
+  --icon: #808080;
+  /* #0696d7 is 3.31:1 on white: fills, rules and focus rings only, never small text. */
+  --accent: #006eaf;
+  --accent-hover: #005b91;
+  --accent-ink: #006eaf;
+  --on-accent: #ffffff;
+  --rule: rgb(128 128 128 / 0.25);
+  --rule-strong: #767676;
+  --mat: #d9d9d9;
+  --focus: #006eaf;
+  --success: #87b340;
+  --success-ink: #4f6e24;
+  --warn: #faa21b;
+  --warn-ink: #8a5600;
+  --error: #ec4a41;
+  --error-ink: #c0261d;
+  --grid-line: rgb(60 60 60 / 0.06);
+}
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Fira Code', monospace;
+.dark {
+  color-scheme: dark;
+  --canvas: #0b0f14;
+  --panel: #121820;
+  --panel-alt: #1a222c;
+  --ink: #e8edf2;
+  --ink-muted: #9aa7b4;
+  --icon: #8b98a5;
+  /* Bright APS blue fill with a near-black label: 5.81:1. */
+  --accent: #0696d7;
+  --accent-hover: #38abdf;
+  --accent-ink: #38abdf;
+  --on-accent: #0b0f14;
+  --rule: rgb(139 152 165 / 0.2);
+  --rule-strong: #66737f;
+  --mat: #1f2a36;
+  --focus: #38abdf;
+  --success: #87b340;
+  --success-ink: #87b340;
+  --warn: #faa21b;
+  --warn-ink: #faa21b;
+  --error: #f4756d;
+  --error-ink: #f4756d;
+  --grid-line: rgb(139 152 165 / 0.07);
+}
 
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
-
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-
-  --transition-quick: 150ms ease-out;
-  --transition-base: 200ms ease-out;
-  --transition-slow: 300ms ease-out;
+/* Print always uses the light palette, regardless of the on-screen theme. */
+@media print {
+  :root, :root.dark {
+    color-scheme: light;
+    --canvas: #ffffff; --panel: #ffffff; --panel-alt: #f2f2f2;
+    --ink: #111111; --ink-muted: #444444; --icon: #555555;
+    --accent: #006eaf; --accent-hover: #006eaf; --accent-ink: #006eaf; --on-accent: #ffffff;
+    --rule: #cccccc; --rule-strong: #777777; --grid-line: transparent;
+  }
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 font-sans;
+    @apply bg-canvas font-sans text-base leading-relaxed text-ink;
   }
 
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
   h1 {
-    @apply text-4xl font-bold leading-tight;
+    @apply font-bold;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
-
   h2 {
-    @apply text-3xl font-bold leading-tight;
+    @apply font-bold;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  h3 { @apply text-[1.375rem] font-semibold leading-snug; }
+  h4 { @apply text-base font-semibold leading-snug; }
+  p { text-wrap: pretty; }
+
+  ::selection { background: rgb(6 150 215 / 0.25); }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 
-  h3 {
-    @apply text-2xl font-semibold leading-tight;
-  }
-
-  h4 {
-    @apply text-xl font-semibold leading-tight;
-  }
-
-  a {
-    @apply transition-colors duration-200;
-  }
-
-  button {
-    @apply transition-all duration-200;
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply px-6 py-3 bg-blue-800 text-slate-100 rounded-md font-medium hover:bg-blue-900 active:bg-blue-950 disabled:bg-slate-700 disabled:text-slate-500 transition-colors duration-200;
-  }
-
-  .btn-secondary {
-    @apply px-6 py-3 border-2 border-slate-600 text-slate-100 rounded-md font-medium hover:bg-slate-800 hover:border-blue-800 active:bg-slate-700 transition-colors duration-200;
-  }
-
-  .btn-ghost {
-    @apply px-6 py-3 text-blue-800 rounded-md font-medium hover:bg-slate-900 active:bg-slate-800 transition-colors duration-200;
-  }
-
-  .card {
-    @apply bg-slate-900 border border-slate-800 rounded-lg p-6 shadow-md hover:border-slate-700 hover:shadow-lg transition-all duration-200;
-  }
-
-  .input-field {
-    @apply w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-md text-slate-100 placeholder-slate-500 focus:border-blue-800 focus:ring-2 focus:ring-blue-800/20 focus:ring-offset-0 transition-colors duration-200;
-  }
-
   .container-base {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
+
+  /* Spec label: the mono, uppercase micro-type used for configurator chrome. */
+  .spec-label {
+    @apply font-mono text-[0.6875rem] font-medium uppercase leading-snug tracking-[0.08em] text-ink-muted;
+  }
+  .spec-value {
+    @apply font-mono text-[0.8125rem] font-medium leading-snug text-ink;
+  }
+
+  /* Drafting grid backdrop. Static, so reduced-motion needs no special case. */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

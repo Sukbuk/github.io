@@ -1,129 +1,122 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
+import { Configurator } from '../components/Configurator';
+import { Panel } from '../components/Panel';
+import { Reveal } from '../components/Reveal';
+import { SpecList, SpecRow } from '../components/SpecRow';
+import experience from '../data/experience.json';
+import { YEARS } from '../lib/career';
 import professional from '../data/professional.json';
+import projects from '../data/projects.json';
+import { FACETS } from '../lib/facets';
+import type { Project } from '../types';
 
-const Home: React.FC = () => {
-  const [yearsExperience, setYearsExperience] = useState(0);
+const PROJECTS: Project[] = projects;
+const current = experience.find((e) => e.current) ?? experience[0];
 
-  useEffect(() => {
-    // Animate counter
-    const interval = setInterval(() => {
-      setYearsExperience((prev) => {
-        if (prev < 10) return prev + 1;
-        clearInterval(interval);
-        return prev;
-      });
-    }, 50);
-    return () => clearInterval(interval);
-  }, []);
+// Readouts are derived from the data files so they cannot drift from, or invent beyond, what is sourced there.
+const PLATFORMS = new Set(PROJECTS.flatMap((p) => FACETS[1].values(p))).size;
+const READOUTS = [
+  { value: String(YEARS), unit: 'yrs', label: 'Years of experience' },
+  { value: String(PROJECTS.length).padStart(2, '0'), unit: '', label: 'Case studies shipped' },
+  { value: String(PLATFORMS).padStart(2, '0'), unit: '', label: 'Core platforms' },
+];
 
+export default function Home() {
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-slate-950 to-teal-900/20" />
-        
-        <div className="container-base relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Architecting Enterprise Solutions
-            </h1>
-            <p className="text-xl md:text-2xl text-slate-300 mb-4 font-light">
-              {professional.tagline}
-            </p>
-            <p className="text-lg text-slate-400 mb-8 max-w-2xl">
-              {professional.summary}
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/contact">
-                <Button variant="primary" size="lg">
-                  Let's Connect
-                </Button>
-              </Link>
-              <Link to="/portfolio">
-                <Button variant="secondary" size="lg">
-                  View Projects
-                </Button>
-              </Link>
+    <>
+      <section className="relative overflow-hidden border-b border-rule">
+        <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
+        <div className="container-base relative grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <p className="spec-label mb-4">{professional.tagline}</p>
+            <h1>Architecting enterprise solutions</h1>
+            <p className="mt-6 max-w-xl text-lg text-ink-muted">{professional.summary}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button to="/contact" size="lg" iconRight="arrow-right">Let's connect</Button>
+              <Button to="/portfolio" variant="secondary" size="lg">View projects</Button>
             </div>
           </div>
+
+          <Panel aria-label="Title block" className="p-0">
+            <div className="flex items-center justify-between border-b border-rule px-5 py-3">
+              <span className="spec-label">Title block</span>
+              <span className="spec-label">Sheet 01</span>
+            </div>
+            <SpecList className="px-5">
+              <SpecRow label="Name">{professional.name}</SpecRow>
+              <SpecRow label="Role">{professional.title}</SpecRow>
+              <SpecRow label="Employer">{current.company}</SpecRow>
+              <SpecRow label="Focus">Revit API · Autodesk APS · Integrations</SpecRow>
+              <SpecRow label="Location">{professional.location}</SpecRow>
+            </SpecList>
+          </Panel>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 md:py-24 bg-slate-900/50 border-t border-b border-slate-800">
-        <div className="container-base">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-blue-400 mb-2">
-                {yearsExperience}+
-              </div>
-              <p className="text-slate-400">Years of Experience</p>
+      <section aria-label="Key figures" className="border-b border-rule bg-panel">
+        <dl className="container-base grid divide-y divide-rule py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {READOUTS.map((r) => (
+            <div key={r.label} className="px-0 py-6 sm:px-8 sm:first:pl-0">
+              <dd className="font-mono text-5xl font-medium leading-none text-accent-ink">
+                {r.value}
+                {r.unit && <span className="ml-1 text-xl text-ink-muted">{r.unit}</span>}
+              </dd>
+              <dt className="spec-label mt-3">{r.label}</dt>
             </div>
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-teal-400 mb-2">
-                50+
-              </div>
-              <p className="text-slate-400">Enterprise Clients Served</p>
-            </div>
-            <div>
-              <div className="text-4xl md:text-5xl font-bold text-blue-400 mb-2">
-                3
-              </div>
-              <p className="text-slate-400">Major Platforms Mastered</p>
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Strengths Section */}
-      <section className="py-16 md:py-24">
-        <div className="container-base">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            Core Strengths
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {professional.strengths.map((strength, idx) => (
-              <Card key={idx}>
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br from-blue-600 to-teal-600 flex items-center justify-center text-white text-xl">
-                    {idx + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2">{strength}</h3>
-                    <p className="text-slate-400 text-sm">
-                      Proven expertise developed through years of enterprise engagements.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-blue-900/30 to-teal-900/30 border-y border-slate-800">
-        <div className="container-base text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Transform Your Initiative?
-          </h2>
-          <p className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
-            Let's discuss how we can deliver expert guidance, custom development, or strategic leadership for your enterprise challenges.
+      <section aria-labelledby="work-heading" className="container-base py-16 md:py-24">
+        <Reveal className="mb-10 max-w-2xl">
+          <p className="spec-label mb-3">Selected work</p>
+          <h2 id="work-heading">Configure the view</h2>
+          <p className="mt-4 text-lg text-ink-muted">
+            Set parameters to reconfigure the project list, the same way a customer configures a product. Every
+            configuration is a shareable link.
           </p>
-          <Link to="/services">
-            <Button variant="primary" size="lg">
-              Explore Services
-            </Button>
-          </Link>
+        </Reveal>
+        <Configurator projects={PROJECTS} />
+        <div className="mt-8">
+          <Button to="/portfolio" variant="secondary" iconRight="arrow-right">View all case studies</Button>
         </div>
       </section>
-    </div>
-  );
-};
 
-export default Home;
+      <section aria-labelledby="strengths-heading" className="border-y border-rule bg-panel">
+        <div className="container-base py-16 md:py-24">
+          <p className="spec-label mb-3">Capabilities</p>
+          <h2 id="strengths-heading" className="mb-10">Core strengths</h2>
+          <Reveal>
+          <ol className="grid gap-4 md:grid-cols-2">
+            {professional.strengths.map((s, i) => (
+              <li key={s}>
+                <Panel tone="alt" className="flex h-full items-start gap-4">
+                  <span className="spec-value pt-1 text-accent-ink">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="text-lg">{s}</h3>
+                </Panel>
+              </li>
+            ))}
+          </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="cta-heading" className="container-base py-16 md:py-24">
+        <Reveal>
+        <Panel className="flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="max-w-xl">
+            <h2 id="cta-heading">Ready to scope your initiative?</h2>
+            <p className="mt-3 text-lg text-ink-muted">
+              Expert guidance, custom development, or technical leadership for your enterprise challenge.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button to="/contact" size="lg">Get in touch</Button>
+            <Button to="/services" variant="secondary" size="lg">Explore services</Button>
+          </div>
+        </Panel>
+        </Reveal>
+      </section>
+    </>
+  );
+}
