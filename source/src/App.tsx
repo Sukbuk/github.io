@@ -1,22 +1,26 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { LazyMotion, MotionConfig } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import './styles/globals.css';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Resume from './pages/Resume';
-import Services from './pages/Services';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
+import Practice from './pages/Practice';
+import { content } from './content';
 
 // Dev-only style guide; the DEV branch is dead-code-eliminated from production bundles.
 const Kit = import.meta.env.DEV ? lazy(() => import('./pages/Kit')) : null;
 
-const HOME_TITLE = 'Suko Sulaimon | Senior Technical Consultant';
+const HOME_TITLE = content.site.seo.defaultTitle;
+const PRACTICE_ROUTES = content.publishedPractices;
+
 const TITLES: Record<string, string> = {
+  ...Object.fromEntries(PRACTICE_ROUTES.map((p) => [`/${p.id}`, p.label])),
   '/resume': 'Resume',
-  '/services': 'Services',
   '/portfolio': 'Portfolio',
   '/contact': 'Contact',
   '/__kit': 'Kit',
@@ -31,7 +35,7 @@ function RouteEffects() {
 
   useEffect(() => {
     const name = pathname === '/' ? 'Home' : (TITLES[pathname] ?? 'Page not found');
-    document.title = pathname === '/' ? HOME_TITLE : `${name} | Suko Sulaimon`;
+    document.title = pathname === '/' ? HOME_TITLE : `${name} | ${content.site.name}`;
     window.scrollTo(0, 0);
     const changed = prev.current !== null && prev.current !== pathname;
     prev.current = pathname;
@@ -70,9 +74,14 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/resume" element={<Resume />} />
-            <Route path="/services" element={<Services />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/contact" element={<Contact />} />
+            {/* The old combined services page is now one page per practice. */}
+            <Route path="/services" element={<Navigate to="/consulting" replace />} />
+            {PRACTICE_ROUTES.map((p) => (
+              <Route key={p.id} path={`/${p.id}`} element={<Practice id={p.id} />} />
+            ))}
+            <Route path="*" element={<NotFound />} />
             {Kit && (
               <Route path="/__kit" element={<Suspense fallback={null}><Kit /></Suspense>} />
             )}

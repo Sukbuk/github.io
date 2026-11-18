@@ -4,15 +4,13 @@ import { Disclosure } from '../components/Disclosure';
 import { Icon } from '../components/Icon';
 import { Panel } from '../components/Panel';
 import { SpecList, SpecRow } from '../components/SpecRow';
-import experience from '../data/experience.json';
-import professional from '../data/professional.json';
-import skills from '../data/skills.json';
-import { YEARS, formatMonth } from '../lib/career';
+import { content } from '../content';
+import { formatMonth } from '../lib/career';
 
-type Level = 'expert' | 'proficient' | 'familiar';
 const LEVEL_VARIANT = { expert: 'accent', proficient: 'neutral', familiar: 'muted' } as const;
 const CORE_TECH = ['Revit API', 'APS', 'C#', '.NET', 'Python', 'React', 'TypeScript', 'SQL Server'];
-const current = experience.find((e) => e.current) ?? experience[0];
+const { site, experience, skills, derived } = content;
+const { currentRole: current, yearsExperience: YEARS, education, certifications } = derived;
 
 export default function Resume() {
   return (
@@ -22,9 +20,9 @@ export default function Resume() {
         <div className="container-base relative flex flex-col gap-6 py-16 md:flex-row md:items-end md:justify-between md:py-20">
           <div>
             <p className="spec-label mb-3">Resume</p>
-            <h1>{professional.name}</h1>
+            <h1>{site.name}</h1>
             <p className="mt-4 max-w-2xl text-lg text-ink-muted">
-              {professional.title}. {YEARS}+ years of professional experience.
+              {site.title}. {YEARS}+ years of professional experience.
             </p>
           </div>
           <Button variant="secondary" icon="download" onClick={() => window.print()} className="print:hidden">
@@ -45,6 +43,9 @@ export default function Resume() {
                       <div>
                         <h3>{job.position}</h3>
                         <p className="font-semibold text-accent-ink">{job.company}</p>
+                        {job.formerly && (
+                          <p className="spec-label mt-0.5">Formerly {job.formerly}</p>
+                        )}
                       </div>
                       <p className="spec-label sm:pt-2 sm:text-right">
                         {formatMonth(job.startDate)}–{job.endDate ? formatMonth(job.endDate) : 'Present'}
@@ -74,7 +75,7 @@ export default function Resume() {
           <section aria-labelledby="skills-heading" className="print:hidden">
             <h2 id="skills-heading" className="mb-8">Technical skills</h2>
             <Panel className="divide-y divide-rule p-0">
-              {skills.categories.map((category, i) => (
+              {skills.map((category, i) => (
                 <Disclosure key={category.name} title={category.name} meta={`${category.skills.length} skills`} defaultOpen={i === 0}>
                   <ul className="divide-y divide-rule">
                     {category.skills.map((skill) => (
@@ -83,12 +84,33 @@ export default function Resume() {
                           <p className="font-medium text-ink">{skill.name}</p>
                           <p className="spec-label mt-0.5">{skill.years} yrs</p>
                         </div>
-                        <Chip variant={LEVEL_VARIANT[skill.level as Level]}>{skill.level}</Chip>
+                        <Chip variant={LEVEL_VARIANT[skill.level]}>{skill.level}</Chip>
                       </li>
                     ))}
                   </ul>
                 </Disclosure>
               ))}
+            </Panel>
+          </section>
+          <section aria-labelledby="cred-heading">
+            <h2 id="cred-heading" className="mb-8">Education and certifications</h2>
+            <Panel className="p-0">
+              <SpecList className="px-5">
+                {education.map((c) => (
+                  <SpecRow key={c.id} label="Education">
+                    <span className="font-semibold">{c.title}</span>
+                    <span className="block text-ink-muted">{c.issuer}</span>
+                  </SpecRow>
+                ))}
+                {certifications.map((c) => (
+                  <SpecRow key={c.id} label="Certification">
+                    <span className="font-semibold">{c.title}</span>
+                    <span className="block text-ink-muted">
+                      {c.issuer}{c.date && ` · ${formatMonth(c.date)}`}
+                    </span>
+                  </SpecRow>
+                ))}
+              </SpecList>
             </Panel>
           </section>
         </div>
@@ -100,7 +122,7 @@ export default function Resume() {
               <SpecRow label="Experience" stacked>{YEARS}+ years</SpecRow>
               <SpecRow label="Role" stacked>{current.position}</SpecRow>
               <SpecRow label="Employer" stacked>{current.company}</SpecRow>
-              <SpecRow label="Location" stacked>{professional.location}</SpecRow>
+              <SpecRow label="Location" stacked>{site.location}</SpecRow>
             </SpecList>
           </Panel>
 

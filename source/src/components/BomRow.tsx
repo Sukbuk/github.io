@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
-import type { Project } from '../types';
+import type { Project } from '../content';
 import { cx } from '../lib/cx';
 import { Chip } from './Chip';
 import { Icon } from './Icon';

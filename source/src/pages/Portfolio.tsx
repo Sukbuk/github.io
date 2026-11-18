@@ -1,10 +1,9 @@
 import { Button } from '../components/Button';
 import { Configurator } from '../components/Configurator';
 import { Panel } from '../components/Panel';
-import projects from '../data/projects.json';
-import type { Project } from '../types';
+import { content } from '../content';
 
-const PROJECTS: Project[] = projects;
+const PROJECTS = content.projects;
 
 export default function Portfolio() {
   return (

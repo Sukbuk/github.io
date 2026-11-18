@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { content } from '../content';
 import { useTheme } from '../hooks/useTheme';
 import { cx } from '../lib/cx';
 import { Icon } from './Icon';
 
+// A practice gets a nav entry only once it is published, so draft work stays invisible.
+const PRACTICE_LINKS = content.publishedPractices.map((p) => ({ label: p.label, to: `/${p.id}` }));
+
 const NAV = [
   { label: 'Home', to: '/' },
-  { label: 'Resume', to: '/resume' },
-  { label: 'Services', to: '/services' },
+  ...PRACTICE_LINKS,
   { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Resume', to: '/resume' },
   { label: 'Contact', to: '/contact' },
 ];
 

@@ -1,6 +1,6 @@
 # UI/UX rebuild—implementation plan
 
-**Status:** complete, awaiting review
+**Status:** UI rebuild, content layer and coaching pivot all complete.
 **Branch:** `feat/ui-updates`
 **Date:** 2026-11-15
 
@@ -339,3 +339,150 @@ No phase is marked complete without evidence.
 
 - Patched `~/AI/skills/ui-ux-pro-max/scripts/design_system.py` (f-string backslash, needs Python 3.12; this machine has 3.11). Backup at `design_system.py.bak`. Outside this repo.
 - A process on port 5173 (not mine) was left alone; my servers used 5198/5199 and are stopped.
+
+
+---
+
+# Round 2 — content layer and the coaching pivot
+
+**Date:** 2026-11-17
+
+Two asks: refresh the content against the latest LinkedIn profile with the coaching pivot foregrounded, and introduce a sane way to manage the site's variable data.
+
+Approved direction: **dual practice, co-equal** (consulting and coaching as peers) and **split collections validated by Zod**.
+
+## 10. Content layer (the CMS)
+
+### Shape
+
+```
+src/content/
+  site.json         identity, contact, social, SEO, strengths, practices, pillars
+  taxonomy.json     controlled vocabulary for the configurator facets
+  experience.json   roles
+  projects.json     case studies
+  services.json     offerings, tagged by practice
+  skills.json       skill categories
+  credentials.json  education and certifications
+  faqs.json         shared FAQ
+  schema.ts         Zod schemas; every TypeScript type derives from these
+  validate.ts       full validation, build-time only
+  index.ts          typed access and derived values, imported by every page
+```
+
+Pages import one thing: `import { content } from '../content'`. Nothing imports a JSON file directly. `src/data/` and the hand-written `src/types.ts` are deleted.
+
+### Why Zod lives outside the bundle
+
+Validation is real but costs nothing at runtime. `schema.ts` and `validate.ts` are loaded only by `npm run check:content`, which `npm run build` runs first. `index.ts` imports **types only**, so the Zod import is erased at compile time. Measured: including Zod in the runtime path cost 139.3 kB gzip; the split brings it back to 114.9 kB, and `grep` confirms zero Zod strings in the production bundle.
+
+### What the validator catches
+
+Verified by deliberately breaking each one:
+
+| Broken input | Message |
+|---|---|
+| `platform: ["Revitt"]` | `projects.amazon-ev-chargers: platform "Revitt" is not in taxonomy.json` |
+| `level: "exspert"` | `skills.0.skills.0.level: Invalid option: expected one of "expert"\|"proficient"\|"familiar"` |
+| two services sharing a tier | `services: duplicate tier within practice "consulting"` |
+
+It also enforces `YYYY-MM` dates, kebab-case ids, non-empty strings, valid email and URL, unique ids per collection, and that every `practice` reference resolves.
+
+### Derived values
+
+`content.derived` computes years of experience, the current role, education and certification splits, and the platform count from the data, so no page can state a figure the data does not support.
+
+## 11. Dual practice
+
+`site.json` holds a `practices` array. Each practice has a `draft` flag.
+
+**A draft practice is invisible**: no nav entry, no footer entry, no route, no section. Verified both ways — with `draft: true` the word "coaching" appears nowhere in the rendered HTML and `/coaching` returns the 404 page; flipping to `false` adds the nav and footer links and renders `/coaching` with its services, proof and FAQ sections. Publishing is a one-line change once the copy exists.
+
+Services and projects carry a `practice` tag, so coaching offerings and coaching case studies slot in as data.
+
+## 12. Content added from the resume PDF
+
+Sourced from `docs/project-references/SukoSulaimon - 8-13-26.pdf`, which the site was not using:
+
+- **Education:** B.S. Mechanical Engineering, University of Rhode Island.
+- **Certifications:** eCornell HAME501 *Becoming a Powerful Leader* (Jan 2022); AMA *Management Skills for New Supervisors* (Dec 2020); Autodesk *Revit: Certified in Mechanical System Design* (Nov 2019).
+- **Four pillars** (Processes, Development, Data, Technology) as a new home-page section.
+- **ASC Engineered Solutions** now shows "Formerly Anvil International".
+- Service summaries, and duplicate service tiers renumbered 1–4.
+
+## 13. Two deployment bugs fixed
+
+1. **No SPA fallback.** GitHub Pages serves static files, so a direct hit on `/resume`, a refresh, or a shared configurator link returned GitHub's 404. The build now emits `404.html` as a copy of `index.html`. This broke every deep link in production.
+2. **No catch-all route.** Unknown URLs rendered an empty page while the title said "Page not found". There is now a real 404 page showing the requested path.
+
+## 14. Verification
+
+| Check | Result |
+|---|---|
+| `npm run verify` | content, contrast, typecheck, lint, build — all clean |
+| `npm run check:content` | passes; proven to fail on typos, bad enums and duplicate tiers |
+| Lint | 0 warnings |
+| Initial JS | 114.9 kB gzip (budget 120); zero Zod in bundle |
+| CSS | 7.5 kB gzip (budget 15) |
+| Matrix | 40 captures, no horizontal scroll, no emoji, nothing stuck hidden |
+| Keyboard | every route walked, focus indicator at every stop, no traps |
+| Reduced motion | all animation suppressed, nothing hidden |
+| Draft gate | verified in both states |
+
+## 15. Coaching pivot — published
+
+The LinkedIn profile arrived as a PDF export, which unblocked this. The coaching practice is live (`draft: false`).
+
+**What the coaching actually is:** customer enablement, not life or career coaching. Per the profile, coaching enterprise and business plan customers on best practices, emerging capabilities, and business insights across AECO technologies, to raise their adoption maturity. The site says exactly that.
+
+### Corrections the profile forced
+
+The site was materially wrong in several places. All of these were fixed:
+
+| Field | Was | Now |
+|---|---|---|
+| Location | San Francisco, CA | Greater Boston, MA |
+| Current title | Senior Technical Consultant | Sr. Applications Systems Engineer |
+| Career start | 2014-06 | 2011-11, so the readout moved from 12 to **15 years** |
+| Roles listed | 3 | **8** |
+| Autodesk | one role since 2022-05 | three: Technical Consultant (2022-05), Senior Technology Consultant (2024-04), Sr. Applications Systems Engineer (2026-10) |
+| ASC / Anvil | one combined role, 2018-08 to 2022-04 | two: Anvil Sr. Revit Designer / BIM Coordinator (2018-08), ASC BIM and Digital Solutions Supervisor (2021-04) |
+| Schneider Electric | 2014-06 to 2018-07 | 2016-06 to 2018-07, with Invensys Manufacturing Engineer (2013-08) split out |
+| Missing entirely | — | Seaside Casual / Arnold Lumber CNC Programmer (2011-11) |
+
+### Positioning
+
+Home headline is now **"Turning Autodesk technology into measurable value"**, taken from the profile summary because it spans both practices. A "Build it, then make it stick" section presents consulting and coaching as peers.
+
+Information architecture changed to one page per practice: nav is now Home, Consulting, Coaching, Portfolio, Resume, Contact. The combined `/services` page is retired and redirects to `/consulting`, so existing links keep working.
+
+### Also added
+
+- Three coaching offerings derived from the profile: adoption and enablement coaching, Autodesk Forma enablement, APS and automation enablement.
+- A "Coaching & Enablement" skill category, and Autodesk Forma under enterprise platforms.
+- `site.focus` (Forma, APS, custom automation) driving the home title block.
+- Degree years 2005–2011.
+
+### Needs your confirmation
+
+1. **Two roles were both marked "Present"** on the profile — Senior Technology Consultant (from 2024-04) and Sr. Applications Systems Engineer (from 2026-10). The three Autodesk durations sum to the stated "4 years 7 months" total, so I treated it as a progression and closed the consultant role at 2026-10. Correct if you hold both.
+2. **Coaching prices all say "On request."** I would not invent figures. Set real ranges or tell me to drop pricing from coaching entirely.
+3. **Invensys and Seaside Casual descriptions and highlights are written from role titles**, since the profile gives no detail for them. Please review or replace.
+4. **Anvil role description** likewise inferred from the title and the adjacent ASC role.
+5. The profile lists no degree subject; **B.S. Mechanical Engineering** is carried over from your Aug 2026 resume PDF.
+6. "Typically within 24 hours" and "Available for engagements" on Contact remain unverified.
+
+## 16. Round 2 verification
+
+| Check | Result |
+|---|---|
+| `npm run verify` | content, contrast, typecheck, lint, build — all clean |
+| Lint | 0 warnings |
+| Initial JS | 116.3 kB gzip (budget 120); zero Zod in bundle |
+| CSS | 7.5 kB gzip (budget 15) |
+| Matrix | 6 routes x 4 widths x 2 themes = 48 captures; no horizontal scroll, no emoji, nothing stuck hidden |
+| Keyboard | all six routes walked, focus indicator at every stop, no traps |
+| Reduced motion | all animation suppressed, nothing hidden |
+| Stale content | no "San Francisco" and no "TODO" anywhere in rendered output |
+| `/services` | redirects to `/consulting` |
+| Draft gate | verified in both states before publishing |

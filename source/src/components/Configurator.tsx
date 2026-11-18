@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { useConfigurator } from '../hooks/useConfigurator';
-import type { Project } from '../types';
+import type { Project } from '../content';
 import { BomRow } from './BomRow';
 import { Button } from './Button';
 import { Icon } from './Icon';

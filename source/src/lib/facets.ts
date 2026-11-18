@@ -1,4 +1,4 @@
-import type { Project } from '../types';
+import type { Project } from '../content';
 
 /** Facets are derived from project data, so adding a project adds its options automatically. */
 export const FACETS = [

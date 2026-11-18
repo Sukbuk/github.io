@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FACETS, type FacetKey, type Selection } from '../lib/facets';
-import type { Project } from '../types';
+import type { Project } from '../content';
 
 export interface FacetOption {
   value: string;

@@ -3,22 +3,17 @@ import { Configurator } from '../components/Configurator';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
 import { SpecList, SpecRow } from '../components/SpecRow';
-import experience from '../data/experience.json';
-import { YEARS } from '../lib/career';
-import professional from '../data/professional.json';
-import projects from '../data/projects.json';
-import { FACETS } from '../lib/facets';
-import type { Project } from '../types';
+import { content } from '../content';
 
-const PROJECTS: Project[] = projects;
-const current = experience.find((e) => e.current) ?? experience[0];
+const { site, derived } = content;
+const PROJECTS = content.projects;
+const current = derived.currentRole;
 
-// Readouts are derived from the data files so they cannot drift from, or invent beyond, what is sourced there.
-const PLATFORMS = new Set(PROJECTS.flatMap((p) => FACETS[1].values(p))).size;
+// Readouts come from the content layer, so they cannot drift from, or invent beyond, the data.
 const READOUTS = [
-  { value: String(YEARS), unit: 'yrs', label: 'Years of experience' },
+  { value: String(derived.yearsExperience), unit: 'yrs', label: 'Years of experience' },
   { value: String(PROJECTS.length).padStart(2, '0'), unit: '', label: 'Case studies shipped' },
-  { value: String(PLATFORMS).padStart(2, '0'), unit: '', label: 'Core platforms' },
+  { value: String(derived.platformCount).padStart(2, '0'), unit: '', label: 'Core platforms' },
 ];
 
 export default function Home() {
@@ -28,9 +23,9 @@ export default function Home() {
         <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
         <div className="container-base relative grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="spec-label mb-4">{professional.tagline}</p>
-            <h1>Architecting enterprise solutions</h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-muted">{professional.summary}</p>
+            <p className="spec-label mb-4">{site.tagline}</p>
+            <h1>Turning Autodesk technology into measurable value</h1>
+            <p className="mt-6 max-w-xl text-lg text-ink-muted">{site.summary}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button to="/contact" size="lg" iconRight="arrow-right">Let's connect</Button>
               <Button to="/portfolio" variant="secondary" size="lg">View projects</Button>
@@ -43,11 +38,11 @@ export default function Home() {
               <span className="spec-label">Sheet 01</span>
             </div>
             <SpecList className="px-5">
-              <SpecRow label="Name">{professional.name}</SpecRow>
-              <SpecRow label="Role">{professional.title}</SpecRow>
+              <SpecRow label="Name">{site.name}</SpecRow>
+              <SpecRow label="Role">{site.title}</SpecRow>
               <SpecRow label="Employer">{current.company}</SpecRow>
-              <SpecRow label="Focus">Revit API · Autodesk APS · Integrations</SpecRow>
-              <SpecRow label="Location">{professional.location}</SpecRow>
+              <SpecRow label="Focus">{site.focus.join(' · ')}</SpecRow>
+              <SpecRow label="Location">{site.location}</SpecRow>
             </SpecList>
           </Panel>
         </div>
@@ -65,6 +60,31 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section aria-labelledby="practices-heading" className="container-base py-16 md:py-24">
+        <div className="mb-10 max-w-2xl">
+          <p className="spec-label mb-3">Two practices</p>
+          <h2 id="practices-heading">Build it, then make it stick</h2>
+          <p className="mt-4 text-lg text-ink-muted">
+            I architect and deliver custom enterprise solutions, and I coach the teams who have to adopt them.
+            The second is what makes the first pay off.
+          </p>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-2">
+          {content.publishedPractices.map((p) => (
+            <li key={p.id}>
+              <Panel interactive className="flex h-full flex-col">
+                <p className="spec-label">{p.label}</p>
+                <h3 className="mt-2 text-2xl">{p.headline}</h3>
+                <p className="mt-4 flex-1 text-ink-muted">{p.summary}</p>
+                <Button to={`/${p.id}`} variant="secondary" iconRight="arrow-right" className="mt-6 self-start">
+                  {p.label}
+                </Button>
+              </Panel>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="work-heading" className="container-base py-16 md:py-24">
@@ -88,7 +108,7 @@ export default function Home() {
           <h2 id="strengths-heading" className="mb-10">Core strengths</h2>
           <Reveal>
           <ol className="grid gap-4 md:grid-cols-2">
-            {professional.strengths.map((s, i) => (
+            {site.strengths.map((s, i) => (
               <li key={s}>
                 <Panel tone="alt" className="flex h-full items-start gap-4">
                   <span className="spec-value pt-1 text-accent-ink">{String(i + 1).padStart(2, '0')}</span>
@@ -99,6 +119,24 @@ export default function Home() {
           </ol>
           </Reveal>
         </div>
+      </section>
+
+      <section aria-labelledby="pillars-heading" className="container-base py-16 md:py-24">
+        <Reveal>
+          <p className="spec-label mb-3">How I work</p>
+          <h2 id="pillars-heading" className="mb-10">Processes, development, data, technology</h2>
+          <dl className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {site.pillars.map((pillar, i) => (
+              <div key={pillar.id} className="border-t-2 border-accent pt-4">
+                <dt className="flex items-baseline gap-3">
+                  <span className="spec-value text-accent-ink">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-lg font-semibold text-ink">{pillar.label}</span>
+                </dt>
+                <dd className="mt-3 text-sm leading-relaxed text-ink-muted">{pillar.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </section>
 
       <section aria-labelledby="cta-heading" className="container-base py-16 md:py-24">
@@ -112,7 +150,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button to="/contact" size="lg">Get in touch</Button>
-            <Button to="/services" variant="secondary" size="lg">Explore services</Button>
+            <Button to="/coaching" variant="secondary" size="lg">Explore coaching</Button>
           </div>
         </Panel>
         </Reveal>

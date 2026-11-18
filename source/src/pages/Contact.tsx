@@ -4,7 +4,7 @@ import { Field } from '../components/Field';
 import { Icon } from '../components/Icon';
 import { Panel } from '../components/Panel';
 import { SpecList, SpecRow } from '../components/SpecRow';
-import professional from '../data/professional.json';
+import { content } from '../content';
 
 type Values = { name: string; email: string; company: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -22,7 +22,8 @@ function validate(v: Values): Errors {
   return e;
 }
 
-const tel = professional.phone.replace(/[^\d+]/g, '');
+const { site } = content;
+const tel = site.phone.replace(/[^\d+]/g, '');
 
 export default function Contact() {
   const [values, setValues] = useState<Values>(EMPTY);
@@ -49,7 +50,7 @@ export default function Contact() {
     // There is no form backend yet, so this opens the visitor's email client with the message prefilled.
     const subject = `Enquiry from ${values.name.trim()}${values.company.trim() ? `, ${values.company.trim()}` : ''}`;
     const body = `${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`;
-    window.location.href = `mailto:${professional.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setComposed(true);
   };
 
@@ -89,7 +90,7 @@ export default function Contact() {
 
             <p role="status" className="text-sm text-ink-muted">
               {composed
-                ? `Your email app should open with the message ready to send. If it doesn't, write to ${professional.email}.`
+                ? `Your email app should open with the message ready to send. If it doesn't, write to ${site.email}.`
                 : 'This opens your email app with the message prefilled.'}
             </p>
           </form>
@@ -100,13 +101,13 @@ export default function Contact() {
             <h2 className="spec-label mb-2">Direct contact</h2>
             <SpecList>
               <SpecRow label="Email" stacked>
-                <a href={`mailto:${professional.email}`} className="break-all font-semibold text-accent-ink">{professional.email}</a>
+                <a href={`mailto:${site.email}`} className="break-all font-semibold text-accent-ink">{site.email}</a>
               </SpecRow>
               <SpecRow label="Phone" stacked>
-                <a href={`tel:${tel}`} className="font-semibold text-accent-ink">{professional.phone}</a>
+                <a href={`tel:${tel}`} className="font-semibold text-accent-ink">{site.phone}</a>
               </SpecRow>
               <SpecRow label="Location" stacked>
-                {professional.location}{professional.remote && ' · Remote'}
+                {site.location}{site.remote && ' · Remote'}
               </SpecRow>
               <SpecRow label="Response" stacked>Typically within 24 hours</SpecRow>
             </SpecList>
@@ -114,7 +115,7 @@ export default function Contact() {
 
           <Panel>
             <h2 className="spec-label mb-4">Connect online</h2>
-            <Button href={professional.social.linkedin} target="_blank" rel="noopener noreferrer" variant="secondary" icon="linkedin" iconRight="arrow-up-right" className="w-full">
+            <Button href={site.social.linkedin} target="_blank" rel="noopener noreferrer" variant="secondary" icon="linkedin" iconRight="arrow-up-right" className="w-full">
               LinkedIn<span className="sr-only"> (opens in a new tab)</span>
             </Button>
           </Panel>

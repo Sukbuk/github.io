@@ -1,0 +1,109 @@
+[
+  {
+    "id": "consultation",
+    "practice": "consulting",
+    "name": "Consultation & Architecture",
+    "tier": 1,
+    "priceRange": "$5K–$15K",
+    "summary": "Discovery, architecture, and a roadmap you can actually build against.",
+    "includes": [
+      "Discovery workshop & requirements gathering",
+      "Solution architecture & design",
+      "Technology recommendations",
+      "Feasibility study & risk assessment",
+      "Implementation roadmap"
+    ]
+  },
+  {
+    "id": "development",
+    "practice": "consulting",
+    "name": "Custom Development & Implementation",
+    "tier": 2,
+    "priceRange": "$15K–$100K+",
+    "summary": "Build and ship the solution: Revit add-ins, APS integrations, and web applications.",
+    "includes": [
+      "Revit add-in development",
+      "APS / Autodesk Platform Services integration",
+      "Web application development",
+      "Database design and optimization",
+      "API development and integration",
+      "Testing and quality assurance",
+      "Post-deployment support (4 weeks)"
+    ]
+  },
+  {
+    "id": "team-augmentation",
+    "practice": "consulting",
+    "name": "Team Augmentation & Leadership",
+    "tier": 3,
+    "priceRange": "$150K–$300K+",
+    "summary": "Technical leadership embedded in your team, with standards and mentoring that outlast the engagement.",
+    "includes": [
+      "Technical leadership and architecture",
+      "Code review and quality standards",
+      "Team mentoring and knowledge transfer",
+      "Risk mitigation and best practices",
+      "Stakeholder management",
+      "Documentation development"
+    ]
+  },
+  {
+    "id": "strategic-advisory",
+    "practice": "consulting",
+    "name": "Strategic Advisory & Transformation",
+    "tier": 4,
+    "priceRange": "Custom",
+    "summary": "Long-range technology strategy, due diligence, and executive-level guidance.",
+    "includes": [
+      "Strategic planning and roadmapping",
+      "Digital transformation strategy",
+      "Technology M&A due diligence",
+      "Enterprise architecture consulting",
+      "Executive mentoring",
+      "Quarterly business reviews"
+    ]
+  },
+  {
+    "id": "adoption-coaching",
+    "practice": "coaching",
+    "name": "Adoption and enablement coaching",
+    "tier": 1,
+    "priceRange": "On request",
+    "summary": "Coaching teams on best practices and emerging capabilities so they get value from what they already own.",
+    "includes": [
+      "Current-state review of workflows and friction points",
+      "Best-practice coaching for enterprise and business plan customers",
+      "Guidance on emerging Autodesk capabilities",
+      "Adoption maturity assessment and improvement plan",
+      "Business insights tied to measurable outcomes"
+    ]
+  },
+  {
+    "id": "forma-enablement",
+    "practice": "coaching",
+    "name": "Autodesk Forma enablement",
+    "tier": 2,
+    "priceRange": "On request",
+    "summary": "Introducing Forma into early-stage planning and design workflows.",
+    "includes": [
+      "Forma onboarding for planning and design teams",
+      "Early-stage workflow design",
+      "Hands-on working sessions",
+      "Handover guidance so the workflow sticks"
+    ]
+  },
+  {
+    "id": "aps-automation-enablement",
+    "practice": "coaching",
+    "name": "APS and automation enablement",
+    "tier": 3,
+    "priceRange": "On request",
+    "summary": "Using Autodesk Platform Services to connect data, and automation to remove repetitive work.",
+    "includes": [
+      "Connecting data across tools with Autodesk Platform Services",
+      "Building tailored digital experiences on customer data",
+      "Identifying and automating repetitive processes",
+      "Enabling internal teams to maintain what gets built"
+    ]
+  }
+]
