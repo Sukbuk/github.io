@@ -1,0 +1,37 @@
+# Suko Sulaimon
+
+> Sr. Technical Adoption Specialist at Autodesk. I coach enterprise AECO teams on technology adoption and build custom solutions on Autodesk Forma, Autodesk Platform Services, and automation.
+
+Prices listed on this site are proposed and not yet final; the written quote is the binding figure.
+
+## Pages
+
+- [Home](https://suko.dev/): Software and adoption consulting for AECO and enterprise teams. Scope a project, see the price and book a call without a sales process.
+- [Services](https://suko.dev/services/): Five tracks, from fixed-price discovery to monthly care plans: advise, build, run, embed and enable.
+- [Advise](https://suko.dev/services/advise/): Short, fixed-price engagements that turn an idea or a worry into a clear decision: what to build, how, in what order, and what it will cost.
+- [Build](https://suko.dev/services/build/): End-to-end delivery of products, integrations and automation, from Revit add-ins and APS configurators to web platforms, priced against a scope you can read.
+- [Run](https://suko.dev/services/run/): Monthly care plans for software that matters: monitoring, patching, backups and a pool of engineering hours for improvements.
+- [Embed](https://suko.dev/services/embed/): Technical leadership and hands-on engineering embedded in your team, with standards and mentoring that outlast the engagement.
+- [Enable](https://suko.dev/services/enable/): Coaching that raises adoption maturity: best practices, emerging capabilities and workflows your team keeps using after the sessions end.
+- [Consulting](https://suko.dev/consulting/): Designing, building, and delivering customized solutions for enterprise application integrations — from scoping and constraints through delivery, on Autodesk Platform Services cloud and on-premise products.
+- [Coaching](https://suko.dev/coaching/): Coaching enterprise and business plan customers on best practices, emerging capabilities, and business insights across AECO technologies — so teams adopt what they have bought and get measurable value from it.
+- [Pricing](https://suko.dev/pricing/): Published prices for every package, how scope changes the number, and the guarantees behind it.
+- [Instant quote](https://suko.dev/quote/): Configure scope, see a price range, timeline and launch date, then share or send the quote.
+- [Toolkit](https://suko.dev/toolkit/): Free calculators and assessments: ROI, readiness and the technology radar.
+- [ROI calculator](https://suko.dev/toolkit/roi-calculator/): Estimate the payback period of automating a repetitive task, with your own numbers.
+- [Readiness assessment](https://suko.dev/toolkit/readiness-assessment/): A three-minute maturity assessment across process, data, automation and people, with a recommended next step.
+- [Technology radar](https://suko.dev/toolkit/tech-radar/): What we adopt, trial, assess and hold across platforms, languages, techniques and tooling.
+- [Work](https://suko.dev/portfolio/): Selected projects with the challenge, the solution and the measured outcome.
+- [Insights](https://suko.dev/insights/): Short, practical writing on pricing, process, automation and adoption.
+- [Fixed price or time and materials: how to choose](https://suko.dev/insights/fixed-price-or-time-and-materials/): Neither model is better. The right one depends on how much of the scope you can write down today.
+- [What a discovery sprint actually delivers](https://suko.dev/insights/what-a-discovery-sprint-delivers/): One to two weeks, a fixed fee, and a plan you can take to any builder. Here is what is in the box.
+- [Automation ROI on the back of an envelope](https://suko.dev/insights/automation-roi-back-of-envelope/): You do not need a model to know whether automating a task will pay back. You need four numbers.
+- [Adoption beats features](https://suko.dev/insights/adoption-beats-features/): Most teams use a small share of the software they already pay for. Closing that gap is usually the cheapest improvement available.
+- [Book a call](https://suko.dev/book/): Pick a time that suits your time zone and get a calendar invite.
+- [Trust and ownership](https://suko.dev/trust/): What you can rely on: written scope, ownership of the work, security defaults and post-launch support.
+- [About](https://suko.dev/resume/): Experience, credentials and skills.
+- [Contact](https://suko.dev/contact/): Tell us about your project and get a reply from the person who will do the work.
+
+## Contact
+
+- Email: SukoSulaimon@gmail.com
