@@ -1,214 +1,239 @@
-import React, { useState } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
-import professional from '../data/professional.json';
+import { CapacityBadge } from '../components/CapacityBadge';
+import { Field } from '../components/Field';
+import { Icon } from '../components/Icon';
+import { Panel } from '../components/Panel';
+import { SpecList, SpecRow } from '../components/SpecRow';
+import { CopyButton } from '../components/ui/CopyButton';
+import { PageHero } from '../components/ui/PageHero';
+import { Segmented } from '../components/ui/Segmented';
+import { content } from '../content';
+import type { LeadErrors } from '../engine/leads';
+import { features } from '../engine/react/instances';
+import { submitLead, type SubmitResult } from '../engine/react/leadPipeline';
+import { cx } from '../lib/cx';
 
-const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
+const { site, engine } = content;
+const tel = site.phone.replace(/[^\d+]/g, '');
+const FIELD_ORDER = ['name', 'email', 'phone', 'message'] as const;
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+type Values = { name: string; email: string; company: string; phone: string; message: string; website: string };
+const EMPTY: Values = { name: '', email: '', company: '', phone: '', message: '', website: '' };
+
+type Sent = Extract<SubmitResult, { ok: true }>;
+
+function Outcome({ sent, message }: { sent: Sent; message: string }) {
+  const { outcome, handoff } = sent;
+  const reply = engine.leads.responseTime;
+  const tone = outcome === 'failed' ? 'border-error-ink' : outcome === 'saved' ? 'border-warn-ink' : 'border-success-ink';
+  return (
+    <Panel tabIndex={-1} role="status" className={cx('mb-8 border-2 outline-none', tone)} id="contact-outcome">
+      {outcome === 'sent' && (
+        <>
+          <h2 className="flex items-center gap-2 text-xl"><Icon name="mail-check" className="text-success-ink" />Message sent</h2>
+          <p className="mt-2 text-ink-muted">{reply}</p>
+        </>
+      )}
+      {outcome === 'prepared' && handoff?.url && (
+        <>
+          <h2 className="flex items-center gap-2 text-xl"><Icon name="send" className="text-success-ink" />One more step to send it</h2>
+          <p className="mt-2 text-ink-muted">
+            Your message is ready but has not been sent yet. Open the draft in your email app and press send.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Button href={handoff.url} icon="mail" size="lg">Open the email draft</Button>
+            <CopyButton text={message} label="Copy the message" />
+          </div>
+          <p className="mt-3 text-sm text-ink-muted">If nothing opens, write to {site.email}. {reply}</p>
+        </>
+      )}
+      {outcome === 'saved' && (
+        <>
+          <h2 className="flex items-center gap-2 text-xl"><Icon name="info" className="text-warn-ink" />Saved in this browser only</h2>
+          <p className="mt-2 text-ink-muted">
+            This site is not connected to a mailbox, so nothing has reached anyone yet. Please write to{' '}
+            <a href={`mailto:${site.email}`} className="font-semibold text-accent-ink">{site.email}</a>.
+          </p>
+        </>
+      )}
+      {outcome === 'failed' && (
+        <>
+          <h2 className="flex items-center gap-2 text-xl"><Icon name="warning" className="text-error-ink" />That did not go through</h2>
+          <p className="mt-2 text-ink-muted">
+            Your message is still in the form. Try again, or write to{' '}
+            <a href={`mailto:${site.email}`} className="font-semibold text-accent-ink">{site.email}</a>.
+          </p>
+        </>
+      )}
+      {features.booking && outcome !== 'failed' && (
+        <p className="mt-4 text-sm">
+          Would a call be faster? <Link to="/book" className="font-semibold text-accent-ink">Book a time</Link>.
+        </p>
+      )}
+    </Panel>
+  );
+}
+
+export default function Contact() {
+  const [params] = useSearchParams();
+  const pkgId = params.get('pkg');
+  const prefilled = (() => {
+    const pkg = pkgId ? content.packageById(pkgId) : undefined;
+    return pkg ? content.trackOfPackage(pkg).id : params.get('track');
+  })();
+
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [interest, setInterest] = useState<string[]>(() => (prefilled && content.trackById(prefilled) ? [prefilled] : []));
+  const [fields, setFields] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<LeadErrors>({});
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState<Sent | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setValues((p) => ({ ...p, [name]: value }));
+    if (errors[name as keyof LeadErrors]) setErrors((p) => ({ ...p, [name]: undefined }));
+    setSent(null);
   };
+  const toggleInterest = (id: string) =>
+    setInterest((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    
-    // Simulate form submission
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    
-    setTimeout(() => {
-      setFormData({ name: '', email: '', company: '', message: '' });
-      setSubmitted(false);
-    }, 3000);
+    if (busy) return;
+    setBusy(true);
+    const result = await submitLead(
+      { ...values, interest, fields: Object.fromEntries(Object.entries(fields).filter(([, v]) => v)) },
+      { source: 'website-contact' },
+    );
+    setBusy(false);
+    if (!result.ok) {
+      setErrors(result.errors);
+      const first = FIELD_ORDER.find((k) => result.errors[k]);
+      if (first) document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
+    setErrors({});
+    setSent(result);
+    if (result.outcome !== 'failed' && result.outcome !== 'prepared') {
+      setValues(EMPTY);
+      setInterest([]);
+      setFields({});
+    }
+    requestAnimationFrame(() => document.getElementById('contact-outcome')?.focus());
   };
 
   return (
-    <div>
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-teal-900/20 to-slate-950">
-        <div className="container-base">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Ready to discuss your initiative? Let's connect.
-          </p>
-        </div>
-      </section>
+    <>
+      <PageHero
+        eyebrow="Contact"
+        title="Start a conversation"
+        lede={`Tell us what you are trying to achieve and by when. ${engine.leads.responseTime}`}
+      />
 
-      <div className="container-base py-16 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div>
-            <h2 className="text-2xl font-bold mb-8">Send a Message</h2>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="company" className="block text-sm font-medium text-slate-300 mb-2">
-                  Company
-                </label>
-                <input
-                  type="text"
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  className="input-field"
-                  placeholder="Your company"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="input-field resize-none"
-                  placeholder="Tell me about your initiative..."
-                />
-              </div>
-
-              {submitted ? (
-                <div className="p-4 bg-green-900/20 border border-green-700 rounded-lg text-green-300">
-                  ✓ Thank you! I'll be in touch soon.
-                </div>
-              ) : (
-                <Button variant="primary" size="lg" type="submit" className="w-full">
-                  Send Message
-                </Button>
-              )}
-            </form>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <Card>
-              <h3 className="text-xl font-bold mb-4">Direct Contact</h3>
-              
-              <div className="space-y-4">
-                <div>
-                  <p className="text-sm text-slate-400 mb-1">Email</p>
-                  <a
-                    href={`mailto:${professional.email}`}
-                    className="text-lg font-semibold text-blue-400 hover:text-blue-300 transition-colors"
-                  >
-                    {professional.email}
-                  </a>
-                </div>
-
-                <div className="border-t border-slate-700 pt-4">
-                  <p className="text-sm text-slate-400 mb-1">Phone</p>
-                  <a
-                    href={`tel:${professional.phone.replace(/[^\d]/g, '')}`}
-                    className="text-lg font-semibold text-teal-400 hover:text-teal-300 transition-colors"
-                  >
-                    {professional.phone}
-                  </a>
-                </div>
-
-                <div className="border-t border-slate-700 pt-4">
-                  <p className="text-sm text-slate-400 mb-1">Location</p>
-                  <p className="text-lg font-semibold">
-                    {professional.location} {professional.remote && '(Remote)'}
-                  </p>
-                </div>
-              </div>
-            </Card>
-
-            <Card>
-              <h3 className="text-xl font-bold mb-4">Connect Online</h3>
-              <div className="space-y-3">
-                <a
-                  href={professional.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 hover:bg-slate-800 rounded transition-colors"
-                >
-                  <span className="text-2xl">in</span>
-                  <div>
-                    <p className="font-semibold text-blue-400">LinkedIn</p>
-                    <p className="text-xs text-slate-400">Connect and follow</p>
-                  </div>
-                </a>
-              </div>
-            </Card>
-
-            <Card>
-              <h3 className="text-xl font-bold mb-4">Response Time</h3>
-              <p className="text-slate-300">
-                I typically respond to inquiries within <span className="font-semibold text-teal-400">24 hours</span>.
-              </p>
-            </Card>
-          </div>
-        </div>
-
-        {/* Availability */}
-        <section className="mt-16 bg-blue-900/20 border border-blue-800 rounded-lg p-8">
-          <h2 className="text-2xl font-bold mb-4">Availability</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <p className="text-sm text-slate-400 mb-2">Current Status</p>
-              <p className="text-lg font-semibold text-teal-400">Available for Engagements</p>
+      <div className="container-base grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-14">
+        <section aria-labelledby="form-heading">
+          {sent && <Outcome sent={sent} message={sent.lead.message} />}
+          <h2 id="form-heading" className="mb-8 text-2xl">Send a message</h2>
+          <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field id="contact-name" name="name" label="Name" required autoComplete="name" value={values.name} onChange={onChange} error={errors.name} />
+              <Field id="contact-email" name="email" type="email" label="Email" required autoComplete="email" value={values.email} onChange={onChange} error={errors.email} />
+              <Field id="contact-company" name="company" label="Company" autoComplete="organization" value={values.company} onChange={onChange} />
+              <Field id="contact-phone" name="phone" type="tel" label="Phone" autoComplete="tel" hint="Optional" value={values.phone} onChange={onChange} error={errors.phone} />
             </div>
-            <div>
-              <p className="text-sm text-slate-400 mb-2">Engagement Types</p>
-              <ul className="space-y-1 text-slate-300">
-                <li>• Full-time engagements</li>
-                <li>• Part-time / advisory roles</li>
-                <li>• Project-based work</li>
-              </ul>
+
+            <fieldset>
+              <legend className="mb-2 text-sm font-medium text-ink">What are you interested in?</legend>
+              <div className="flex flex-wrap gap-2">
+                {content.tracks.map((t) => (
+                  <label
+                    key={t.id}
+                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-rule-strong bg-panel px-3 py-2 text-sm transition-colors duration-300 ease-standard hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-on-accent has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus"
+                  >
+                    <input type="checkbox" className="sr-only" checked={interest.includes(t.id)} onChange={() => toggleInterest(t.id)} />
+                    {t.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <Field
+              id="contact-message"
+              name="message"
+              multiline
+              label="Message"
+              required
+              hint="What are you trying to achieve, and by when?"
+              value={values.message}
+              onChange={onChange}
+              error={errors.message}
+            />
+
+            {engine.leads.qualifiers.length > 0 && (
+              <div className="grid gap-6 border-t border-rule pt-6">
+                <p className="text-sm text-ink-muted">Optional. This helps us reply with the right person and the right next step.</p>
+                {engine.leads.qualifiers.map((q) => (
+                  <Segmented
+                    key={q.id}
+                    label={q.label}
+                    wrap
+                    value={fields[q.id] ?? ''}
+                    onChange={(v) => setFields((f) => ({ ...f, [q.id]: v === f[q.id] ? '' : v }))}
+                    options={q.options.map((o) => ({ value: o.id, label: o.label }))}
+                  />
+                ))}
+              </div>
+            )}
+
+            {/* Honeypot: real visitors never see or reach this. */}
+            <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={onChange} /></label>
             </div>
-          </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Button type="submit" size="lg" icon="send" loading={busy} className="w-full sm:w-auto">Send message</Button>
+              <p className="text-sm text-ink-muted">{engine.leads.responseTime}</p>
+            </div>
+          </form>
         </section>
-      </div>
-    </div>
-  );
-};
 
-export default Contact;
+        <aside aria-label="Contact details" className="space-y-6">
+          <Panel>
+            <h2 className="spec-label mb-2">Direct contact</h2>
+            <SpecList>
+              <SpecRow label="Email" stacked>
+                <a href={`mailto:${site.email}`} className="break-all font-semibold text-accent-ink">{site.email}</a>
+              </SpecRow>
+              <SpecRow label="Phone" stacked>
+                <a href={`tel:${tel}`} className="font-semibold text-accent-ink">{site.phone}</a>
+              </SpecRow>
+              <SpecRow label="Location" stacked>
+                {site.location}{site.remote && ' · Remote'}
+              </SpecRow>
+            </SpecList>
+          </Panel>
+
+          {features.booking && (
+            <Panel tone="alt">
+              <h2 className="spec-label mb-3">Prefer to talk?</h2>
+              <CapacityBadge />
+              <p className="mt-3 text-sm text-ink-muted">{engine.capacity.detail}</p>
+              <Button to="/book" variant="secondary" icon="calendar" className="mt-4 w-full">Book a call</Button>
+            </Panel>
+          )}
+
+          <Panel>
+            <h2 className="spec-label mb-4">Connect online</h2>
+            <Button href={site.social.linkedin} target="_blank" rel="noopener noreferrer" variant="secondary" icon="linkedin" iconRight="arrow-up-right" className="w-full">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </Button>
+          </Panel>
+        </aside>
+      </div>
+    </>
+  );
+}

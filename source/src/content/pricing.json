@@ -1,0 +1,395 @@
+{
+  "status": "proposed",
+  "currency": "USD",
+  "validDays": 30,
+  "blendedRate": 175,
+  "rates": [
+    { "id": "principal", "label": "Principal architect", "hourly": 225 },
+    { "id": "senior", "label": "Senior engineer", "hourly": 185 },
+    { "id": "engineer", "label": "Engineer", "hourly": 150 },
+    { "id": "coach", "label": "Enablement coach", "hourly": 200 },
+    { "id": "pm", "label": "Delivery manager", "hourly": 140 }
+  ],
+  "clarity": [
+    { "id": "defined", "label": "Well defined", "hint": "Requirements and acceptance criteria are written down.", "multiplier": 1, "band": 0.08 },
+    { "id": "unknowns", "label": "Some unknowns", "hint": "The goal is clear; details and integrations are still open.", "multiplier": 1.2, "band": 0.15 },
+    { "id": "exploratory", "label": "Exploratory", "hint": "We need to discover what to build before building it.", "multiplier": 1.45, "band": 0.25 }
+  ],
+  "urgency": [
+    { "id": "flexible", "label": "Flexible", "hint": "Fit it around other work. Saves 5%.", "priceFactor": 0.95, "durationFactor": 1.2 },
+    { "id": "standard", "label": "Standard", "hint": "Normal delivery cadence.", "priceFactor": 1, "durationFactor": 1 },
+    { "id": "accelerated", "label": "Accelerated", "hint": "Priority scheduling, 25% faster. Adds 20%.", "priceFactor": 1.2, "durationFactor": 0.75 }
+  ],
+  "payment": [
+    { "id": "milestones", "label": "Milestones 30 / 40 / 30", "hint": "Pay as each milestone is accepted.", "discount": 0 },
+    { "id": "prepay", "label": "Pay in full upfront", "hint": "Saves 5% on one-time work.", "discount": 0.05 }
+  ],
+  "terms": [
+    { "months": 3, "label": "3 months", "discount": 0 },
+    { "months": 6, "label": "6 months", "discount": 0.05 },
+    { "months": 12, "label": "12 months", "discount": 0.1 }
+  ],
+  "addOns": [
+    { "id": "security-review", "label": "Security review and threat model", "hint": "OWASP-aligned review of the design and code, with a prioritised fix list.", "price": 4200, "weeks": 1 },
+    { "id": "accessibility-audit", "label": "Accessibility audit (WCAG 2.2 AA)", "hint": "Automated and manual audit with fixes for any blocking issues.", "price": 2800, "weeks": 0.5 },
+    { "id": "ci-cd", "label": "CI/CD and infrastructure as code", "hint": "Repeatable builds, tests and deployments from day one.", "price": 3500, "weeks": 1 },
+    { "id": "training-handover", "label": "Team training and handover", "hint": "Live walkthrough for your team plus recorded sessions.", "price": 2400, "weeks": 0.5 },
+    { "id": "docs-pack", "label": "Documentation pack", "hint": "Runbooks, architecture decision records and a user guide.", "price": 1800, "weeks": 0.5 },
+    { "id": "analytics", "label": "Usage analytics and reporting", "hint": "Dashboards so you can see adoption and ROI after launch.", "price": 3200, "weeks": 1 },
+    { "id": "extended-warranty", "label": "Extended warranty (+8 weeks)", "hint": "Doubles the included post-launch fix window.", "price": 2000, "weeks": 0 }
+  ],
+  "packages": [
+    {
+      "id": "discovery-sprint",
+      "serviceId": "discovery-sprint",
+      "kind": "fixed",
+      "label": "Discovery sprint",
+      "summary": "One to two weeks that turn an idea into a scoped, priced plan.",
+      "price": 5000,
+      "weeks": { "min": 1, "max": 2 },
+      "deliverables": [
+        "Stakeholder interviews and a current-state process map",
+        "Architecture options with trade-offs",
+        "Risk register and a feasibility verdict",
+        "Fixed-scope estimate and phased roadmap",
+        "Fee credited in full if you build with us"
+      ],
+      "addOns": ["security-review", "docs-pack"]
+    },
+    {
+      "id": "architecture-review",
+      "serviceId": "architecture-review",
+      "kind": "scoped",
+      "label": "Architecture review",
+      "summary": "An independent read of an existing system: what is solid, what is risky, what to fix first.",
+      "base": 7500,
+      "baseWeeks": 2,
+      "drivers": [
+        { "type": "count", "id": "systems", "label": "Systems in scope", "hint": "Applications, services or data stores we will review.", "included": 2, "max": 6, "unitPrice": 1500, "weeksEach": 0.5 }
+      ],
+      "deliverables": [
+        "Written findings with severity and effort for each item",
+        "Dependency, security and scalability assessment",
+        "Prioritised remediation plan",
+        "Readout session for technical and business stakeholders"
+      ],
+      "addOns": ["security-review", "docs-pack"]
+    },
+    {
+      "id": "launchpad",
+      "serviceId": "launchpad",
+      "kind": "scoped",
+      "label": "Launchpad",
+      "summary": "A focused product, internal tool or MVP, built end to end.",
+      "base": 15000,
+      "baseWeeks": 6,
+      "drivers": [
+        { "type": "count", "id": "integrations", "label": "Integrations", "hint": "External systems or APIs the product talks to.", "included": 1, "max": 8, "unitPrice": 3500, "weeksEach": 1 },
+        { "type": "count", "id": "roles", "label": "User roles", "hint": "Distinct permission levels.", "included": 2, "max": 8, "unitPrice": 1200, "weeksEach": 0.25 },
+        { "type": "count", "id": "surfaces", "label": "Interfaces", "hint": "Web app, mobile app, desktop or Revit add-in.", "included": 1, "max": 4, "unitPrice": 4500, "weeksEach": 2 },
+        {
+          "type": "select", "id": "data", "label": "Data migration", "hint": "Moving existing data into the new system.",
+          "options": [
+            { "id": "none", "label": "None", "price": 0, "weeks": 0 },
+            { "id": "light", "label": "Light (one source, clean)", "price": 4000, "weeks": 1 },
+            { "id": "heavy", "label": "Heavy (several sources, cleanup)", "price": 12000, "weeks": 3 }
+          ]
+        },
+        {
+          "type": "select", "id": "compliance", "label": "Security and compliance", "hint": "The bar the system has to clear.",
+          "options": [
+            { "id": "standard", "label": "Standard practice", "price": 0, "weeks": 0 },
+            { "id": "hardened", "label": "Hardened (SSO, audit log)", "price": 5500, "weeks": 1 },
+            { "id": "regulated", "label": "Regulated (HIPAA, SOC 2 controls)", "price": 14000, "weeks": 3 }
+          ]
+        }
+      ],
+      "deliverables": [
+        "Production-ready application with source code in your repository",
+        "Automated tests and deployment pipeline basics",
+        "Four weeks of post-launch support",
+        "Handover documentation"
+      ],
+      "addOns": ["security-review", "accessibility-audit", "ci-cd", "training-handover", "docs-pack", "analytics", "extended-warranty"]
+    },
+    {
+      "id": "automation-integration",
+      "serviceId": "automation-integration",
+      "kind": "scoped",
+      "label": "Automation and integration",
+      "summary": "Connect systems and remove repetitive work: Revit add-ins, APS integrations, ERP and CRM connectors, workflow automation.",
+      "base": 22000,
+      "baseWeeks": 8,
+      "drivers": [
+        { "type": "count", "id": "systems", "label": "Systems connected", "hint": "ERP, CRM, PLM, CAD or BIM platforms in the flow.", "included": 2, "max": 10, "unitPrice": 3800, "weeksEach": 1 },
+        { "type": "count", "id": "workflows", "label": "Workflows automated", "hint": "Distinct processes taken from manual to automatic.", "included": 3, "max": 20, "unitPrice": 2200, "weeksEach": 0.5 },
+        {
+          "type": "select", "id": "deployment", "label": "Where it runs", "hint": "Hosting and deployment constraints.",
+          "options": [
+            { "id": "cloud", "label": "Cloud", "price": 0, "weeks": 0 },
+            { "id": "hybrid", "label": "Hybrid", "price": 4500, "weeks": 1 },
+            { "id": "onprem", "label": "On-premise or desktop", "price": 7000, "weeks": 2 }
+          ]
+        },
+        {
+          "type": "select", "id": "compliance", "label": "Security and compliance", "hint": "The bar the system has to clear.",
+          "options": [
+            { "id": "standard", "label": "Standard practice", "price": 0, "weeks": 0 },
+            { "id": "hardened", "label": "Hardened (SSO, audit log)", "price": 5500, "weeks": 1 },
+            { "id": "regulated", "label": "Regulated (HIPAA, SOC 2 controls)", "price": 14000, "weeks": 3 }
+          ]
+        }
+      ],
+      "deliverables": [
+        "Integration or add-in deployed to your environment",
+        "Monitoring and error alerting for every connection",
+        "Automated tests against recorded fixtures",
+        "Four weeks of post-launch support",
+        "Runbook for your team"
+      ],
+      "addOns": ["security-review", "ci-cd", "training-handover", "docs-pack", "analytics", "extended-warranty"]
+    },
+    {
+      "id": "custom-platform",
+      "serviceId": "custom-platform",
+      "kind": "scoped",
+      "label": "Custom platform",
+      "summary": "A multi-module system designed to grow with your business, delivered in phases.",
+      "base": 60000,
+      "baseWeeks": 16,
+      "drivers": [
+        { "type": "count", "id": "modules", "label": "Modules", "hint": "Self-contained capabilities such as quoting, scheduling or reporting.", "included": 3, "max": 12, "unitPrice": 9000, "weeksEach": 3 },
+        { "type": "count", "id": "integrations", "label": "Integrations", "hint": "External systems or APIs the platform talks to.", "included": 2, "max": 12, "unitPrice": 4500, "weeksEach": 1.5 },
+        {
+          "type": "select", "id": "tenancy", "label": "Customer model", "hint": "Who uses the platform.",
+          "options": [
+            { "id": "single", "label": "Single organisation", "price": 0, "weeks": 0 },
+            { "id": "multi", "label": "Multi-tenant", "price": 12000, "weeks": 4 }
+          ]
+        },
+        {
+          "type": "select", "id": "data", "label": "Data migration", "hint": "Moving existing data into the new system.",
+          "options": [
+            { "id": "none", "label": "None", "price": 0, "weeks": 0 },
+            { "id": "light", "label": "Light (one source, clean)", "price": 8000, "weeks": 2 },
+            { "id": "heavy", "label": "Heavy (several sources, cleanup)", "price": 20000, "weeks": 5 }
+          ]
+        },
+        {
+          "type": "select", "id": "compliance", "label": "Security and compliance", "hint": "The bar the system has to clear.",
+          "options": [
+            { "id": "standard", "label": "Standard practice", "price": 0, "weeks": 0 },
+            { "id": "hardened", "label": "Hardened (SSO, audit log)", "price": 9000, "weeks": 2 },
+            { "id": "regulated", "label": "Regulated (HIPAA, SOC 2 controls)", "price": 22000, "weeks": 5 }
+          ]
+        }
+      ],
+      "deliverables": [
+        "Phased delivery with a working release every four weeks",
+        "Architecture decision records and living documentation",
+        "CI/CD, infrastructure as code and observability",
+        "Four weeks of post-launch support"
+      ],
+      "addOns": ["security-review", "accessibility-audit", "ci-cd", "training-handover", "docs-pack", "analytics", "extended-warranty"]
+    },
+    {
+      "id": "care-essential",
+      "serviceId": "care-plans",
+      "kind": "subscription",
+      "label": "Care Essential",
+      "summary": "Keep a small system healthy and patched.",
+      "monthly": 1200,
+      "hours": 8,
+      "response": "2 business days",
+      "coverage": "Business hours",
+      "overage": 185,
+      "termDiscounts": true,
+      "deliverables": [
+        "Uptime and error monitoring",
+        "Monthly dependency and security patching",
+        "Verified backups",
+        "Monthly health report"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "care-growth",
+      "serviceId": "care-plans",
+      "kind": "subscription",
+      "label": "Care Growth",
+      "summary": "Ongoing improvement plus faster response.",
+      "monthly": 3200,
+      "hours": 24,
+      "response": "Next business day, 4 hours for critical",
+      "coverage": "Business hours with critical escalation",
+      "overage": 175,
+      "termDiscounts": true,
+      "deliverables": [
+        "Everything in Essential",
+        "Small enhancements and fixes within included hours",
+        "Quarterly roadmap and architecture check-in",
+        "Performance and cost review"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "care-scale",
+      "serviceId": "care-plans",
+      "kind": "subscription",
+      "label": "Care Scale",
+      "summary": "A dependable engineering bench for business-critical systems.",
+      "monthly": 7500,
+      "hours": 60,
+      "response": "1 hour for critical, 4 hours otherwise",
+      "coverage": "Extended hours, on-call by arrangement",
+      "overage": 160,
+      "termDiscounts": true,
+      "deliverables": [
+        "Everything in Growth",
+        "Named engineer who knows your system",
+        "Incident response with post-incident reviews",
+        "Quarterly executive business review"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "fractional-lead",
+      "serviceId": "team-augmentation",
+      "kind": "subscription",
+      "label": "Fractional technical lead",
+      "summary": "Half-time technical leadership for your team.",
+      "monthly": 15000,
+      "hours": 80,
+      "response": "Same business day",
+      "coverage": "Business hours",
+      "overage": 225,
+      "termDiscounts": true,
+      "deliverables": [
+        "Architecture ownership and code review",
+        "Standards, mentoring and hiring support",
+        "Roadmap and stakeholder management",
+        "Weekly written status"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "embedded-senior",
+      "serviceId": "team-augmentation",
+      "kind": "subscription",
+      "label": "Embedded senior engineer",
+      "summary": "A full-time senior engineer inside your team.",
+      "monthly": 22500,
+      "hours": 160,
+      "response": "Same business day",
+      "coverage": "Your team's working hours",
+      "overage": 185,
+      "termDiscounts": true,
+      "deliverables": [
+        "Hands-on delivery within your sprint process",
+        "Code review and quality standards",
+        "Knowledge transfer and documentation",
+        "Risk mitigation and best practices"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "strategic-advisory",
+      "serviceId": "strategic-advisory",
+      "kind": "custom",
+      "label": "Strategic advisory",
+      "summary": "Technology strategy, due diligence and executive guidance, scoped to the question.",
+      "deliverables": [
+        "Strategic planning and roadmapping",
+        "Technology due diligence for M&A or investment",
+        "Enterprise architecture consulting",
+        "Executive mentoring and quarterly reviews"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "adoption-sprint",
+      "serviceId": "adoption-coaching",
+      "kind": "fixed",
+      "label": "Adoption sprint",
+      "summary": "Four weeks to raise a team's adoption maturity.",
+      "price": 7500,
+      "weeks": { "min": 4, "max": 5 },
+      "deliverables": [
+        "Current-state review of workflows and friction points",
+        "Four coaching sessions for the team",
+        "Adoption maturity assessment and improvement plan",
+        "Playbook of agreed best practices"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "enablement-retainer",
+      "serviceId": "adoption-coaching",
+      "kind": "subscription",
+      "label": "Enablement retainer",
+      "summary": "Ongoing coaching so adoption keeps compounding.",
+      "monthly": 2800,
+      "hours": 14,
+      "response": "2 business days",
+      "coverage": "Scheduled sessions plus asynchronous office hours",
+      "overage": 200,
+      "termDiscounts": true,
+      "deliverables": [
+        "Two coaching sessions a month",
+        "Office hours for questions and reviews",
+        "Quarterly adoption scorecard",
+        "Guidance on new capabilities as they ship"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "forma-workshop",
+      "serviceId": "forma-enablement",
+      "kind": "fixed",
+      "label": "Forma enablement workshop",
+      "summary": "A hands-on day that puts Autodesk Forma into your early-stage workflow.",
+      "price": 2400,
+      "weeks": { "min": 1, "max": 1 },
+      "deliverables": [
+        "Onboarding for planning and design teams",
+        "Early-stage workflow design",
+        "Hands-on working session",
+        "Handover guide so the workflow sticks"
+      ],
+      "addOns": []
+    },
+    {
+      "id": "aps-enablement-sprint",
+      "serviceId": "aps-automation-enablement",
+      "kind": "fixed",
+      "label": "APS and automation enablement sprint",
+      "summary": "Show your team how to connect data and automate with Autodesk Platform Services.",
+      "price": 5500,
+      "weeks": { "min": 2, "max": 3 },
+      "deliverables": [
+        "Connecting data across tools with APS",
+        "A working automation built alongside your team",
+        "Identification of the next repetitive processes to automate",
+        "Guidance so your team can maintain what is built"
+      ],
+      "addOns": []
+    }
+  ],
+  "bundles": [
+    {
+      "id": "discover-then-build",
+      "label": "Discovery credit",
+      "hint": "The discovery sprint fee is credited in full when you build with us.",
+      "credit": "discovery-sprint",
+      "with": ["launchpad", "automation-integration", "custom-platform"],
+      "fraction": 1
+    }
+  ],
+  "guarantees": [
+    { "id": "fixed-scope", "title": "Fixed price, written acceptance", "body": "Every milestone has acceptance criteria agreed before work starts. You pay when they pass." },
+    { "id": "discovery-credit", "title": "Discovery is credited", "body": "If you build with us after a discovery sprint, the sprint fee comes off the build." },
+    { "id": "warranty", "title": "Four weeks of post-launch support", "body": "Defects found after launch are fixed at no charge for four weeks. Extend it as an add-on." },
+    { "id": "ownership", "title": "You own what we build", "body": "Source code, documentation and intellectual property transfer to you on payment." },
+    { "id": "change-control", "title": "No surprise invoices", "body": "Changes are written up and priced from the rate card before any work begins." }
+  ]
+}

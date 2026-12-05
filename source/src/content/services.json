@@ -1,0 +1,228 @@
+{
+  "tracks": [
+    {
+      "id": "advise",
+      "practice": "consulting",
+      "label": "Advise",
+      "tagline": "Know before you build",
+      "summary": "Short, fixed-price engagements that turn an idea or a worry into a clear decision: what to build, how, in what order, and what it will cost.",
+      "icon": "compass",
+      "billing": "Fixed price",
+      "idealFor": [
+        "A promising idea that is not yet specified",
+        "An inherited system nobody fully trusts",
+        "A build decision that needs an independent second opinion"
+      ]
+    },
+    {
+      "id": "build",
+      "practice": "consulting",
+      "label": "Build",
+      "tagline": "Ship the thing",
+      "summary": "End-to-end delivery of products, integrations and automation, from Revit add-ins and APS configurators to web platforms, priced against a scope you can read.",
+      "icon": "hammer",
+      "billing": "Fixed scope, milestone payments",
+      "idealFor": [
+        "A defined product or tool that has to ship this year",
+        "Manual, repetitive work between systems that should be automatic",
+        "A proof of concept that needs to become production software"
+      ]
+    },
+    {
+      "id": "run",
+      "practice": "consulting",
+      "label": "Run",
+      "tagline": "Keep it healthy",
+      "summary": "Monthly care plans for software that matters: monitoring, patching, backups and a pool of engineering hours for improvements.",
+      "icon": "shield-check",
+      "billing": "Monthly subscription",
+      "idealFor": [
+        "A system that went live and now needs an owner",
+        "Teams without in-house engineers for upkeep",
+        "Business-critical tools where downtime is expensive"
+      ]
+    },
+    {
+      "id": "embed",
+      "practice": "consulting",
+      "label": "Embed",
+      "tagline": "Senior capacity, inside your team",
+      "summary": "Technical leadership and hands-on engineering embedded in your team, with standards and mentoring that outlast the engagement.",
+      "icon": "users",
+      "billing": "Monthly, three-month minimum",
+      "idealFor": [
+        "A team that needs senior leadership before a key hire lands",
+        "A large initiative that needs steady delivery capacity",
+        "Leaders who want an experienced sounding board"
+      ]
+    },
+    {
+      "id": "enable",
+      "practice": "coaching",
+      "label": "Enable",
+      "tagline": "Get value from what you already own",
+      "summary": "Coaching that raises adoption maturity: best practices, emerging capabilities and workflows your team keeps using after the sessions end.",
+      "icon": "graduation-cap",
+      "billing": "Fixed sprints or monthly retainer",
+      "idealFor": [
+        "Teams on Autodesk enterprise or business plans under-using them",
+        "Organizations rolling out Forma or APS for the first time",
+        "Leads who want adoption measured, not assumed"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "discovery-sprint",
+      "track": "advise",
+      "name": "Discovery sprint",
+      "summary": "One to two weeks that turn an idea into a scoped, priced plan.",
+      "outcome": "A fixed-scope estimate and roadmap you can take to any builder, including us.",
+      "includes": [
+        "Stakeholder interviews and requirements gathering",
+        "Current-state process map",
+        "Solution architecture options with trade-offs",
+        "Feasibility study and risk register",
+        "Phased implementation roadmap"
+      ]
+    },
+    {
+      "id": "architecture-review",
+      "track": "advise",
+      "name": "Architecture review",
+      "summary": "An independent read of an existing system: what is solid, what is risky, what to fix first.",
+      "outcome": "A prioritised remediation plan with effort attached to every finding.",
+      "includes": [
+        "Code, dependency and infrastructure review",
+        "Security and scalability assessment",
+        "Technology recommendations",
+        "Readout for technical and business stakeholders"
+      ]
+    },
+    {
+      "id": "launchpad",
+      "track": "build",
+      "name": "Launchpad",
+      "summary": "A focused product, internal tool or MVP, designed and built end to end.",
+      "outcome": "Production software in your repository, with tests, deployment and a handover.",
+      "includes": [
+        "Web application development",
+        "Revit add-in development",
+        "Database design and optimization",
+        "API development and integration",
+        "Testing and quality assurance",
+        "Post-deployment support (4 weeks)"
+      ]
+    },
+    {
+      "id": "automation-integration",
+      "track": "build",
+      "name": "Automation and integration",
+      "summary": "Connect systems and remove repetitive work across Revit, Autodesk Platform Services, ERP and CRM.",
+      "outcome": "Manual hand-offs replaced by monitored, tested automation.",
+      "includes": [
+        "APS and Autodesk Platform Services integration",
+        "Revit API automation and add-ins",
+        "ERP, CRM and PLM connectors",
+        "Workflow automation with monitoring and alerts",
+        "Post-deployment support (4 weeks)"
+      ]
+    },
+    {
+      "id": "custom-platform",
+      "track": "build",
+      "name": "Custom platform",
+      "summary": "A multi-module system designed to grow with your business, delivered in phases.",
+      "outcome": "A working release every four weeks and a platform your team can extend.",
+      "includes": [
+        "Product and architecture design",
+        "Phased delivery with working releases",
+        "CI/CD, infrastructure as code and observability",
+        "Architecture decision records and documentation",
+        "Post-deployment support (4 weeks)"
+      ]
+    },
+    {
+      "id": "care-plans",
+      "track": "run",
+      "name": "Care plans",
+      "summary": "Monitoring, patching, backups and a pool of engineering hours each month.",
+      "outcome": "Software that stays secure, current and improving without a full-time hire.",
+      "includes": [
+        "Uptime and error monitoring",
+        "Monthly dependency and security patching",
+        "Verified backups and restore tests",
+        "Included engineering hours for fixes and improvements",
+        "Monthly health report"
+      ]
+    },
+    {
+      "id": "team-augmentation",
+      "track": "embed",
+      "name": "Team augmentation and leadership",
+      "summary": "Technical leadership embedded in your team, with standards and mentoring that outlast the engagement.",
+      "outcome": "A stronger team and a delivery pace that continues after the engagement.",
+      "includes": [
+        "Technical leadership and architecture",
+        "Code review and quality standards",
+        "Team mentoring and knowledge transfer",
+        "Risk mitigation and best practices",
+        "Stakeholder management"
+      ]
+    },
+    {
+      "id": "strategic-advisory",
+      "track": "embed",
+      "name": "Strategic advisory and transformation",
+      "summary": "Long-range technology strategy, due diligence and executive-level guidance.",
+      "outcome": "A defensible technology direction and the evidence to back it.",
+      "includes": [
+        "Strategic planning and roadmapping",
+        "Digital transformation strategy",
+        "Technology M&A due diligence",
+        "Enterprise architecture consulting",
+        "Executive mentoring and quarterly business reviews"
+      ]
+    },
+    {
+      "id": "adoption-coaching",
+      "track": "enable",
+      "name": "Adoption and enablement coaching",
+      "summary": "Coaching teams on best practices and emerging capabilities so they get value from what they already own.",
+      "outcome": "A measurable lift in adoption maturity and a playbook the team owns.",
+      "includes": [
+        "Current-state review of workflows and friction points",
+        "Best-practice coaching for enterprise and business plan customers",
+        "Guidance on emerging Autodesk capabilities",
+        "Adoption maturity assessment and improvement plan",
+        "Business insights tied to measurable outcomes"
+      ]
+    },
+    {
+      "id": "forma-enablement",
+      "track": "enable",
+      "name": "Autodesk Forma enablement",
+      "summary": "Introducing Forma into early-stage planning and design workflows.",
+      "outcome": "Your planning team using Forma in real projects, not just in demos.",
+      "includes": [
+        "Forma onboarding for planning and design teams",
+        "Early-stage workflow design",
+        "Hands-on working sessions",
+        "Handover guidance so the workflow sticks"
+      ]
+    },
+    {
+      "id": "aps-automation-enablement",
+      "track": "enable",
+      "name": "APS and automation enablement",
+      "summary": "Using Autodesk Platform Services to connect data, and automation to remove repetitive work.",
+      "outcome": "Your team able to build and maintain its own first automations.",
+      "includes": [
+        "Connecting data across tools with Autodesk Platform Services",
+        "Building tailored digital experiences on customer data",
+        "Identifying and automating repetitive processes",
+        "Enabling internal teams to maintain what gets built"
+      ]
+    }
+  ]
+}

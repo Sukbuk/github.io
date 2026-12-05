@@ -19,15 +19,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: 'source/package-lock.json'
 
       - name: Install dependencies
         run: cd source && npm ci
 
-      - name: Build
-        run: cd source && npm run build
+      # Content validation, contrast check, typecheck, lint, unit tests, production build and per-route static emission.
+      - name: Verify and build
+        run: cd source && npm run verify
 
       - name: Deploy to GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'

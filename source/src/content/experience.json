@@ -1,0 +1,182 @@
+[
+  {
+    "id": "autodesk-apps-systems-engineer",
+    "company": "Autodesk",
+    "position": "Sr. Technical Adoption Specialist",
+    "location": "Boston, MA",
+    "type": "Full-time",
+    "startDate": "2026-10",
+    "endDate": null,
+    "current": true,
+    "description": "Coaching enterprise and business plan customers on best practices, emerging capabilities, and business insights across AECO technologies.",
+    "highlights": [
+      "Coach customer teams toward higher technology adoption maturity",
+      "Drive adoption and business value through Autodesk Forma",
+      "Connect data and build tailored digital experiences with Autodesk Platform Services",
+      "Deliver automation that helps customers connect workflows and scale innovation"
+    ],
+    "skills": [
+      "Coaching",
+      "Technology Adoption",
+      "Autodesk Forma",
+      "Autodesk APS",
+      "Automation"
+    ]
+  },
+  {
+    "id": "autodesk-senior-technology-consultant",
+    "company": "Autodesk",
+    "position": "Senior Technology Consultant",
+    "location": "Boston, MA",
+    "type": "Full-time",
+    "startDate": "2024-04",
+    "endDate": "2026-10",
+    "current": false,
+    "description": "Worked with enterprise customers to design, build, and deliver customized and configured solutions for their enterprise application integrations.",
+    "highlights": [
+      "Partnered directly with customer technical teams on integration requirements",
+      "Led project scoping, planning, and constraints definition",
+      "Delivered applications on Autodesk Platform Services cloud and on-premise products"
+    ],
+    "skills": [
+      "Solution Architecture",
+      "Enterprise Integration",
+      "Autodesk APS",
+      "Project Scoping"
+    ]
+  },
+  {
+    "id": "autodesk-technical-consultant",
+    "company": "Autodesk",
+    "position": "Technical Consultant",
+    "location": "Boston, MA",
+    "type": "Full-time",
+    "startDate": "2022-05",
+    "endDate": "2024-04",
+    "current": false,
+    "description": "Architected, developed, and delivered custom software integrations for Autodesk's enterprise customers.",
+    "highlights": [
+      "Led technical teams on custom Revit add-in development",
+      "Delivered proof-of-concept solutions through to production",
+      "Architected scalable APS-powered solutions",
+      "Managed complex integrations with Salesforce and Autodesk platforms"
+    ],
+    "skills": [
+      "Revit API",
+      ".NET/C#",
+      "Autodesk APS",
+      "Salesforce",
+      "Consulting"
+    ]
+  },
+  {
+    "id": "asc-bim-supervisor",
+    "company": "ASC Engineered Solutions",
+    "position": "BIM and Digital Solutions Supervisor",
+    "location": "North Kingstown, RI",
+    "type": "Full-time",
+    "startDate": "2021-04",
+    "endDate": "2022-05",
+    "current": false,
+    "description": "Managed a high-performing team overseeing the development, coordination, and syndication of the company's BIM assets.",
+    "highlights": [
+      "Managed the team responsible for BIM content development",
+      "Designed and developed the ASC Tools for Revit application",
+      "Established BIM and CAD content partnerships",
+      "Led customer-facing training and support initiatives"
+    ],
+    "skills": [
+      "Team Leadership",
+      "BIM Management",
+      "Revit Development",
+      "Process Improvement"
+    ]
+  },
+  {
+    "id": "anvil-revit-designer",
+    "company": "Anvil International",
+    "position": "Sr. Revit Designer / BIM Coordinator",
+    "location": "North Kingstown, RI",
+    "type": "Full-time",
+    "startDate": "2018-08",
+    "endDate": "2021-04",
+    "current": false,
+    "description": "Produced and coordinated Revit content and BIM deliverables, and built the automation that supported them.",
+    "highlights": [
+      "Authored and coordinated manufacturer BIM content",
+      "Automated repetitive modelling and documentation tasks",
+      "Supported design teams with BIM standards and troubleshooting"
+    ],
+    "skills": [
+      "Revit",
+      "BIM Coordination",
+      "Automation",
+      "CAD Standards"
+    ]
+  },
+  {
+    "id": "schneider-test-engineer",
+    "company": "Schneider Electric",
+    "position": "Test Engineer",
+    "location": "Foxboro, MA",
+    "type": "Full-time",
+    "startDate": "2016-06",
+    "endDate": "2018-07",
+    "current": false,
+    "description": "Developed test plans, procedures, and documentation for electrical and electronic process test equipment.",
+    "highlights": [
+      "Created comprehensive test procedures and documentation",
+      "Coordinated equipment calibration plant-wide",
+      "Supported manufacturing and testing of the pneumatic product line",
+      "Ensured quality standards and compliance"
+    ],
+    "skills": [
+      "Test Engineering",
+      "Quality Assurance",
+      "Documentation",
+      "Equipment Management"
+    ]
+  },
+  {
+    "id": "invensys-manufacturing-engineer",
+    "company": "Invensys",
+    "formerly": "Acquired by Schneider Electric",
+    "position": "Manufacturing Engineer",
+    "location": "Foxboro, MA",
+    "type": "Full-time",
+    "startDate": "2013-08",
+    "endDate": "2016-05",
+    "current": false,
+    "description": "Supported manufacturing operations for process control product lines.",
+    "highlights": [
+      "Improved manufacturing processes and work instructions",
+      "Supported production troubleshooting and tooling",
+      "Carried process improvements through to the shop floor"
+    ],
+    "skills": [
+      "Manufacturing Engineering",
+      "Process Improvement",
+      "Tooling"
+    ]
+  },
+  {
+    "id": "seaside-cnc-programmer",
+    "company": "Seaside Casual / Arnold Lumber Company",
+    "position": "CNC Programmer",
+    "location": "Rhode Island",
+    "type": "Full-time",
+    "startDate": "2011-11",
+    "endDate": "2013-05",
+    "current": false,
+    "description": "Programmed and ran CNC equipment for production woodworking.",
+    "highlights": [
+      "Wrote and optimised CNC programs for production parts",
+      "Set up and proved out jobs on the floor"
+    ],
+    "skills": [
+      "CNC Programming",
+      "CAM",
+      "Manufacturing"
+    ]
+  }
+]

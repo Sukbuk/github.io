@@ -1,0 +1,253 @@
+{
+  "stages": [
+    { "id": "lead", "label": "Lead", "hint": "New enquiry. Needs a first reply.", "probability": 0.1, "kind": "open" },
+    { "id": "qualified", "label": "Qualified", "hint": "Real need, budget and a timeline.", "probability": 0.25, "kind": "open" },
+    { "id": "discovery", "label": "Discovery", "hint": "Scoping the work together.", "probability": 0.4, "kind": "open" },
+    { "id": "proposal", "label": "Proposal", "hint": "Quote or statement of work sent.", "probability": 0.6, "kind": "open" },
+    { "id": "negotiation", "label": "Negotiation", "hint": "Terms and dates being agreed.", "probability": 0.8, "kind": "open" },
+    { "id": "won", "label": "Won", "hint": "Signed and scheduled.", "probability": 1, "kind": "won" },
+    { "id": "lost", "label": "Lost", "hint": "Closed without a deal.", "probability": 0, "kind": "lost" }
+  ],
+  "sources": [
+    { "id": "website-quote", "label": "Instant quote" },
+    { "id": "website-contact", "label": "Contact form" },
+    { "id": "website-booking", "label": "Booked call" },
+    { "id": "referral", "label": "Referral" },
+    { "id": "linkedin", "label": "LinkedIn" },
+    { "id": "aps-community", "label": "APS community" },
+    { "id": "outbound", "label": "Outbound" },
+    { "id": "repeat", "label": "Repeat client" }
+  ],
+  "lostReasons": [
+    "Chose to build in-house",
+    "Timing: pushed to a later date",
+    "Budget not approved",
+    "Went with another vendor",
+    "No response",
+    "Out of scope for what we do"
+  ],
+  "scoring": {
+    "base": 20,
+    "hot": 70,
+    "warm": 45,
+    "rules": [
+      { "id": "built-quote", "label": "Built a quote", "when": { "on": "signal", "signal": "quote-built" }, "points": 15 },
+      { "id": "shared-quote", "label": "Shared or saved a quote", "when": { "on": "signal", "signal": "quote-shared" }, "points": 8 },
+      { "id": "viewed-pricing", "label": "Viewed pricing", "when": { "on": "signal", "signal": "pricing-viewed" }, "points": 6 },
+      { "id": "finished-assessment", "label": "Completed the readiness assessment", "when": { "on": "signal", "signal": "readiness-completed" }, "points": 10 },
+      { "id": "used-roi", "label": "Used the ROI calculator", "when": { "on": "signal", "signal": "roi-calculated" }, "points": 8 },
+      { "id": "used-finder", "label": "Used the solution finder", "when": { "on": "signal", "signal": "finder-used" }, "points": 4 },
+      { "id": "read-article", "label": "Read an article", "when": { "on": "signal", "signal": "article-read" }, "points": 3 },
+      { "id": "this-quarter", "label": "Wants to start this quarter", "when": { "on": "field", "field": "timeline", "equals": "this-quarter" }, "points": 12 },
+      { "id": "exploring", "label": "Just exploring", "when": { "on": "field", "field": "timeline", "equals": "exploring" }, "points": -8 },
+      { "id": "big-budget", "label": "Budget above $50,000", "when": { "on": "field", "field": "budget", "equals": "50k-plus" }, "points": 15 },
+      { "id": "mid-budget", "label": "Budget $15,000 to $50,000", "when": { "on": "field", "field": "budget", "equals": "15k-50k" }, "points": 10 },
+      { "id": "small-budget", "label": "Budget under $5,000", "when": { "on": "field", "field": "budget", "equals": "under-5k" }, "points": -10 },
+      { "id": "large-estimate", "label": "Estimate above $40,000", "when": { "on": "value", "atLeast": 40000 }, "points": 10 },
+      { "id": "work-email", "label": "Work email address", "when": { "on": "businessEmail" }, "points": 10 },
+      { "id": "gave-phone", "label": "Shared a phone number", "when": { "on": "phone" }, "points": 5 }
+    ]
+  },
+  "service": {
+    "firstReplyHours": 48,
+    "staleDays": 14
+  },
+  "seed": {
+    "accounts": [
+      { "id": "harborline-structures", "name": "Harborline Structures", "industry": "Structural steel fabrication", "size": "120 to 250", "location": "Providence, RI" },
+      { "id": "meridian-data-halls", "name": "Meridian Data Halls", "industry": "Data center infrastructure", "size": "500+", "location": "Ashburn, VA" },
+      { "id": "alder-and-finch", "name": "Alder and Finch Architects", "industry": "Architecture", "size": "40 to 80", "location": "Boston, MA" },
+      { "id": "copperleaf-mechanical", "name": "Copperleaf Mechanical", "industry": "MEP contracting", "size": "250 to 500", "location": "Hartford, CT" },
+      { "id": "tidewater-modular", "name": "Tidewater Modular", "industry": "Modular construction", "size": "60 to 120", "location": "Norfolk, VA" },
+      { "id": "brightfield-developers", "name": "Brightfield Developers", "industry": "Real estate development", "size": "30 to 60", "location": "Charlotte, NC" },
+      { "id": "kestrel-controls", "name": "Kestrel Controls", "industry": "Industrial automation", "size": "120 to 250", "location": "Rochester, NY" },
+      { "id": "lumen-steelworks", "name": "Lumen Steelworks", "industry": "Building products", "size": "500+", "location": "Pittsburgh, PA" },
+      { "id": "redwood-facade", "name": "Redwood Facade Systems", "industry": "Facade engineering", "size": "60 to 120", "location": "Portland, OR" },
+      { "id": "anvil-supply", "name": "Anvil Industrial Supply", "industry": "Industrial distribution", "size": "250 to 500", "location": "Columbus, OH" },
+      { "id": "seabrook-engineering", "name": "Seabrook Engineering", "industry": "Civil engineering", "size": "80 to 150", "location": "Portland, ME" },
+      { "id": "granite-ridge-builders", "name": "Granite Ridge Builders", "industry": "General contracting", "size": "120 to 250", "location": "Manchester, NH" },
+      { "id": "verity-energy", "name": "Verity Energy Services", "industry": "Energy services", "size": "500+", "location": "Houston, TX" }
+    ],
+    "contacts": [
+      { "id": "c-harborline", "accountId": "harborline-structures", "name": "Dana Okafor", "title": "Director of Engineering", "email": "dana.okafor@harborline.example", "phone": "+1 401 555 0142" },
+      { "id": "c-meridian", "accountId": "meridian-data-halls", "name": "Marcus Lindqvist", "title": "Head of Design Technology", "email": "marcus.lindqvist@meridian.example" },
+      { "id": "c-alder", "accountId": "alder-and-finch", "name": "Priya Raman", "title": "Associate Principal", "email": "priya.raman@alderfinch.example" },
+      { "id": "c-copperleaf", "accountId": "copperleaf-mechanical", "name": "Tomas Herrera", "title": "VP of Preconstruction", "email": "tomas.herrera@copperleaf.example", "phone": "+1 860 555 0187" },
+      { "id": "c-tidewater", "accountId": "tidewater-modular", "name": "Grace Whitlock", "title": "Chief Operating Officer", "email": "grace.whitlock@tidewater.example" },
+      { "id": "c-brightfield", "accountId": "brightfield-developers", "name": "Sam Adeyemi", "title": "Technology Manager", "email": "sam.adeyemi@brightfield.example" },
+      { "id": "c-kestrel", "accountId": "kestrel-controls", "name": "Lena Brandt", "title": "IT Manager", "email": "lena.brandt@kestrel.example" },
+      { "id": "c-lumen", "accountId": "lumen-steelworks", "name": "Owen Castellano", "title": "BIM Lead", "email": "owen.castellano@lumen.example" },
+      { "id": "c-redwood", "accountId": "redwood-facade", "name": "Hana Takeda", "title": "Design Technology Lead", "email": "hana.takeda@redwoodfacade.example" },
+      { "id": "c-anvil", "accountId": "anvil-supply", "name": "Victor Almeida", "title": "Director of Digital", "email": "victor.almeida@anvilsupply.example" },
+      { "id": "c-seabrook", "accountId": "seabrook-engineering", "name": "Ruth Kowalski", "title": "Principal Engineer", "email": "ruth.kowalski@seabrook.example" },
+      { "id": "c-granite", "accountId": "granite-ridge-builders", "name": "Eli Donovan", "title": "Operations Manager", "email": "eli.donovan@graniteridge.example", "phone": "+1 603 555 0116" },
+      { "id": "c-verity", "accountId": "verity-energy", "name": "Naomi Fairchild", "title": "Chief Technology Officer", "email": "naomi.fairchild@verity.example" }
+    ],
+    "deals": [
+      {
+        "id": "d-meridian-phase-2", "accountId": "meridian-data-halls", "contactId": "c-meridian",
+        "title": "Charger placement automation, phase 2", "stage": "negotiation", "value": 84000, "track": "build",
+        "source": "repeat", "score": 91, "createdDaysAgo": 58, "touchedDaysAgo": 1, "closeInDays": 6,
+        "summary": "Extend the Revit add-in to a second building type and roll it out to the regional design teams.",
+        "packageIds": ["automation-integration"]
+      },
+      {
+        "id": "d-harborline-add-in", "accountId": "harborline-structures", "contactId": "c-harborline",
+        "title": "Revit fabrication add-in", "stage": "proposal", "value": 38000, "track": "build",
+        "source": "referral", "score": 78, "createdDaysAgo": 34, "touchedDaysAgo": 3, "closeInDays": 12,
+        "summary": "Generate fabrication detail sheets and cut lists directly from the structural model.",
+        "packageIds": ["launchpad"]
+      },
+      {
+        "id": "d-lumen-embedded", "accountId": "lumen-steelworks", "contactId": "c-lumen",
+        "title": "Embedded senior engineer, first quarter", "stage": "proposal", "value": 270000, "mrr": 22500, "track": "embed",
+        "source": "outbound", "score": 69, "createdDaysAgo": 40, "touchedDaysAgo": 6, "closeInDays": 20,
+        "summary": "Embed a senior engineer in the product configurator team for twelve months.",
+        "packageIds": ["embedded-senior"]
+      },
+      {
+        "id": "d-verity-strategy", "accountId": "verity-energy", "contactId": "c-verity",
+        "title": "Grid data strategy advisory", "stage": "discovery", "value": 45000, "track": "embed",
+        "source": "outbound", "score": 60, "createdDaysAgo": 26, "touchedDaysAgo": 5, "closeInDays": 25,
+        "summary": "Technology due diligence and a three-year data platform roadmap ahead of an acquisition.",
+        "packageIds": ["strategic-advisory"]
+      },
+      {
+        "id": "d-copperleaf-discovery", "accountId": "copperleaf-mechanical", "contactId": "c-copperleaf",
+        "title": "Spec-to-model integration discovery", "stage": "discovery", "value": 5000, "track": "advise",
+        "source": "website-quote", "score": 66, "createdDaysAgo": 18, "touchedDaysAgo": 2, "closeInDays": 9,
+        "summary": "Scope how equipment specifications could drive Revit family selection automatically.",
+        "packageIds": ["discovery-sprint"]
+      },
+      {
+        "id": "d-tidewater-configurator", "accountId": "tidewater-modular", "contactId": "c-tidewater",
+        "title": "Configurator for modular units", "stage": "qualified", "value": 62000, "track": "build",
+        "source": "aps-community", "score": 64, "createdDaysAgo": 10, "touchedDaysAgo": 4, "closeInDays": 35,
+        "summary": "A customer-facing configurator with a live 3D view and a priced bill of materials.",
+        "packageIds": ["custom-platform"]
+      },
+      {
+        "id": "d-granite-enablement", "accountId": "granite-ridge-builders", "contactId": "c-granite",
+        "title": "Enablement retainer", "stage": "qualified", "value": 33600, "mrr": 2800, "track": "enable",
+        "source": "linkedin", "score": 58, "createdDaysAgo": 30, "touchedDaysAgo": 16, "closeInDays": 40,
+        "summary": "Monthly coaching for the project controls team after a platform rollout.",
+        "packageIds": ["enablement-retainer"]
+      },
+      {
+        "id": "d-kestrel-sync", "accountId": "kestrel-controls", "contactId": "c-kestrel",
+        "title": "PLM to ERP sync", "stage": "lead", "value": 22000, "track": "build",
+        "source": "website-contact", "score": 52, "createdDaysAgo": 2, "touchedDaysAgo": 2, "closeInDays": 45,
+        "summary": "Contact form: part masters are re-keyed from the PLM into the ERP by hand each week.",
+        "packageIds": ["automation-integration"]
+      },
+      {
+        "id": "d-redwood-workshop", "accountId": "redwood-facade", "contactId": "c-redwood",
+        "title": "Readiness review and Forma workshop", "stage": "lead", "value": 2400, "track": "enable",
+        "source": "website-booking", "score": 48, "createdDaysAgo": 1, "touchedDaysAgo": 1,
+        "summary": "Booked an adoption review through the site. Interested in Forma for early massing studies.",
+        "packageIds": ["forma-workshop"]
+      },
+      {
+        "id": "d-alder-forma", "accountId": "alder-and-finch", "contactId": "c-alder",
+        "title": "Forma adoption sprint", "stage": "won", "value": 7500, "track": "enable",
+        "source": "linkedin", "score": 72, "createdDaysAgo": 52, "touchedDaysAgo": 21, "closedDaysAgo": 21,
+        "summary": "Four-week adoption sprint for the planning studio, finished with a team playbook.",
+        "packageIds": ["adoption-sprint"]
+      },
+      {
+        "id": "d-copperleaf-care", "accountId": "copperleaf-mechanical", "contactId": "c-copperleaf",
+        "title": "Care Essential for the takeoff tool", "stage": "won", "value": 14400, "mrr": 1200, "track": "run",
+        "source": "repeat", "score": 74, "createdDaysAgo": 44, "touchedDaysAgo": 30, "closedDaysAgo": 30,
+        "summary": "Monitoring, patching and eight engineering hours a month for the internal takeoff tool.",
+        "packageIds": ["care-essential"]
+      },
+      {
+        "id": "d-brightfield-care", "accountId": "brightfield-developers", "contactId": "c-brightfield",
+        "title": "Care Growth for the leasing portal", "stage": "won", "value": 38400, "mrr": 3200, "track": "run",
+        "source": "referral", "score": 80, "createdDaysAgo": 96, "touchedDaysAgo": 12, "closedDaysAgo": 75,
+        "summary": "Twenty-four hours a month for fixes and improvements, with a quarterly roadmap review.",
+        "packageIds": ["care-growth"]
+      },
+      {
+        "id": "d-seabrook-review", "accountId": "seabrook-engineering", "contactId": "c-seabrook",
+        "title": "Architecture review of the survey platform", "stage": "won", "value": 12000, "track": "advise",
+        "source": "referral", "score": 77, "createdDaysAgo": 130, "touchedDaysAgo": 110, "closedDaysAgo": 110,
+        "summary": "Independent review ahead of a funding round, with a prioritised remediation plan.",
+        "packageIds": ["architecture-review"]
+      },
+      {
+        "id": "d-lumen-workshop", "accountId": "lumen-steelworks", "contactId": "c-lumen",
+        "title": "Forma enablement workshop", "stage": "won", "value": 2400, "track": "enable",
+        "source": "website-booking", "score": 61, "createdDaysAgo": 140, "touchedDaysAgo": 130, "closedDaysAgo": 130,
+        "summary": "One-day hands-on workshop for the early-stage design group.",
+        "packageIds": ["forma-workshop"]
+      },
+      {
+        "id": "d-meridian-phase-1", "accountId": "meridian-data-halls", "contactId": "c-meridian",
+        "title": "Charger placement automation, phase 1", "stage": "won", "value": 96000, "track": "build",
+        "source": "referral", "score": 88, "createdDaysAgo": 220, "touchedDaysAgo": 160, "closedDaysAgo": 160,
+        "summary": "Revit add-in that automates parking lot design, circuiting and annotated sheets.",
+        "packageIds": ["automation-integration"]
+      },
+      {
+        "id": "d-anvil-portal", "accountId": "anvil-supply", "contactId": "c-anvil",
+        "title": "Customer quote portal", "stage": "lost", "value": 28000, "track": "build",
+        "source": "website-quote", "score": 55, "createdDaysAgo": 90, "touchedDaysAgo": 40, "closedDaysAgo": 40,
+        "lostReason": "Chose to build in-house",
+        "summary": "Built a quote through the site. Decided to hire an internal developer instead.",
+        "packageIds": ["launchpad"]
+      },
+      {
+        "id": "d-tidewater-site", "accountId": "tidewater-modular", "contactId": "c-tidewater",
+        "title": "Marketing site and CPQ pilot", "stage": "lost", "value": 18000, "track": "build",
+        "source": "website-contact", "score": 40, "createdDaysAgo": 130, "touchedDaysAgo": 95, "closedDaysAgo": 95,
+        "lostReason": "Timing: pushed to a later date",
+        "summary": "Pilot paused until the next fiscal year. Re-engaged later through the APS community.",
+        "packageIds": ["launchpad"]
+      }
+    ],
+    "activities": [
+      { "dealId": "d-meridian-phase-2", "type": "email", "daysAgo": 58, "text": "Marcus asked whether the add-in could handle a second building type." },
+      { "dealId": "d-meridian-phase-2", "type": "meeting", "daysAgo": 44, "text": "Scoping session with design technology and two regional leads." },
+      { "dealId": "d-meridian-phase-2", "type": "quote", "daysAgo": 20, "text": "Sent quote for $84,000 over three milestones." },
+      { "dealId": "d-meridian-phase-2", "type": "call", "daysAgo": 1, "text": "Procurement needs the security addendum. Agreed to send it by Thursday." },
+      { "dealId": "d-harborline-add-in", "type": "note", "daysAgo": 34, "text": "Referral from a former colleague. Detail sheets are drawn by hand today." },
+      { "dealId": "d-harborline-add-in", "type": "meeting", "daysAgo": 21, "text": "Walked through two real projects to size the work." },
+      { "dealId": "d-harborline-add-in", "type": "quote", "daysAgo": 8, "text": "Sent quote for $38,000 with two integrations and one extra role." },
+      { "dealId": "d-harborline-add-in", "type": "email", "daysAgo": 3, "text": "Dana confirmed budget is approved and asked about start dates." },
+      { "dealId": "d-lumen-embedded", "type": "meeting", "daysAgo": 40, "text": "Intro call with the BIM lead and the head of product." },
+      { "dealId": "d-lumen-embedded", "type": "quote", "daysAgo": 14, "text": "Sent proposal for a twelve-month embedded engagement." },
+      { "dealId": "d-lumen-embedded", "type": "email", "daysAgo": 6, "text": "Owen is aligning with finance on the contract term." },
+      { "dealId": "d-verity-strategy", "type": "call", "daysAgo": 26, "text": "Introductory call with the CTO about due diligence timing." },
+      { "dealId": "d-verity-strategy", "type": "meeting", "daysAgo": 12, "text": "Scoping session. Two data platforms and one vendor contract in scope." },
+      { "dealId": "d-verity-strategy", "type": "email", "daysAgo": 5, "text": "Sent a draft statement of work for review." },
+      { "dealId": "d-copperleaf-discovery", "type": "system", "daysAgo": 18, "text": "Created from an instant quote: discovery sprint, unknowns." },
+      { "dealId": "d-copperleaf-discovery", "type": "call", "daysAgo": 9, "text": "Booked a scoping session for next week." },
+      { "dealId": "d-copperleaf-discovery", "type": "meeting", "daysAgo": 2, "text": "Discovery kick-off with preconstruction and two estimators." },
+      { "dealId": "d-tidewater-configurator", "type": "note", "daysAgo": 10, "text": "Met at an APS community session. Wants a configurator for their unit catalogue." },
+      { "dealId": "d-tidewater-configurator", "type": "email", "daysAgo": 4, "text": "Sent the Custom platform price range and a discovery sprint suggestion." },
+      { "dealId": "d-granite-enablement", "type": "email", "daysAgo": 30, "text": "Eli asked about ongoing coaching after the rollout." },
+      { "dealId": "d-granite-enablement", "type": "call", "daysAgo": 16, "text": "Reviewed the retainer. Waiting on budget confirmation." },
+      { "dealId": "d-kestrel-sync", "type": "system", "daysAgo": 2, "text": "Contact form submitted. Score 52. Signals: pricing-viewed, article-read." },
+      { "dealId": "d-redwood-workshop", "type": "system", "daysAgo": 1, "text": "Booked an adoption review for next week through the site." },
+      { "dealId": "d-alder-forma", "type": "meeting", "daysAgo": 45, "text": "Kick-off with the planning studio." },
+      { "dealId": "d-alder-forma", "type": "note", "daysAgo": 21, "text": "Final session delivered. Playbook handed over. Invoice sent." },
+      { "dealId": "d-copperleaf-care", "type": "note", "daysAgo": 30, "text": "Care Essential started. First health report due in four weeks." },
+      { "dealId": "d-brightfield-care", "type": "meeting", "daysAgo": 12, "text": "Quarterly roadmap review. Two enhancements prioritised." },
+      { "dealId": "d-anvil-portal", "type": "quote", "daysAgo": 70, "text": "Built a $28,000 quote on the site and shared it." },
+      { "dealId": "d-anvil-portal", "type": "email", "daysAgo": 40, "text": "Victor let us know they will hire an in-house developer." },
+      { "dealId": "d-tidewater-site", "type": "email", "daysAgo": 95, "text": "Paused until next fiscal year." }
+    ],
+    "tasks": [
+      { "dealId": "d-meridian-phase-2", "title": "Send the security addendum to Meridian procurement", "dueInDays": 2, "priority": "high" },
+      { "dealId": "d-harborline-add-in", "title": "Propose start dates to Dana", "dueInDays": 1, "priority": "high" },
+      { "dealId": "d-kestrel-sync", "title": "Reply to Kestrel with two scoping questions", "dueInDays": 0, "priority": "high" },
+      { "dealId": "d-redwood-workshop", "title": "Prepare for the adoption review with Redwood", "dueInDays": 4, "priority": "normal" },
+      { "dealId": "d-granite-enablement", "title": "Check in with Eli about the retainer budget", "dueInDays": -2, "priority": "normal" },
+      { "dealId": "d-verity-strategy", "title": "Revise the statement of work after Naomi's comments", "dueInDays": 3, "priority": "normal" },
+      { "dealId": "d-brightfield-care", "title": "Send the monthly health report", "dueInDays": 8, "priority": "low" },
+      { "dealId": "d-alder-forma", "title": "Confirm the final milestone invoice was paid", "dueInDays": -5, "priority": "low", "done": true },
+      { "title": "Review the pricing table against actual hours", "dueInDays": 14, "priority": "low" }
+    ]
+  }
+}

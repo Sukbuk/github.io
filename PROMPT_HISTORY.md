@@ -100,3 +100,40 @@ docs/plan/
 
 **Result**: Complete, production-ready static website showcasing professional expertise, fully deployable to GitHub.io with room for expansion. All infrastructure in place for continuous deployment via GitHub Actions.
 
+---
+
+## UI/UX rebuild (feat/ui-updates)
+
+**Date**: 2026-11-15
+
+**Prompt**:
+
+> /ui-ux-pro-max /ui-skills /ui-ux-designer Analyze the project and reference projects. Plan to implement a new and improved UI/UX. reference the @docs/project-references/aps-configurator-inventor for design tokens and color pallet. be creative and make this UI innovative and attractive
+
+**Follow-up**: approved the plan ("approved start implmentation") after choosing a dark-first dual theme and a configurator-style hero with bill-of-materials project rows.
+
+**Result**: tokens adapted from the reference, light and dark themes, configurator-driven portfolio, rebuilt shell and pages. See `docs/tasks/todo.md` section 9.
+
+---
+
+## Content layer and coaching pivot (feat/ui-updates)
+
+**Date**: 2026-11-17
+
+**Prompt**:
+
+> looks good. update to reflect latest linkedin profile - https://www.linkedin.com/in/sukosulaimon/ . still highlight the consulting exp, but also harp on the recent coaching pivot. Also plan for a reasonable cms format to manage the variable data of the site, possibly a master JSON or something similar.
+
+**Result**: Zod-validated content layer under `src/content/`, dual-practice model with draft gating, credentials and pillars sourced from the Aug 2026 resume PDF, SPA 404 fallback and a real not-found page. Coaching content blocked: LinkedIn returns HTTP 999 to automated clients. See `docs/tasks/todo.md` sections 10-15.
+
+---
+
+## Spec Engine completion
+
+**Date**: 2026-12-02
+
+**Prompt**:
+
+> complete open tasks
+
+**Result**: Finished the remaining Spec Engine work, documented the local-first CRM, fixed a mobile navigation overflow found in the responsive browser matrix, and recorded verification in `docs/tasks/todo.md`.

@@ -1,0 +1,81 @@
+{
+  "name": "Suko Sulaimon",
+  "title": "Sr. Applications Systems Engineer",
+  "tagline": "Technologist. Developer. AECO tech specialist.",
+  "hero": {
+    "eyebrow": "Software and adoption consulting for AECO teams",
+    "headline": "Know what it costs, when it ships, and who builds it, before the first call.",
+    "lede": "Fixed-scope projects, monthly care plans and adoption coaching on Autodesk Platform Services, Revit and Forma. Answer four questions to find your fit, price a project in minutes, or book time directly."
+  },
+  "email": "SukoSulaimon@gmail.com",
+  "phone": "+1 (401) 919-0063",
+  "location": "Greater Boston, MA",
+  "remote": true,
+  "bio": "Sr. Technical Adoption Specialist at Autodesk. I help enterprise customers turn Autodesk technology into practical, measurable value across the architecture, engineering, construction, and operations industry.",
+  "summary": "I help enterprise customers turn Autodesk technology into practical, measurable value across the AECO industry. I work closely with teams to understand how they operate today, where friction exists, and where new capabilities create real improvement — then I coach them on the best practices and emerging technologies that raise their adoption maturity. My focus is Autodesk Forma, Autodesk Platform Services, and custom automation. The goal is to make technology feel actionable rather than abstract.",
+  "focus": [
+    "Autodesk Forma",
+    "Autodesk Platform Services",
+    "Custom automation"
+  ],
+  "strengths": [
+    "Technology adoption and enablement coaching",
+    "Software solutions architecture, development, and integration",
+    "Enterprise application integration on Autodesk Platform Services",
+    "Process continuous improvement"
+  ],
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/SukoSulaimon"
+  },
+  "seo": {
+    "url": "https://suko.dev",
+    "defaultTitle": "Suko Sulaimon | Technologist, developer, AECO tech specialist",
+    "description": "Sr. Technical Adoption Specialist at Autodesk. I coach enterprise AECO teams on technology adoption and build custom solutions on Autodesk Forma, Autodesk Platform Services, and automation."
+  },
+  "practices": [
+    {
+      "id": "consulting",
+      "label": "Consulting",
+      "headline": "Architecting enterprise solutions",
+      "summary": "Designing, building, and delivering customized solutions for enterprise application integrations — from scoping and constraints through delivery, on Autodesk Platform Services cloud and on-premise products.",
+      "cta": {
+        "label": "Discuss a project",
+        "to": "/contact"
+      },
+      "draft": false
+    },
+    {
+      "id": "coaching",
+      "label": "Coaching",
+      "headline": "Raising adoption maturity",
+      "summary": "Coaching enterprise and business plan customers on best practices, emerging capabilities, and business insights across AECO technologies — so teams adopt what they have bought and get measurable value from it.",
+      "cta": {
+        "label": "Discuss coaching",
+        "to": "/contact"
+      },
+      "draft": false
+    }
+  ],
+  "pillars": [
+    {
+      "id": "processes",
+      "label": "Processes",
+      "body": "Ever since I was a kid I've had a passion for tinkering with tools and procedures. Throughout my career I've developed, troubleshot, and maintained process improvements that keep workflows moving."
+    },
+    {
+      "id": "development",
+      "label": "Development",
+      "body": "Experienced with OOP and FP. I've written scripts and macros to automate tasks, and built event-based solutions that carry entire work procedures end to end."
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "body": "Whether it's equipment characteristics, process control analytics, or BIM parameters, effective data control and reporting has always been vital to my productivity."
+    },
+    {
+      "id": "technology",
+      "label": "Technology",
+      "body": "New tech has always intrigued me, but what drives me is the chance to think critically, problem-solve, and apply science to practical use."
+    }
+  ]
+}

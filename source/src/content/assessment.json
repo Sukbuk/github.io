@@ -1,0 +1,130 @@
+{
+  "dimensions": [
+    { "id": "process", "label": "Process", "summary": "How consistently work gets done and how well the process is written down." },
+    { "id": "data", "label": "Data", "summary": "How connected, trusted and reachable your data is across tools." },
+    { "id": "automation", "label": "Automation", "summary": "How much repetitive work is handled by software instead of people." },
+    { "id": "people", "label": "People", "summary": "How well your team is trained and who owns the tools after rollout." }
+  ],
+  "questions": [
+    {
+      "id": "process-standards",
+      "dimension": "process",
+      "prompt": "How are standard ways of working defined?",
+      "options": [
+        "Everyone does it their own way",
+        "A few people know the right way",
+        "Documented, but not consistently followed",
+        "Documented, followed and reviewed regularly"
+      ]
+    },
+    {
+      "id": "process-friction",
+      "dimension": "process",
+      "prompt": "When a workflow causes friction, what happens?",
+      "options": [
+        "People work around it quietly",
+        "It is mentioned and then forgotten",
+        "It is logged and sometimes fixed",
+        "It is measured, prioritised and fixed on a cadence"
+      ]
+    },
+    {
+      "id": "data-connection",
+      "dimension": "data",
+      "prompt": "How does data move between your main systems?",
+      "options": [
+        "Copy and paste, or retyping",
+        "Spreadsheet exports and imports",
+        "Some systems are integrated, others are not",
+        "Systems are connected and share one source of truth"
+      ]
+    },
+    {
+      "id": "data-trust",
+      "dimension": "data",
+      "prompt": "How much do people trust the numbers in your reports?",
+      "options": [
+        "Rarely: we double-check everything",
+        "Sometimes: depends on who built the report",
+        "Mostly: with known gaps",
+        "Fully: sources and rules are documented"
+      ]
+    },
+    {
+      "id": "automation-repeat",
+      "dimension": "automation",
+      "prompt": "How much repetitive work is automated today?",
+      "options": [
+        "None that I know of",
+        "A few scripts or macros owned by individuals",
+        "Several automations, partly maintained",
+        "Automation is part of how we deliver, with owners and monitoring"
+      ]
+    },
+    {
+      "id": "automation-pipeline",
+      "dimension": "automation",
+      "prompt": "How do you decide what to automate next?",
+      "options": [
+        "We do not",
+        "Whoever shouts loudest",
+        "We keep a list but rarely get to it",
+        "We estimate hours saved and rank the list"
+      ]
+    },
+    {
+      "id": "people-skills",
+      "dimension": "people",
+      "prompt": "How would you describe your team's skill with the tools you own?",
+      "options": [
+        "Basic: most features go unused",
+        "Uneven: a few experts carry the rest",
+        "Solid on core features, thin on advanced ones",
+        "Strong, and new capabilities are adopted quickly"
+      ]
+    },
+    {
+      "id": "people-ownership",
+      "dimension": "people",
+      "prompt": "Who owns the tools after rollout?",
+      "options": [
+        "Nobody in particular",
+        "Whoever set it up, in their spare time",
+        "A named person with limited time",
+        "A named owner with a budget and a roadmap"
+      ]
+    }
+  ],
+  "levels": [
+    { "id": "starting", "label": "Starting", "min": 0, "summary": "There is a lot of easy value on the table. Small, focused changes will pay back quickly." },
+    { "id": "developing", "label": "Developing", "min": 30, "summary": "The foundations exist but are fragile. Making them consistent will unlock the next step." },
+    { "id": "established", "label": "Established", "min": 55, "summary": "Things work well. Targeted investment in your weakest area will compound." },
+    { "id": "optimising", "label": "Optimising", "min": 80, "summary": "You are ahead of most teams. The gains now come from measurement and new capabilities." }
+  ],
+  "nextSteps": [
+    {
+      "dimension": "process",
+      "packageId": "adoption-sprint",
+      "headline": "Write down how good looks, then coach to it",
+      "body": "An adoption sprint maps current workflows, agrees best practices and leaves you with a playbook the team owns."
+    },
+    {
+      "dimension": "data",
+      "packageId": "discovery-sprint",
+      "headline": "Map the data before you connect it",
+      "body": "A discovery sprint traces how data moves today and produces a priced plan for connecting your systems."
+    },
+    {
+      "dimension": "automation",
+      "packageId": "automation-integration",
+      "headline": "Automate the highest-hour workflow first",
+      "body": "Start with the one repetitive process that costs the most hours and prove the return before widening scope."
+    },
+    {
+      "dimension": "people",
+      "packageId": "enablement-retainer",
+      "headline": "Give the tools an owner and a coach",
+      "body": "An enablement retainer provides regular coaching and office hours so skills keep growing after rollout."
+    }
+  ]
+}

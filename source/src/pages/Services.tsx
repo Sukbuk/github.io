@@ -1,96 +1,140 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { Card } from '../components/Card';
-import services from '../data/services.json';
+import { Chip } from '../components/Chip';
+import { Icon } from '../components/Icon';
+import { Panel } from '../components/Panel';
+import { ProcessExplorer } from '../components/ProcessExplorer';
+import { Reveal } from '../components/Reveal';
+import { CtaBand } from '../components/ui/CtaBand';
+import { PageHero, SectionHead } from '../components/ui/PageHero';
+import { IconTile } from '../components/ui/Stat';
+import { content } from '../content';
+import type { Track } from '../content';
+import { packagePriceLabel } from '../engine/pricing';
+import { features } from '../engine/react/instances';
 
-const Services: React.FC = () => {
+function TrackCard({ track }: { track: Track }) {
+  const packages = content.packagesForTrack(track.id);
   return (
-    <div>
-      {/* Header */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-teal-900/20 to-slate-950">
-        <div className="container-base">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Services & Offerings</h1>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            Tailored consulting, development, and strategic guidance for enterprise-scale initiatives
-          </p>
+    <Panel interactive spotlight className="flex h-full flex-col">
+      <div className="flex items-center justify-between gap-3">
+        <IconTile name={track.icon} />
+        <Chip variant="muted">{track.billing}</Chip>
+      </div>
+      <h3 className="mt-4 text-xl">
+        <Link to={`/services/${track.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">{track.label}</Link>
+      </h3>
+      <p className="mt-1 font-medium text-accent-ink">{track.tagline}</p>
+      <p className="mt-3 text-sm text-ink-muted">{track.summary}</p>
+      <ul className="mt-5 flex-1 divide-y divide-rule border-y border-rule text-sm">
+        {packages.map((p) => {
+          const price = packagePriceLabel(content.pricing, p.id);
+          return (
+            <li key={p.id} className="flex items-baseline justify-between gap-3 py-2">
+              <span>{p.label}</span>
+              <span className="whitespace-nowrap font-mono text-ink-muted">
+                {price.lead && <span className="font-sans">{price.lead} </span>}
+                {price.amount}
+                {price.unit}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-ink">
+        See the {track.label.toLowerCase()} track <Icon name="arrow-right" />
+      </p>
+    </Panel>
+  );
+}
+
+export default function Services() {
+  const practices = content.publishedPractices;
+  return (
+    <>
+      <PageHero
+        eyebrow="Services"
+        title="Choose how you want to work"
+        lede="Every service is priced before you commit. Pick a track to see its packages, or let the finder recommend one in four questions."
+        actions={
+          <>
+            <Button to="/#find" size="lg" icon="compass">Find my fit</Button>
+            {features.pricing && <Button to="/pricing" variant="secondary" size="lg">See all prices</Button>}
+          </>
+        }
+      />
+
+      {practices.map((p) => (
+        <section key={p.id} aria-labelledby={`${p.id}-heading`} className="container-base py-14 md:py-16">
+          <SectionHead id={`${p.id}-heading`} eyebrow={p.label} title={p.headline} lede={p.summary} action={<Button to={`/${p.id}`} variant="ghost" iconRight="arrow-right">About {p.label.toLowerCase()}</Button>} />
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {content.tracksFor(p.id).map((t) => (
+              <li key={t.id}>
+                <TrackCard track={t} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <section aria-labelledby="compare-heading" className="border-y border-rule bg-panel">
+        <div className="container-base py-14 md:py-16">
+          <SectionHead id="compare-heading" eyebrow="Compare" title="Which way of working fits?" lede="The same expertise, bought in the way that suits how certain your scope is." />
+          <div className="scroll-thin overflow-x-auto rounded-lg border border-rule bg-canvas">
+            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+              <caption className="sr-only">Service tracks compared by how they are billed and who they suit</caption>
+              <thead>
+                <tr className="border-b border-rule-strong">
+                  <th scope="col" className="spec-label px-4 py-3">Track</th>
+                  <th scope="col" className="spec-label px-4 py-3">How you pay</th>
+                  <th scope="col" className="spec-label px-4 py-3">Ideal when</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-rule">
+                {content.tracks.map((t) => (
+                  <tr key={t.id}>
+                    <th scope="row" className="px-4 py-3 align-top font-semibold">
+                      <Link to={`/services/${t.id}`} className="text-accent-ink hover:underline">{t.label}</Link>
+                    </th>
+                    <td className="px-4 py-3 align-top text-ink-muted">{t.billing}</td>
+                    <td className="px-4 py-3 align-top text-ink-muted">{t.idealFor[0]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <div className="container-base py-16 md:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {services.map((service) => (
-            <Card key={service.id}>
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <h3 className="text-2xl font-bold">{service.name}</h3>
-                  <p className="text-teal-400 font-semibold mt-1">Tier {service.tier}</p>
-                </div>
-              </div>
-              
-              <p className="text-xl font-bold text-blue-400 mb-6">{service.priceRange}</p>
-              
-              <div className="space-y-3 mb-6">
-                {service.includes.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-sm">
-                    <span className="text-teal-400 text-lg">✓</span>
-                    <span className="text-slate-300">{item}</span>
-                  </div>
-                ))}
-              </div>
-              
-              <Button variant="primary" className="w-full text-center">
-                Learn More
-              </Button>
-            </Card>
-          ))}
+      <section aria-labelledby="catalogue-heading" className="container-base py-14 md:py-16">
+        <SectionHead id="catalogue-heading" eyebrow="Catalogue" title="What each service delivers" />
+        <Reveal>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {content.services.map((s) => {
+              const track = content.trackById(s.track);
+              return (
+                <li key={s.id}>
+                  <Panel tone="alt" className="h-full">
+                    <p className="spec-label">{track?.label}</p>
+                    <h3 className="mt-1 text-lg">{s.name}</h3>
+                    <p className="mt-2 text-sm text-ink-muted">{s.summary}</p>
+                    <p className="mt-3 text-sm"><span className="spec-label mr-2">Outcome</span>{s.outcome}</p>
+                  </Panel>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+      </section>
+
+      <section aria-labelledby="how-heading" className="border-t border-rule bg-panel">
+        <div className="container-base py-14 md:py-16">
+          <SectionHead id="how-heading" eyebrow="Delivery" title="The same five phases every time" />
+          <ProcessExplorer idPrefix="services-phase" />
         </div>
+      </section>
 
-        {/* FAQ Section */}
-        <section className="border-t border-slate-800 pt-16">
-          <h2 className="text-3xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
-          
-          <div className="max-w-3xl mx-auto space-y-6">
-            {[
-              {
-                q: "How do we get started?",
-                a: "Contact me with details about your initiative, and we'll schedule a discovery call to discuss needs, timeline, and engagement structure."
-              },
-              {
-                q: "What's your engagement model?",
-                a: "I offer flexible arrangements: project-based, time & materials, retainer, or equity partnerships depending on the opportunity."
-              },
-              {
-                q: "Do you work with remote teams?",
-                a: "Absolutely. I'm based in San Francisco but work with teams globally. All communication is async-friendly with regular sync meetings as needed."
-              },
-              {
-                q: "Can you work on existing projects?",
-                a: "Yes. I regularly join ongoing initiatives as a technical lead, architect, or team member to provide expertise and accelerate delivery."
-              }
-            ].map((faq, idx) => (
-              <Card key={idx}>
-                <h3 className="text-lg font-semibold mb-3">{faq.q}</h3>
-                <p className="text-slate-400">{faq.a}</p>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="mt-16 text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready to Discuss Your Initiative?</h2>
-          <p className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
-            Let's talk about your specific needs and how I can help deliver success.
-          </p>
-          <a href="/contact">
-            <Button variant="primary" size="lg">
-              Schedule a Discovery Call
-            </Button>
-          </a>
-        </section>
-      </div>
-    </div>
+      <CtaBand />
+    </>
   );
-};
-
-export default Services;
+}

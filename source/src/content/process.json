@@ -1,0 +1,79 @@
+{
+  "phases": [
+    {
+      "id": "discover",
+      "label": "Discover",
+      "summary": "Understand the problem, the people and the constraints before writing a line of code.",
+      "weight": 0.12,
+      "activities": [
+        "Stakeholder interviews",
+        "Current-state process and data mapping",
+        "Success metrics agreed in writing"
+      ],
+      "deliverables": ["Scope document", "Risk register", "Acceptance criteria"],
+      "clientRole": "Two or three stakeholder conversations and access to the people who do the work today.",
+      "gate": "You sign off the scope and acceptance criteria.",
+      "icon": "search"
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "summary": "Decide the architecture and the experience, and make the hard choices on paper where they are cheap.",
+      "weight": 0.18,
+      "activities": [
+        "Architecture and data model",
+        "Interface prototypes you can click",
+        "Integration contracts agreed with each system owner"
+      ],
+      "deliverables": ["Architecture decision records", "Clickable prototype", "Delivery plan"],
+      "clientRole": "Review the prototype with real users and confirm integration access.",
+      "gate": "You approve the prototype and the plan.",
+      "icon": "layers"
+    },
+    {
+      "id": "build",
+      "label": "Build",
+      "summary": "Working software in short increments you can see, with tests that run on every change.",
+      "weight": 0.5,
+      "activities": [
+        "Four-week release cycles with a demo each time",
+        "Automated tests and continuous integration",
+        "Weekly written status"
+      ],
+      "deliverables": ["Working releases", "Test suite", "Deployment pipeline"],
+      "clientRole": "Attend the demo each cycle and answer questions within a business day.",
+      "gate": "Each release passes its acceptance criteria.",
+      "icon": "hammer"
+    },
+    {
+      "id": "launch",
+      "label": "Launch",
+      "summary": "Move to production calmly: migrate data, train the team, watch the dashboards.",
+      "weight": 0.12,
+      "activities": [
+        "Data migration and rehearsal",
+        "Team training and handover",
+        "Monitoring and alerting switched on"
+      ],
+      "deliverables": ["Production release", "Runbook", "Training recordings"],
+      "clientRole": "Join the launch rehearsal and own the go or no-go decision.",
+      "gate": "Production goes live and monitoring is green.",
+      "icon": "rocket"
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "summary": "Four weeks of fixes at no charge, then a care plan if you want one.",
+      "weight": 0.08,
+      "activities": [
+        "Defect fixes during the warranty window",
+        "Adoption check-ins with real users",
+        "Retrospective and next-step recommendations"
+      ],
+      "deliverables": ["Closed defect list", "Retrospective notes", "Roadmap for what comes next"],
+      "clientRole": "Report issues as they appear and share usage feedback.",
+      "gate": "The warranty window closes with no open defects.",
+      "icon": "life-buoy"
+    }
+  ]
+}

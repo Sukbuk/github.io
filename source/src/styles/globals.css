@@ -1,95 +1,352 @@
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
 @import "tailwindcss";
 
+/* Latin subset only: the package's wght.css declares every unicode range and bloats the CSS. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Class-based theming: <html class="dark">. The inline script in index.html sets it pre-paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Shape, spacing and interaction model are adapted from the APS Configurator for
+ * Inventor UI layer (tokens.css, a flattening of Autodesk HIG lightGrayMediumDensityTheme).
+ * Colours that fail WCAG in the reference are corrected here; every pair is checked by
+ * scripts/check-contrast.mjs.
+ *
+ * `@theme inline` makes utilities reference the variables below instead of inlining values, so a
+ * single class such as `bg-panel` resolves correctly in both themes.
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-alt: var(--panel-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-icon: var(--icon);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-mat: var(--mat);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-error: var(--error);
+  --color-error-ink: var(--error-ink);
+}
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* Tight radii read as precision tooling, not consumer-soft. */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+
+  /* Spread-only halos: interaction state that never shifts layout. */
+  --shadow-halo-hover: 0 0 0 2px rgb(128 128 128 / 0.15);
+  --shadow-halo-press: 0 0 0 4px rgb(128 128 128 / 0.25);
+  --shadow-halo-focus: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent);
+  --shadow-bar: 0 4px 4px -4px rgb(0 0 0 / 0.25);
+  /* Floating surfaces (palette, menus, drawers): a hairline plus a soft drop, no blur halo. */
+  --shadow-pop: 0 0 0 1px var(--rule), 0 12px 32px -12px rgb(0 0 0 / 0.45);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-comet: comet 0.8s var(--ease-standard) 1 forwards;
+  --animate-pulse-dot: pulse-dot 2s var(--ease-standard) infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-rise: rise 0.5s var(--ease-standard) both;
+
+  @keyframes comet {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100vw); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+    50% { box-shadow: 0 0 0 5px transparent; }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 :root {
-  --color-primary: #1E40AF;
-  --color-secondary: #0D9488;
-  --color-bg-dark: #0F172A;
-  --color-bg-light: #1E293B;
-  --color-text-light: #F1F5F9;
-  --color-text-dark: #0F172A;
-  --color-border: #334155;
-  --color-error: #EF4444;
-  --color-success: #10B981;
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --panel: #ffffff;
+  --panel-alt: #eeeeee;
+  --ink: #3c3c3c;
+  --ink-muted: #6b6b6b;
+  --icon: #808080;
+  /* #0696d7 is 3.31:1 on white: fills, rules and focus rings only, never small text. */
+  --accent: #006eaf;
+  --accent-hover: #005b91;
+  --accent-ink: #006eaf;
+  --on-accent: #ffffff;
+  --rule: rgb(128 128 128 / 0.25);
+  --rule-strong: #767676;
+  --mat: #d9d9d9;
+  --focus: #006eaf;
+  --success: #87b340;
+  --success-ink: #4f6e24;
+  --warn: #faa21b;
+  --warn-ink: #8a5600;
+  --error: #ec4a41;
+  --error-ink: #c0261d;
+  --grid-line: rgb(60 60 60 / 0.06);
+}
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Fira Code', monospace;
+.dark {
+  color-scheme: dark;
+  --canvas: #0b0f14;
+  --panel: #121820;
+  --panel-alt: #1a222c;
+  --ink: #e8edf2;
+  --ink-muted: #9aa7b4;
+  --icon: #8b98a5;
+  /* Bright APS blue fill with a near-black label: 5.81:1. */
+  --accent: #0696d7;
+  --accent-hover: #38abdf;
+  --accent-ink: #38abdf;
+  --on-accent: #0b0f14;
+  --rule: rgb(139 152 165 / 0.2);
+  --rule-strong: #66737f;
+  --mat: #1f2a36;
+  --focus: #38abdf;
+  --success: #87b340;
+  --success-ink: #87b340;
+  --warn: #faa21b;
+  --warn-ink: #faa21b;
+  --error: #f4756d;
+  --error-ink: #f4756d;
+  --grid-line: rgb(139 152 165 / 0.07);
+}
 
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
+/*
+ * Skins re-colour the accent family only. Surfaces, ink and status colours stay fixed so every
+ * skin inherits the same hierarchy and contrast; scripts/check-contrast.mjs verifies each pair in
+ * both themes. The default ("aps") lives in :root and .dark above.
+ */
+:root[data-skin='forge'] {
+  --accent: #b84d00; --accent-hover: #9a4000; --accent-ink: #a64400; --on-accent: #ffffff; --focus: #b84d00;
+}
+:root.dark[data-skin='forge'] {
+  --accent: #f08a24; --accent-hover: #f5a04d; --accent-ink: #f5a04d; --on-accent: #0b0f14; --focus: #f5a04d;
+}
+:root[data-skin='moss'] {
+  --accent: #2f7d32; --accent-hover: #226026; --accent-ink: #276a2a; --on-accent: #ffffff; --focus: #2f7d32;
+}
+:root.dark[data-skin='moss'] {
+  --accent: #4cbb5a; --accent-hover: #6fd07c; --accent-ink: #6fd07c; --on-accent: #0b0f14; --focus: #6fd07c;
+}
+:root[data-skin='iris'] {
+  --accent: #5b3fd1; --accent-hover: #4a2fb5; --accent-ink: #5133c4; --on-accent: #ffffff; --focus: #5b3fd1;
+}
+:root.dark[data-skin='iris'] {
+  --accent: #9b85ff; --accent-hover: #b4a3ff; --accent-ink: #b4a3ff; --on-accent: #0b0f14; --focus: #b4a3ff;
+}
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-
-  --transition-quick: 150ms ease-out;
-  --transition-base: 200ms ease-out;
-  --transition-slow: 300ms ease-out;
+/* Print always uses the light palette, regardless of the on-screen theme. */
+@media print {
+  :root, :root.dark, :root[data-skin], :root.dark[data-skin] {
+    color-scheme: light;
+    --canvas: #ffffff; --panel: #ffffff; --panel-alt: #f2f2f2;
+    --ink: #111111; --ink-muted: #444444; --icon: #555555;
+    --accent: #006eaf; --accent-hover: #006eaf; --accent-ink: #006eaf; --on-accent: #ffffff;
+    --rule: #cccccc; --rule-strong: #777777; --grid-line: transparent;
+  }
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 font-sans;
+    @apply bg-canvas font-sans text-base leading-relaxed text-ink;
   }
 
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
   h1 {
-    @apply text-4xl font-bold leading-tight;
+    @apply font-bold;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
-
   h2 {
-    @apply text-3xl font-bold leading-tight;
+    @apply font-bold;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  h3 { @apply text-[1.375rem] font-semibold leading-snug; }
+  h4 { @apply text-base font-semibold leading-snug; }
+  p { text-wrap: pretty; }
+
+  ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 
-  h3 {
-    @apply text-2xl font-semibold leading-tight;
-  }
-
-  h4 {
-    @apply text-xl font-semibold leading-tight;
-  }
-
-  a {
-    @apply transition-colors duration-200;
-  }
-
-  button {
-    @apply transition-all duration-200;
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply px-6 py-3 bg-blue-800 text-slate-100 rounded-md font-medium hover:bg-blue-900 active:bg-blue-950 disabled:bg-slate-700 disabled:text-slate-500 transition-colors duration-200;
-  }
-
-  .btn-secondary {
-    @apply px-6 py-3 border-2 border-slate-600 text-slate-100 rounded-md font-medium hover:bg-slate-800 hover:border-blue-800 active:bg-slate-700 transition-colors duration-200;
-  }
-
-  .btn-ghost {
-    @apply px-6 py-3 text-blue-800 rounded-md font-medium hover:bg-slate-900 active:bg-slate-800 transition-colors duration-200;
-  }
-
-  .card {
-    @apply bg-slate-900 border border-slate-800 rounded-lg p-6 shadow-md hover:border-slate-700 hover:shadow-lg transition-all duration-200;
-  }
-
-  .input-field {
-    @apply w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-md text-slate-100 placeholder-slate-500 focus:border-blue-800 focus:ring-2 focus:ring-blue-800/20 focus:ring-offset-0 transition-colors duration-200;
-  }
-
   .container-base {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
+
+  /* Spec label: the mono, uppercase micro-type used for configurator chrome. */
+  .spec-label {
+    @apply font-mono text-[0.6875rem] font-medium uppercase leading-snug tracking-[0.08em] text-ink-muted;
+  }
+  .spec-value {
+    @apply font-mono text-[0.8125rem] font-medium leading-snug text-ink;
+  }
+
+  /* Drafting grid backdrop. Static, so reduced-motion needs no special case. */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Wide variant for data-dense screens such as the CRM console. */
+  .container-wide {
+    @apply mx-auto w-full max-w-[88rem] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Pointer-tracked highlight. A script sets --mx/--my in px; without it the panel stays flat. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-standard);
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 70%
+    );
+  }
+  .spotlight:hover::before { opacity: 1; }
+
+  /* Live-status dot; the pulse is switched off by the global reduced-motion rule. */
+  .dot-live {
+    @apply inline-block size-2 shrink-0 rounded-full bg-current;
+    animation: var(--animate-pulse-dot);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--panel-alt) 25%, var(--mat) 37%, var(--panel-alt) 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .kbd {
+    @apply inline-flex min-w-5 items-center justify-center rounded-xs border border-rule-strong bg-panel-alt px-1 font-mono text-[0.6875rem] font-medium leading-5 text-ink-muted;
+  }
+
+  /* Native <dialog> surface used by the command palette, drawers and confirmations. */
+  .dialog {
+    @apply m-auto max-h-[85vh] w-[min(92vw,40rem)] overflow-auto rounded-lg border border-rule bg-panel p-0 text-ink shadow-pop;
+  }
+  .dialog::backdrop {
+    background: rgb(8 12 18 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Range slider: the filled portion is driven by an inline --pct custom property. */
+  .range {
+    appearance: none;
+    width: 100%;
+    height: 2rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--pct, 0%), var(--mat) var(--pct, 0%));
+  }
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--pct, 0%), var(--mat) var(--pct, 0%));
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: -7px;
+    border: 2px solid var(--panel);
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .range::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--panel);
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
+
+  /* Keeps fixed bottom UI clear of the iOS home indicator. */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
