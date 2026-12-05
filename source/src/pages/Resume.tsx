@@ -4,6 +4,7 @@ import { Disclosure } from '../components/Disclosure';
 import { Icon } from '../components/Icon';
 import { Panel } from '../components/Panel';
 import { SpecList, SpecRow } from '../components/SpecRow';
+import { CtaBand } from '../components/ui/CtaBand';
 import { content } from '../content';
 import { formatMonth } from '../lib/career';
 
@@ -19,7 +20,7 @@ export default function Resume() {
         <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
         <div className="container-base relative flex flex-col gap-6 py-16 md:flex-row md:items-end md:justify-between md:py-20">
           <div>
-            <p className="spec-label mb-3">Resume</p>
+            <p className="spec-label mb-3">About and resume</p>
             <h1>{site.name}</h1>
             <p className="mt-4 max-w-2xl text-lg text-ink-muted">
               {site.title}. {YEARS}+ years of professional experience.
@@ -137,10 +138,14 @@ export default function Resume() {
 
           <Panel tone="alt">
             <h2 className="text-lg">Interested?</h2>
-            <p className="mt-2 text-sm text-ink-muted">Let's discuss how this experience can support your initiative.</p>
-            <Button to="/contact" size="sm" iconRight="arrow-right" className="mt-4">Get in touch</Button>
+            <p className="mt-2 text-sm text-ink-muted">Price a project yourself, or talk to the person who would do the work.</p>
+            <Button to="/quote" size="sm" iconRight="arrow-right" className="mt-4">Get a quote</Button>
           </Panel>
         </aside>
+      </div>
+
+      <div className="print:hidden">
+        <CtaBand />
       </div>
     </>
   );

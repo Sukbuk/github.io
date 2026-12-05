@@ -1,6 +1,7 @@
 [
   {
     "id": "amazon-ev-chargers",
+    "tracks": ["build"],
     "title": "Amazon EV chargers hyper scaling",
     "subtitle": "Custom Revit solution for data center infrastructure",
     "company": "Amazon / AWS",
@@ -34,6 +35,7 @@
   },
   {
     "id": "spx-flow-cpo",
+    "tracks": ["build"],
     "title": "E-Sales CPQ: PoC to production",
     "subtitle": "APS-powered 3D model configurator",
     "company": "SPX Flow",
@@ -67,6 +69,7 @@
   },
   {
     "id": "asc-tools-revit",
+    "tracks": ["build"],
     "title": "ASC Tools for Revit",
     "subtitle": "In-house BIM content and workflow acceleration",
     "company": "ASC Engineered Solutions",

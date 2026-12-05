@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fixed-price-or-time-and-materials",
+    "title": "Fixed price or time and materials: how to choose",
+    "summary": "Neither model is better. The right one depends on how much of the scope you can write down today.",
+    "date": "2026-11-12",
+    "readingMinutes": 5,
+    "tags": ["Pricing", "Buying software"],
+    "track": "build",
+    "body": [
+      { "type": "p", "text": "Most arguments about pricing models are really arguments about who carries the risk of the unknown. A fixed price moves that risk to the builder. Time and materials leaves it with the buyer. Neither is wrong, but each is wrong in the wrong situation." },
+      { "type": "h2", "text": "When fixed price works" },
+      { "type": "p", "text": "Fixed price works when the scope can be written as acceptance criteria that two people would interpret the same way. If you can say what done looks like, a builder can price it, and you can hold them to it." },
+      { "type": "ul", "items": [
+        "The outcome is specific: three integrations, two user roles, one report.",
+        "The systems involved have documented, stable interfaces.",
+        "You have decided what is out of scope as well as what is in."
+      ] },
+      { "type": "h2", "text": "When it does not" },
+      { "type": "p", "text": "If the requirements are still forming, a fixed price either pads for risk you may never meet or gets renegotiated every time you learn something. That is the situation where a short, fixed-price discovery sprint beats a long, fixed-price build." },
+      { "type": "callout", "title": "How this site prices it", "text": "Unclear scope is priced in the open: the quote builder adds a documented multiplier for unknowns and shows a wider low-to-high range instead of hiding the risk inside a single number." },
+      { "type": "h2", "text": "A useful rule of thumb" },
+      { "type": "ul", "items": [
+        "Defined scope and stable interfaces: fixed price with milestones.",
+        "Defined goal, open details: discovery sprint first, then fixed price.",
+        "Ongoing work with a moving target: a monthly plan with a pool of hours."
+      ] }
+    ]
+  },
+  {
+    "id": "what-a-discovery-sprint-delivers",
+    "title": "What a discovery sprint actually delivers",
+    "summary": "One to two weeks, a fixed fee, and a plan you can take to any builder. Here is what is in the box.",
+    "date": "2026-11-05",
+    "readingMinutes": 4,
+    "tags": ["Process", "Discovery"],
+    "track": "advise",
+    "body": [
+      { "type": "p", "text": "A discovery sprint exists to answer one question before you commit real money: what, exactly, are we building, and is it worth it? It is deliberately short, deliberately fixed in price, and designed so that you own everything it produces." },
+      { "type": "h2", "text": "What you receive" },
+      { "type": "ul", "items": [
+        "A current-state map of how the work happens today.",
+        "Two or three architecture options and the trade-offs between them.",
+        "A risk register with the biggest unknowns called out.",
+        "A phased roadmap and a fixed-scope estimate for the first phase."
+      ] },
+      { "type": "h2", "text": "What you do not receive" },
+      { "type": "p", "text": "You do not receive a sales pitch dressed as a study. If the honest answer is that the idea is not worth building, or that a spreadsheet will do, the sprint says so. That is a good outcome, and it costs a fraction of finding out the hard way." },
+      { "type": "callout", "title": "The fee is credited", "text": "If you decide to build with us within 30 days, the sprint fee comes off the build price. If you decide to build elsewhere, you keep the plan." }
+    ]
+  },
+  {
+    "id": "automation-roi-back-of-envelope",
+    "title": "Automation ROI on the back of an envelope",
+    "summary": "You do not need a model to know whether automating a task will pay back. You need four numbers.",
+    "date": "2026-10-22",
+    "readingMinutes": 5,
+    "tags": ["ROI", "Automation"],
+    "track": "build",
+    "body": [
+      { "type": "p", "text": "Teams often defer automation because they cannot prove the return. The return is usually easy to estimate roughly, and a rough estimate is enough to rank the list." },
+      { "type": "h2", "text": "The four numbers" },
+      { "type": "ul", "items": [
+        "How often the task happens per week.",
+        "How long it takes each time, in minutes.",
+        "The loaded hourly cost of the people doing it.",
+        "The cost of automating it, including upkeep."
+      ] },
+      { "type": "h2", "text": "A worked example" },
+      { "type": "p", "text": "Suppose a task happens 40 times a week and takes 20 minutes. That is about 13 hours a week, or roughly 690 hours a year. At a loaded rate of $75 an hour the task costs around $52,000 a year. An automation costing $22,000 to build and $3,000 a year to maintain pays back in under six months. These are illustrative numbers, not a claim about any client." },
+      { "type": "callout", "title": "Try it with your numbers", "text": "The ROI calculator in the toolkit does this arithmetic live and shows the payback month, so you can see how sensitive the answer is to your assumptions." },
+      { "type": "h2", "text": "Where the estimate goes wrong" },
+      { "type": "ul", "items": [
+        "Counting hours saved as cash saved when nobody's pay or headcount changes. Value the freed time at what it can now produce.",
+        "Forgetting maintenance. Every automation has upkeep.",
+        "Ignoring error cost. Automating away rework is often a bigger win than the minutes saved."
+      ] }
+    ]
+  },
+  {
+    "id": "adoption-beats-features",
+    "title": "Adoption beats features",
+    "summary": "Most teams use a small share of the software they already pay for. Closing that gap is usually the cheapest improvement available.",
+    "date": "2026-10-08",
+    "readingMinutes": 4,
+    "tags": ["Adoption", "Coaching"],
+    "track": "enable",
+    "body": [
+      { "type": "p", "text": "When a team feels its tools are holding it back, the instinct is to buy something new or build something custom. Often the better first question is how much of what you already own is actually in use." },
+      { "type": "h2", "text": "Signs the gap is adoption, not capability" },
+      { "type": "ul", "items": [
+        "Experts exist, but their methods have not spread beyond them.",
+        "New releases ship features nobody on the team has tried.",
+        "People export to spreadsheets to do something the tool can already do."
+      ] },
+      { "type": "h2", "text": "What changes behaviour" },
+      { "type": "p", "text": "Training days rarely stick. What changes behaviour is coaching inside real work: reviewing how a team actually does a task, agreeing a better way, and checking back after a few weeks to see whether it held." },
+      { "type": "callout", "title": "Measure it", "text": "The readiness assessment scores four dimensions of maturity in about three minutes. Run it before and after coaching to see whether anything moved." }
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "fallback": "discovery-sprint",
+  "questions": [
+    {
+      "id": "goal",
+      "prompt": "What do you need most right now?",
+      "hint": "Pick the closest fit. You can change it at any time.",
+      "options": [
+        {
+          "id": "build-new",
+          "label": "Build something new",
+          "hint": "A product, tool or platform that does not exist yet.",
+          "icon": "rocket",
+          "weights": { "launchpad": 4, "custom-platform": 3, "discovery-sprint": 2 }
+        },
+        {
+          "id": "automate",
+          "label": "Automate manual work",
+          "hint": "Connect systems and remove repetitive steps.",
+          "icon": "workflow",
+          "weights": { "automation-integration": 5, "aps-enablement-sprint": 1, "discovery-sprint": 1 }
+        },
+        {
+          "id": "de-risk",
+          "label": "Fix or de-risk what we have",
+          "hint": "An existing system that is fragile, slow or unknown.",
+          "icon": "shield-check",
+          "weights": { "architecture-review": 5, "care-growth": 2, "care-essential": 1 }
+        },
+        {
+          "id": "adopt",
+          "label": "Get my team using our tools better",
+          "hint": "Adoption, best practices and new capabilities.",
+          "icon": "graduation-cap",
+          "weights": { "adoption-sprint": 5, "enablement-retainer": 2, "forma-workshop": 2, "aps-enablement-sprint": 1 }
+        },
+        {
+          "id": "capacity",
+          "label": "Add senior capacity or leadership",
+          "hint": "Technical lead, embedded engineer or strategic guidance.",
+          "icon": "users",
+          "weights": { "fractional-lead": 4, "embedded-senior": 4, "strategic-advisory": 2 }
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "prompt": "Where are you today?",
+      "options": [
+        {
+          "id": "idea",
+          "label": "It is still an idea",
+          "hint": "Goals are clear, details are not.",
+          "icon": "lightbulb",
+          "weights": { "discovery-sprint": 4 },
+          "sets": { "clarity": "exploratory" }
+        },
+        {
+          "id": "unsure",
+          "label": "Some pieces are defined",
+          "hint": "We know the goal and part of the scope.",
+          "icon": "puzzle",
+          "weights": { "discovery-sprint": 2 },
+          "sets": { "clarity": "unknowns" }
+        },
+        {
+          "id": "defined",
+          "label": "Requirements are written down",
+          "hint": "We can hand over a spec or acceptance criteria.",
+          "icon": "clipboard-list",
+          "weights": { "launchpad": 1, "automation-integration": 1, "custom-platform": 1 },
+          "sets": { "clarity": "defined" }
+        },
+        {
+          "id": "live",
+          "label": "It is live and needs ongoing care",
+          "hint": "Running in production today.",
+          "icon": "activity",
+          "weights": { "care-essential": 2, "care-growth": 3, "care-scale": 2, "architecture-review": 1 },
+          "sets": { "clarity": "defined" }
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "prompt": "How big is the audience?",
+      "options": [
+        {
+          "id": "small",
+          "label": "A small team or a single tool",
+          "icon": "user",
+          "weights": { "launchpad": 2, "care-essential": 2, "adoption-sprint": 1, "forma-workshop": 2, "discovery-sprint": 1 }
+        },
+        {
+          "id": "department",
+          "label": "A department or business unit",
+          "icon": "users",
+          "weights": { "automation-integration": 2, "care-growth": 2, "enablement-retainer": 1, "fractional-lead": 1 }
+        },
+        {
+          "id": "company",
+          "label": "The whole company or our customers",
+          "icon": "building",
+          "weights": { "custom-platform": 3, "care-scale": 2, "embedded-senior": 1, "strategic-advisory": 1 }
+        }
+      ]
+    },
+    {
+      "id": "urgency",
+      "prompt": "How soon do you need it?",
+      "hint": "This only changes the estimate; it never changes the recommendation.",
+      "options": [
+        { "id": "asap", "label": "This quarter", "icon": "zap", "sets": { "urgency": "accelerated" } },
+        { "id": "soon", "label": "Within six months", "icon": "calendar", "sets": { "urgency": "standard" } },
+        { "id": "later", "label": "No fixed date", "icon": "hourglass", "sets": { "urgency": "flexible" } }
+      ]
+    }
+  ]
+}

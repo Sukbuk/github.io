@@ -1,32 +1,48 @@
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Panel } from '../components/Panel';
 import { SpecList, SpecRow } from '../components/SpecRow';
+import { PageHero } from '../components/ui/PageHero';
+import { content } from '../content';
+import { features } from '../engine/react/instances';
+import { openPalette } from '../engine/react/palette';
 
 export default function NotFound() {
-  return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
-      <div className="container-base relative py-20 md:py-28">
-        <p className="spec-label mb-3">Error 404</p>
-        <h1>Page not found</h1>
-        <p className="mt-4 max-w-xl text-lg text-ink-muted">
-          That address doesn't match anything on this site. It may have moved, or never existed.
-        </p>
+  const { pathname } = useLocation();
+  const destinations = content.engine.nav.primary.filter((item) => !item.feature || features[item.feature as keyof typeof features]);
 
-        <Panel className="mt-10 max-w-md p-0">
+  return (
+    <PageHero
+      eyebrow="Error 404"
+      title="Page not found"
+      lede="That address does not match anything here. It may have moved, or never existed. Search, or pick a destination below."
+      actions={
+        <>
+          <Button to="/" size="lg" iconRight="arrow-right">Back to home</Button>
+          {features.palette && (
+            <Button variant="secondary" size="lg" icon="search" onClick={openPalette}>Search the site</Button>
+          )}
+        </>
+      }
+      aside={
+        <Panel className="p-0">
           <SpecList className="px-5">
-            <SpecRow label="Status" stacked>404 · Not found</SpecRow>
+            <SpecRow label="Status" stacked>404 / Not found</SpecRow>
             <SpecRow label="Requested" stacked>
-              <span className="break-all font-mono text-sm">{window.location.pathname}</span>
+              <span className="break-all font-mono text-sm">{pathname}</span>
+            </SpecRow>
+            <SpecRow label="Try" stacked>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                {destinations.map((d) => (
+                  <li key={d.to}>
+                    <Link className="font-semibold text-accent-ink underline-offset-2 hover:underline" to={d.to}>{d.label}</Link>
+                  </li>
+                ))}
+              </ul>
             </SpecRow>
           </SpecList>
         </Panel>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button to="/" size="lg" iconRight="arrow-right">Back to home</Button>
-          <Button to="/portfolio" variant="secondary" size="lg">View work</Button>
-        </div>
-      </div>
-    </section>
+      }
+    />
   );
 }

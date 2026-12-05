@@ -36,16 +36,26 @@ const report = (theme, label, fg, bg, need) => {
   const r = ratio(fg, bg);
   const ok = r >= need;
   if (!ok) failures++;
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${theme.padEnd(5)} ${label.padEnd(34)} ${r.toFixed(2).padStart(5)} (need ${need})`);
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${theme.padEnd(11)} ${label.padEnd(34)} ${r.toFixed(2).padStart(5)} (need ${need})`);
 };
 
-for (const [theme, selector] of [['light', ':root'], ['dark', '\\.dark']]) {
-  const t = block(selector);
-  for (const s of surfaces) {
-    for (const k of TEXT) report(theme, `${k} on ${s}`, t[k], t[s], 4.5);
-    for (const k of NON_TEXT) report(theme, `${k} on ${s}`, t[k], t[s], 3);
+const skins = [...new Set([...css.matchAll(/:root(?:\.dark)?\[data-skin='([\w-]+)'\]\s*\{/g)].map((m) => m[1]))];
+
+for (const [theme, selector, skinPrefix] of [
+  ['light', ':root', ':root'],
+  ['dark', '\\.dark', ':root\\.dark'],
+]) {
+  const base = block(selector);
+  // The default skin is the base block; each named skin overrides only the accent family.
+  for (const skin of [null, ...skins]) {
+    const t = skin ? { ...base, ...block(`${skinPrefix}\\[data-skin='${skin}'\\]`) } : base;
+    const name = skin ?? 'aps';
+    for (const s of surfaces) {
+      for (const k of TEXT) report(`${theme}/${name}`, `${k} on ${s}`, t[k], t[s], 4.5);
+      for (const k of NON_TEXT) report(`${theme}/${name}`, `${k} on ${s}`, t[k], t[s], 3);
+    }
+    for (const [fg, bg] of ON_FILL) report(`${theme}/${name}`, `${fg} on ${bg}`, t[fg], t[bg], 4.5);
   }
-  for (const [fg, bg] of ON_FILL) report(theme, `${fg} on ${bg}`, t[fg], t[bg], 4.5);
 }
 
 console.log(failures ? `\n${failures} failing pair(s)` : '\nAll pairs pass');

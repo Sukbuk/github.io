@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "brand": {
+    "wordmark": "Suko Sulaimon",
+    "descriptor": "Software and adoption consulting for AECO and enterprise teams"
+  },
+  "features": {
+    "palette": true,
+    "pricing": true,
+    "quote": true,
+    "toolkit": true,
+    "roi": true,
+    "readiness": true,
+    "radar": true,
+    "insights": true,
+    "booking": true,
+    "trust": true,
+    "crm": true,
+    "capacityBadge": true,
+    "skins": true,
+    "demoLoop": true
+  },
+  "routes": [
+    { "path": "/", "page": "home", "title": "Home", "description": "Software and adoption consulting for AECO and enterprise teams. Scope a project, see the price and book a call without a sales process.", "priority": 1 },
+    { "path": "/services", "page": "services", "title": "Services", "description": "Five tracks, from fixed-price discovery to monthly care plans: advise, build, run, embed and enable.", "priority": 0.9 },
+    { "path": "/services/:track", "page": "track", "title": "Service track", "description": "Packages, deliverables and prices for one service track.", "expand": "tracks", "priority": 0.8 },
+    { "path": "/:practice", "page": "practice", "title": "Practice", "description": "A practice overview with the services, projects and next steps that belong to it.", "expand": "practices", "priority": 0.8 },
+    { "path": "/pricing", "page": "pricing", "title": "Pricing", "description": "Published prices for every package, how scope changes the number, and the guarantees behind it.", "feature": "pricing", "priority": 0.9 },
+    { "path": "/quote", "page": "quote", "title": "Instant quote", "description": "Configure scope, see a price range, timeline and launch date, then share or send the quote.", "feature": "quote", "priority": 0.9 },
+    { "path": "/toolkit", "page": "toolkit", "title": "Toolkit", "description": "Free calculators and assessments: ROI, readiness and the technology radar.", "feature": "toolkit", "priority": 0.7 },
+    { "path": "/toolkit/roi-calculator", "page": "roi", "title": "ROI calculator", "description": "Estimate the payback period of automating a repetitive task, with your own numbers.", "feature": "roi", "priority": 0.6 },
+    { "path": "/toolkit/readiness-assessment", "page": "readiness", "title": "Readiness assessment", "description": "A three-minute maturity assessment across process, data, automation and people, with a recommended next step.", "feature": "readiness", "priority": 0.6 },
+    { "path": "/toolkit/tech-radar", "page": "radar", "title": "Technology radar", "description": "What we adopt, trial, assess and hold across platforms, languages, techniques and tooling.", "feature": "radar", "priority": 0.5 },
+    { "path": "/portfolio", "page": "portfolio", "title": "Work", "description": "Selected projects with the challenge, the solution and the measured outcome.", "priority": 0.8 },
+    { "path": "/insights", "page": "insights", "title": "Insights", "description": "Short, practical writing on pricing, process, automation and adoption.", "feature": "insights", "priority": 0.6 },
+    { "path": "/insights/:slug", "page": "article", "title": "Article", "description": "An article from the insights library.", "feature": "insights", "expand": "articles", "priority": 0.5 },
+    { "path": "/book", "page": "book", "title": "Book a call", "description": "Pick a time that suits your time zone and get a calendar invite.", "feature": "booking", "priority": 0.8 },
+    { "path": "/trust", "page": "trust", "title": "Trust and ownership", "description": "What you can rely on: written scope, ownership of the work, security defaults and post-launch support.", "feature": "trust", "priority": 0.6 },
+    { "path": "/resume", "page": "resume", "title": "About", "description": "Experience, credentials and skills.", "priority": 0.6 },
+    { "path": "/contact", "page": "contact", "title": "Contact", "description": "Tell us about your project and get a reply from the person who will do the work.", "priority": 0.8 },
+    { "path": "/crm/*", "page": "crm", "title": "CRM console", "description": "Local-first pipeline, inbox, accounts and analytics for the owner.", "feature": "crm", "noindex": true, "priority": 0 }
+  ],
+  "nav": {
+    "primary": [
+      { "label": "Services", "to": "/services", "from": "tracks" },
+      { "label": "Pricing", "to": "/pricing", "feature": "pricing" },
+      { "label": "Work", "to": "/portfolio" },
+      { "label": "Toolkit", "to": "/toolkit", "feature": "toolkit" },
+      { "label": "Insights", "to": "/insights", "feature": "insights" },
+      { "label": "About", "to": "/resume" }
+    ],
+    "cta": { "label": "Get a quote", "to": "/quote" },
+    "secondaryCta": { "label": "Book a call", "to": "/book" },
+    "footer": [
+      {
+        "title": "Services",
+        "links": [
+          { "label": "All services", "to": "/services" },
+          { "label": "Consulting", "to": "/consulting" },
+          { "label": "Coaching", "to": "/coaching" },
+          { "label": "Pricing", "to": "/pricing", "feature": "pricing" },
+          { "label": "Instant quote", "to": "/quote", "feature": "quote" }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          { "label": "Toolkit", "to": "/toolkit", "feature": "toolkit" },
+          { "label": "ROI calculator", "to": "/toolkit/roi-calculator", "feature": "roi" },
+          { "label": "Readiness assessment", "to": "/toolkit/readiness-assessment", "feature": "readiness" },
+          { "label": "Technology radar", "to": "/toolkit/tech-radar", "feature": "radar" },
+          { "label": "Insights", "to": "/insights", "feature": "insights" }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          { "label": "Work", "to": "/portfolio" },
+          { "label": "About", "to": "/resume" },
+          { "label": "Trust and ownership", "to": "/trust", "feature": "trust" },
+          { "label": "Book a call", "to": "/book", "feature": "booking" },
+          { "label": "Contact", "to": "/contact" }
+        ]
+      },
+      {
+        "title": "Owner",
+        "links": [
+          { "label": "CRM console", "to": "/crm", "feature": "crm", "hint": "Local-first demo console" }
+        ]
+      }
+    ],
+    "mobileBar": [
+      { "label": "Services", "to": "/services", "icon": "layers" },
+      { "label": "Pricing", "to": "/pricing", "icon": "dollar", "feature": "pricing" },
+      { "label": "Quote", "to": "/quote", "icon": "calculator", "feature": "quote" },
+      { "label": "Book", "to": "/book", "icon": "calendar", "feature": "booking" }
+    ]
+  },
+  "capacity": {
+    "status": "limited",
+    "label": "Booking from January 2027",
+    "detail": "Taking on a small number of new engagements each quarter so each gets full attention.",
+    "nextStart": "2027-01-11"
+  },
+  "scheduling": {
+    "provider": "native",
+    "timezone": "America/New_York",
+    "weekdays": [1, 2, 3, 4, 5],
+    "startHour": 10,
+    "endHour": 16,
+    "leadHours": 24,
+    "horizonDays": 28,
+    "blackout": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-18", "2027-02-15"],
+    "meetingTypes": [
+      { "id": "intro", "label": "Intro call", "minutes": 30, "summary": "Tell me what you are trying to do and I will tell you honestly whether I can help." },
+      { "id": "scoping", "label": "Scoping session", "minutes": 60, "summary": "Walk through a project in detail and leave with a clear next step." },
+      { "id": "adoption-review", "label": "Adoption review", "minutes": 45, "summary": "Review how your team uses its tools today and where the biggest gains are." }
+    ]
+  },
+  "leads": {
+    "transports": [
+      { "type": "local" },
+      { "type": "mailto", "to": "SukoSulaimon@gmail.com" }
+    ],
+    "responseTime": "Replies usually arrive within two business days.",
+    "qualifiers": [
+      {
+        "id": "timeline",
+        "label": "When would you like to start?",
+        "options": [
+          { "id": "this-quarter", "label": "This quarter" },
+          { "id": "later", "label": "Later this year" },
+          { "id": "exploring", "label": "Just exploring" }
+        ]
+      },
+      {
+        "id": "budget",
+        "label": "Rough budget, if you have one",
+        "options": [
+          { "id": "under-5k", "label": "Under $5k" },
+          { "id": "5k-15k", "label": "$5k to $15k" },
+          { "id": "15k-50k", "label": "$15k to $50k" },
+          { "id": "50k-plus", "label": "$50k or more" },
+          { "id": "unsure", "label": "Not sure yet" }
+        ]
+      }
+    ]
+  },
+  "analytics": {
+    "provider": "none"
+  },
+  "skins": {
+    "default": "aps",
+    "presets": [
+      { "id": "aps", "label": "Blueprint" },
+      { "id": "forge", "label": "Forge" },
+      { "id": "moss", "label": "Moss" },
+      { "id": "iris", "label": "Iris" }
+    ]
+  }
+}

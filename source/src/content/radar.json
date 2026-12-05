@@ -1,0 +1,36 @@
+{
+  "rings": [
+    { "id": "adopt", "label": "Adopt", "description": "Default choice. Used on production work and recommended to clients." },
+    { "id": "trial", "label": "Trial", "description": "Worth using on real work where risk is contained. Proven enough to recommend carefully." },
+    { "id": "assess", "label": "Assess", "description": "Worth understanding and prototyping. Not yet a default." },
+    { "id": "hold", "label": "Hold", "description": "Avoid for new work. Existing use is maintained, not extended." }
+  ],
+  "quadrants": [
+    { "id": "platforms", "label": "Platforms and APIs" },
+    { "id": "languages", "label": "Languages and frameworks" },
+    { "id": "techniques", "label": "Techniques" },
+    { "id": "tooling", "label": "Tools and infrastructure" }
+  ],
+  "items": [
+    { "id": "aps", "label": "Autodesk Platform Services", "quadrant": "platforms", "ring": "adopt", "note": "Viewer, Model Derivative and Data Management power configurators and review tools without installing CAD software on the server." },
+    { "id": "revit-api", "label": "Revit API", "quadrant": "platforms", "ring": "adopt", "note": "The route to deep automation inside Revit: placement, calculation, annotation and sheet generation." },
+    { "id": "forma", "label": "Autodesk Forma", "quadrant": "platforms", "ring": "trial", "note": "Early-stage planning and analysis. Strong fit for site and massing decisions; extensions are still maturing." },
+    { "id": "design-automation", "label": "APS Design Automation", "quadrant": "platforms", "ring": "trial", "note": "Run CAD jobs in the cloud at scale. Excellent for batch work; plan for job quotas and cold starts." },
+    { "id": "mcp", "label": "Model Context Protocol servers", "quadrant": "platforms", "ring": "assess", "note": "A standard way to give AI assistants safe, scoped access to business systems. Promising, still moving quickly." },
+    { "id": "csharp", "label": "C# and .NET", "quadrant": "languages", "ring": "adopt", "note": "Primary language for Revit add-ins and backend services." },
+    { "id": "typescript", "label": "TypeScript", "quadrant": "languages", "ring": "adopt", "note": "Default for web front ends and Node services. Types pay for themselves in the first month." },
+    { "id": "react", "label": "React", "quadrant": "languages", "ring": "adopt", "note": "Component model and ecosystem make it the safe choice for product front ends." },
+    { "id": "python", "label": "Python", "quadrant": "languages", "ring": "trial", "note": "Good for data work, scripting and glue; used where a Python-native library does the heavy lifting." },
+    { "id": "webassembly", "label": "WebAssembly", "quadrant": "languages", "ring": "assess", "note": "Useful for heavy client-side computation. Adds build complexity, so only where the speed-up is measured." },
+    { "id": "cpq", "label": "Configure, price, quote", "quadrant": "techniques", "ring": "adopt", "note": "Rules and price logic as data, not code. Shortens quoting from days to minutes." },
+    { "id": "feature-flags", "label": "Feature flags", "quadrant": "techniques", "ring": "adopt", "note": "Ship dark, release gradually, switch off safely." },
+    { "id": "contract-tests", "label": "Contract tests for integrations", "quadrant": "techniques", "ring": "trial", "note": "Recorded fixtures catch a partner API changing before your users do." },
+    { "id": "llm-agents", "label": "LLM agents on business data", "quadrant": "techniques", "ring": "assess", "note": "Strong for summarisation and drafting with a human in the loop. Not for unattended decisions." },
+    { "id": "microfrontends", "label": "Micro-frontends", "quadrant": "techniques", "ring": "hold", "note": "Rarely worth the cost below very large team sizes." },
+    { "id": "github-actions", "label": "GitHub Actions", "quadrant": "tooling", "ring": "adopt", "note": "Default CI/CD for most clients; simple, close to the code and well supported." },
+    { "id": "vite", "label": "Vite", "quadrant": "tooling", "ring": "adopt", "note": "Fast builds and a simple mental model for front-end projects." },
+    { "id": "terraform", "label": "Infrastructure as code", "quadrant": "tooling", "ring": "trial", "note": "Terraform or Bicep for anything beyond a single server." },
+    { "id": "static-hosting", "label": "Static hosting plus edge functions", "quadrant": "tooling", "ring": "adopt", "note": "Fast, cheap and hard to break for content and light dynamic features." },
+    { "id": "monolith-first", "label": "Distributed systems by default", "quadrant": "tooling", "ring": "hold", "note": "Start with a well-structured monolith. Split when there is evidence to." }
+  ]
+}

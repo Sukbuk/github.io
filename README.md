@@ -1,225 +1,75 @@
-# Suko Sulaimon - Professional Portfolio Website
+# suko.dev: a services site that runs on a spec
 
-A modern, interactive static website showcasing Senior Technical Consultant expertise in enterprise software, Revit API, and Autodesk APS.
+A static, interactive website for a software and IT services business, built as a proof of concept and
+a template. Visitors can find the right service, price a project, read the guarantees and book a call
+without a sales conversation. The owner manages the resulting leads in a local-first CRM console.
 
-## 🚀 Features
+It is deployed to GitHub Pages and needs no server.
 
-- **Fully responsive** design with Tailwind CSS
-- **Interactive components** with Framer Motion animations
-- **Dark theme** (default) with light mode toggle
-- **Multiple pages**: Home, Resume, Services, Portfolio, Contact
-- **Optimized for performance** with Vite bundling
-- **SEO-ready** structure
-- **Deployment-ready** with GitHub Pages setup
+## What is in it
 
-## 📁 Project Structure
+| Area | What it does |
+| --- | --- |
+| Solution finder | Four questions recommend a package, with reasons and alternatives. |
+| Quote builder | Pick a package, set scope drivers, clarity, urgency and payment; get an itemised price range, a timeline, a share link and a printable summary. |
+| Pricing hub | Every package, how scope moves the number, and the guarantees behind it. |
+| Toolkit | ROI calculator, readiness assessment with a score and plan, and a technology radar. |
+| Insights | Articles with reading progress and a table of contents. |
+| Booking | Pick a slot in the business time zone and send a request; download a calendar file. |
+| Trust | Commitments, ownership, sign-off gates and FAQ. |
+| CRM console (`/crm`) | Dashboard, pipeline board, inbox, tasks, accounts and settings, stored in the browser, with import and export. |
+| Command palette | `Cmd/Ctrl+K` or `/` searches pages, packages, articles and actions. |
+| Skins | Four accent skins over the same neutral design tokens, light and dark. |
 
-```
-/source           - React + TypeScript application
-├── src/
-│   ├── components/     - Reusable UI components
-│   ├── pages/          - Page components (Home, Resume, Services, Portfolio, Contact)
-│   ├── data/           - JSON data files (professional, experience, skills, projects, services)
-│   ├── hooks/          - Custom React hooks (useTheme)
-│   ├── styles/         - Global styles and component classes
-│   └── App.tsx         - Main app with routing
-├── tailwind.config.js  - Design system configuration
-├── vite.config.js      - Vite bundler configuration
-└── package.json        - Dependencies and scripts
+## How it works
 
-/docs/plan         - Planning and strategy documents
-├── 00-START-HERE.md
-├── IMPLEMENTATION_PLAN.md
-├── DESIGN_SYSTEM.md
-├── DEPLOYMENT_CHECKLIST.md
-├── CONTENT_STRATEGY.md
-└── ...
+JSON manifests dictate routes, features, pricing, the finder, scheduling and the CRM. Pure, unit-tested
+TypeScript modules in `source/src/engine/` execute them. React only renders. Changing the business
+(a price, a service, a route, a feature flag) means editing JSON; `npm run check:content` validates it
+before anything ships.
 
-/.github/workflows - GitHub Actions for deployment
-└── deploy.yml      - Automated build and deploy workflow
-```
+Read [docs/engine/ENGINE.md](docs/engine/ENGINE.md) first, then:
 
-## 🛠 Development
+- [docs/engine/PRICING.md](docs/engine/PRICING.md): the suggested pricing structure and why.
+- [docs/engine/CRM.md](docs/engine/CRM.md): the CRM model, lead scoring and how to run it for real.
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
+## Quick start
 
-### Installation
+Requires Node 22.12 or newer (CI uses 24).
 
 ```bash
 cd source
-npm install
+npm ci
+npm run dev        # http://localhost:5173
+npm run verify     # content check, contrast, types, lint, tests, build, static emission
 ```
 
-### Development Server
+Tests live in `tests/unit` and run through the Vitest config in `source/`.
 
-```bash
-npm run dev
+## Layout
+
+```
+source/
+  src/content/    JSON content and manifests, Zod schemas, cross-file validation
+  src/engine/     pricing, recommend, scheduling, leads, crm, routing, runtime, static emission
+  src/pages/      one component per page id
+  src/components/ shared UI and feature components
+  scripts/        content check, contrast check, static emission
+tests/unit/       engine and emitter tests
+docs/engine/      engine, pricing and CRM documentation
+docs/plan/        original planning documents
+docs/tasks/       working plan, lessons and review notes
+.github/workflows/deploy.yml   verify, build and publish to GitHub Pages
 ```
 
-Opens at `http://localhost:5173/github.io/`
+## Deployment
 
-### Build for Production
+Pushes to `main` run `npm run verify` and publish `source/dist` to GitHub Pages with the `suko.dev`
+custom domain. The build writes one HTML file per route with its own metadata and structured data, a
+404 fallback, `sitemap.xml`, `robots.txt`, a web manifest and `llms.txt`.
 
-```bash
-npm run build
-```
+## Before using this as a real business site
 
-Output in `source/dist/`
-
-## 📦 Dependencies
-
-### Core
-- **React 18** - UI library
-- **TypeScript** - Type-safe development
-- **React Router v6** - Routing
-- **Vite** - Build tool and dev server
-
-### Styling
-- **Tailwind CSS v4** - Utility-first CSS
-- **PostCSS** - CSS processing
-- **@tailwindcss/postcss** - Tailwind PostCSS plugin
-
-### Animation
-- **Framer Motion** - React animation library
-
-## 🎨 Design System
-
-The design system is defined in `/docs/plan/DESIGN_SYSTEM.md` and implemented in `tailwind.config.js`:
-
-- **Primary Color**: #1E40AF (Brand Blue)
-- **Secondary Color**: #0D9488 (Teal)
-- **Dark Theme**: Default with slate-950 background
-- **Typography**: System font stack with careful hierarchy
-- **Spacing**: 4px unit scale
-- **Transitions**: 200ms for smooth interactions
-
-## 📋 Pages
-
-### Home (`/`)
-- Hero section with value proposition
-- Key statistics (10+ years experience)
-- Core strengths showcase
-- Call-to-action buttons
-
-### Resume (`/resume`)
-- Interactive career timeline
-- Expandable skill categories
-- Professional experience with dates
-- Key technologies and tools
-
-### Services (`/services`)
-- Service tier descriptions
-- Pricing ranges
-- Feature highlights
-- FAQ section
-
-### Portfolio (`/portfolio`)
-- Case studies with metrics
-- Challenge → Solution → Outcome format
-- Client information
-- Technology stack for each project
-
-### Contact (`/contact`)
-- Contact form with validation
-- Direct email/phone links
-- Social media connections
-- Availability status
-
-## 🚀 Deployment
-
-### GitHub Pages Setup
-
-1. **Automatic deployment**: Commits to `main` branch trigger GitHub Actions
-2. **Build**: Node dependencies installed, build runs
-3. **Deploy**: Built files pushed to GitHub Pages
-
-### GitHub Actions Workflow
-
-The `.github/workflows/deploy.yml` workflow:
-- Runs on every push to `main`
-- Installs dependencies with `npm ci`
-- Builds with `npm run build`
-- Deploys to GitHub Pages using `peaceiris/actions-gh-pages@v3`
-- Sets CNAME to `suko.dev` (optional, requires DNS setup)
-
-### Manual Deployment
-
-```bash
-cd source
-npm run build
-# Deploy dist/ folder to GitHub Pages or web host
-```
-
-### GitHub Pages Configuration
-
-1. Go to repository Settings → Pages
-2. Set source to `gh-pages` branch
-3. Choose custom domain if needed (requires CNAME DNS record)
-
-## 🔧 Configuration
-
-### Vite Config
-- Base path set to `/github.io/` for subdirectory deployment
-- Can be adjusted if deploying to root domain
-
-### Tailwind Config
-- Custom theme tokens match brand identity
-- Dark mode enabled by default
-- Responsive breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px)
-
-### React Router
-- Basename set to `/github.io/` for GitHub Pages subdirectory routing
-- Adjust basename based on deployment location
-
-## 📝 Content Management
-
-All content is stored in JSON files for easy updates:
-
-- `data/professional.json` - Profile, contact info, social links
-- `data/experience.json` - Career history and positions
-- `data/skills.json` - Skills organized by category
-- `data/projects.json` - Case studies and project details
-- `data/services.json` - Service offerings and pricing
-
-Edit these files to update website content without modifying components.
-
-## 🎯 Next Steps / Future Enhancements
-
-- [ ] Add Google Analytics 4 tracking
-- [ ] Implement email form submission (Formspree, Netlify Forms, etc.)
-- [ ] Add blog section with Markdown support
-- [ ] SEO optimization (meta tags, sitemap, robots.txt)
-- [ ] Add testimonials/references section
-- [ ] Performance optimization (code splitting, lazy loading)
-- [ ] Accessibility audit (WCAG 2.1)
-- [ ] E2E testing with Cypress or Playwright
-- [ ] Add dark mode media query support
-- [ ] Internationalization (i18n) support
-
-## 📊 Performance
-
-Build output with Vite:
-- HTML: 0.48 kB (gzip: 0.29 kB)
-- CSS: 4.10 kB (gzip: 1.47 kB)
-- JS: 222.47 kB (gzip: 69.28 kB)
-- Total: ~75 kB gzipped
-
-## 🤝 Contributing
-
-This is a personal portfolio site. For suggestions or improvements, please create an issue.
-
-## 📄 License
-
-MIT License - Feel free to use as a template for your own portfolio.
-
-## 📞 Contact
-
-- Email: [from professional.json]
-- LinkedIn: [from professional.json]
-- GitHub: [from professional.json]
-
----
-
-Built with React, TypeScript, Tailwind CSS, and deployed on GitHub Pages.
+This is a proof of concept. Prices, the capacity date, response-time promise and availability are
+placeholders, and the seed CRM data is fictional. [docs/engine/ENGINE.md](docs/engine/ENGINE.md) lists
+each one and describes how to connect real lead delivery.

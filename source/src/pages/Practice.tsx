@@ -1,87 +1,128 @@
+import { Link, useParams } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { Chip } from '../components/Chip';
 import { Configurator } from '../components/Configurator';
 import { Disclosure } from '../components/Disclosure';
 import { Icon } from '../components/Icon';
 import { Panel } from '../components/Panel';
 import { Reveal } from '../components/Reveal';
+import { CtaBand } from '../components/ui/CtaBand';
+import { PageHero, SectionHead } from '../components/ui/PageHero';
+import { IconTile } from '../components/ui/Stat';
 import { content } from '../content';
 import type { PracticeId } from '../content';
+import { features } from '../engine/react/instances';
+import { packagePriceLabel } from '../engine/pricing';
+import NotFound from './NotFound';
 
-/**
- * One page per published practice (e.g. /coaching). The id is passed in by the route rather than
- * read from params, because each practice gets its own static path. Draft practices have no route
- * at all, so an unfinished practice cannot be reached even by typing the URL.
- */
-export default function Practice({ id }: { id: PracticeId }) {
-  const found = content.practice(id);
-  const services = content.servicesFor(id);
+/** The cheapest way in for a practice: its first fixed-price package, if it has one. */
+function entryPackage(practice: PracticeId) {
+  const ids = content.tracksFor(practice).flatMap((t) => content.packagesForTrack(t.id));
+  return ids.find((p) => p.kind === 'fixed') ?? ids[0];
+}
+
+export default function Practice() {
+  const params = useParams();
+  const id = params.practice as PracticeId | undefined;
+  if (!id || !content.isPublished(id)) return <NotFound />;
+
+  const practice = content.practice(id);
+  const tracks = content.tracksFor(id);
   const projects = content.projectsFor(id);
+  const entry = entryPackage(id);
+  const entryPrice = entry ? packagePriceLabel(content.pricing, entry.id) : undefined;
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-rule">
-        <div aria-hidden className="bg-blueprint absolute inset-0 [mask-image:linear-gradient(to_bottom,black_35%,transparent)]" />
-        <div className="container-base relative py-16 md:py-20">
-          <p className="spec-label mb-3">{found.label}</p>
-          <h1>{found.headline}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-muted">{found.summary}</p>
-          <Button to="/contact" size="lg" iconRight="arrow-right" className="mt-8">
-            {found.cta.label}
-          </Button>
-        </div>
+      <PageHero
+        eyebrow={practice.label}
+        title={practice.headline}
+        lede={practice.summary}
+        actions={
+          <>
+            {features.quote ? (
+              <Button to="/quote" size="lg" iconRight="arrow-right">Price a project</Button>
+            ) : (
+              <Button to={practice.cta.to} size="lg" iconRight="arrow-right">{practice.cta.label}</Button>
+            )}
+            <Button to="/services" variant="secondary" size="lg">All services</Button>
+          </>
+        }
+        aside={
+          entry && entryPrice ? (
+            <Panel spotlight aria-label="Where to start">
+              <p className="spec-label">Where to start</p>
+              <h2 className="mt-2 text-xl">{entry.label}</h2>
+              <p className="mt-2 text-sm text-ink-muted">{entry.summary}</p>
+              <p className="mt-4 flex items-baseline gap-1.5">
+                {entryPrice.lead && <span className="text-sm text-ink-muted">{entryPrice.lead}</span>}
+                <span className="font-mono text-3xl font-medium text-accent-ink">{entryPrice.amount}</span>
+                {entryPrice.unit && <span className="text-sm text-ink-muted">{entryPrice.unit}</span>}
+              </p>
+              <Button to={features.quote ? `/quote?pkg=${entry.id}` : '/contact'} size="sm" iconRight="arrow-right" className="mt-5">
+                {features.quote ? 'Configure and price' : 'Talk to us'}
+              </Button>
+            </Panel>
+          ) : undefined
+        }
+      />
+
+      <section aria-labelledby="tracks-heading" className="container-base py-14 md:py-20">
+        <SectionHead
+          id="tracks-heading"
+          eyebrow="Tracks"
+          title="Pick the kind of help you need"
+          lede="Each track is a different way of working with different billing, so the price is clear before you start."
+        />
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {tracks.map((t) => {
+            const count = content.packagesForTrack(t.id).length;
+            return (
+              <li key={t.id}>
+                <Panel interactive spotlight className="flex h-full flex-col">
+                  <div className="flex items-center justify-between gap-3">
+                    <IconTile name={t.icon} />
+                    <Chip variant="muted">{t.billing}</Chip>
+                  </div>
+                  <h3 className="mt-4 text-xl">
+                    <Link to={`/services/${t.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">{t.label}</Link>
+                  </h3>
+                  <p className="mt-1 font-medium text-accent-ink">{t.tagline}</p>
+                  <p className="mt-3 flex-1 text-sm text-ink-muted">{t.summary}</p>
+                  <p className="mt-4 text-sm text-ink-muted">Ideal for: {t.idealFor[0]}</p>
+                  <p className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-ink">
+                    {count} {count === 1 ? 'package' : 'packages'} <Icon name="arrow-right" />
+                  </p>
+                </Panel>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <div className="container-base space-y-20 py-12 md:py-16">
-        {services.length > 0 && (
-          <section aria-labelledby="offer-heading">
-            <h2 id="offer-heading" className="mb-8">What's on offer</h2>
-            <ul className="grid gap-6 md:grid-cols-2">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <Panel interactive className="flex h-full flex-col">
-                    {/* A plain index: "Tier" would imply a price ladder, which only consulting has. */}
-                    <p className="spec-label">{String(service.tier).padStart(2, '0')}</p>
-                    <h3 className="mt-2 text-2xl">{service.name}</h3>
-                    <p className="mt-3 text-sm text-ink-muted">{service.summary}</p>
-                    <p className="mt-4 font-mono text-2xl font-medium text-accent-ink">{service.priceRange}</p>
-                    <ul className="mt-6 flex-1 space-y-3 text-sm">
-                      {service.includes.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <Icon name="check" className="mt-1 shrink-0 text-accent-ink" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Panel>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {projects.length > 0 && (
-          <section aria-labelledby="proof-heading">
-            <Reveal className="mb-8">
-              <p className="spec-label mb-3">Proof</p>
-              <h2 id="proof-heading">Selected {found.label.toLowerCase()} work</h2>
+      {projects.length > 0 && (
+        <section aria-labelledby="work-heading" className="border-y border-rule bg-panel">
+          <div className="container-base py-14 md:py-20">
+            <Reveal>
+              <SectionHead id="work-heading" eyebrow="Selected work" title="What this has looked like in practice" />
+              <Configurator projects={projects} />
             </Reveal>
-            <Configurator projects={projects} />
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {content.faqs.length > 0 && (
-          <section aria-labelledby="faq-heading" className="mx-auto max-w-3xl">
-            <h2 id="faq-heading" className="mb-8">Frequently asked questions</h2>
-            <Panel className="divide-y divide-rule p-0">
-              {content.faqs.map((f, i) => (
-                <Disclosure key={f.q} title={f.q} defaultOpen={i === 0}>
-                  <p className="text-ink-muted">{f.a}</p>
-                </Disclosure>
-              ))}
-            </Panel>
-          </section>
-        )}
-      </div>
+      <section aria-labelledby="faq-heading" className="container-base py-14 md:py-20">
+        <SectionHead id="faq-heading" eyebrow="Questions" title="Before you ask" />
+        <Panel className="divide-y divide-rule p-0">
+          {content.faqs.map((f, i) => (
+            <Disclosure key={f.q} title={f.q} defaultOpen={i === 0}>
+              <p className="text-ink-muted">{f.a}</p>
+            </Disclosure>
+          ))}
+        </Panel>
+      </section>
+
+      <CtaBand />
     </>
   );
 }

@@ -1,6 +1,6 @@
 # UI/UX rebuild—implementation plan
 
-**Status:** UI rebuild, content layer and coaching pivot all complete.
+**Status:** UI rebuild, content layer, coaching pivot and Spec Engine all complete.
 **Branch:** `feat/ui-updates`
 **Date:** 2026-11-15
 
@@ -486,3 +486,124 @@ Information architecture changed to one page per practice: nav is now Home, Cons
 | Stale content | no "San Francisco" and no "TODO" anywhere in rendered output |
 | `/services` | redirects to `/consulting` |
 | Draft gate | verified in both states before publishing |
+
+
+---
+
+# Round 3 — the Spec Engine: a services hub, CPQ and CRM
+
+**Date:** 2026-11-30
+**Prompt:** make the site cutting-edge, interactive, responsive and a hub; build a static engine that dictates behaviour, data and interaction; keep the tokens but expand them; serve as a proof of concept and template for a software/IT services business; suggest a pricing structure and CRM management.
+
+## 17. Intent and thesis
+
+Suko builds CPQ configurators for a living (SPX Flow E-Sales). The strongest proof of that skill is a services site that *is* a CPQ: a visitor can scope, price, and book without a sales call, and the owner manages the result in a pipeline console. Everything is driven by data, so the same code is a template for any software/IT services firm.
+
+What buyers of IT services care about, and the feature that answers each:
+
+| Buyer concern | Answer on the site |
+|---|---|
+| "What will this cost?" | Public pricing, live estimate band, rate card, how price is built (`/pricing`, `/quote`) |
+| "Is this the right kind of help?" | Solution finder in the hero, readiness assessment with a scored radar |
+| "Will it ship on time?" | Phase-by-phase timeline and estimated launch date computed from capacity |
+| "Is it risky?" | Fixed-price milestones, acceptance criteria, discovery credit, security and ownership commitments (`/trust`) |
+| "Have you done it before?" | Case-study configurator with sourced metrics |
+| "What happens after launch?" | Care plans with stated response times |
+| "Justify it to my CFO" | ROI calculator with payback period |
+| "How do I reach you?" | Booking with real availability, ⌘K palette, contact, every flow converts to a lead |
+
+## 18. Architecture: the Spec Engine
+
+Principle: **manifests dictate, the engine executes, components only render.** A new business is a new set of JSON files.
+
+```
+src/content/            data (the "specs"), validated by Zod at build time only
+  engine.json           features, routes, nav, capacity, scheduling, lead transports, skins
+  pricing.json          rate card, packages, drivers, add-ons, multipliers, terms
+  services.json         tracks and service copy (links to pricing packages)
+  finder.json  assessment.json  process.json  radar.json  insights.json  trust.json
+  crm.json              stages, sources, scoring rules, demo seed
+src/engine/             behaviour, framework-free where possible, unit-tested
+  runtime/              store (persisted, cross-tab), events, flags, actions, search, skins
+  pricing/              price(), quote codec, timeline
+  recommend/            solution finder + readiness scoring
+  scheduling/           slot generation, .ics
+  leads/                token codec, scoring, transports (local, mailto, webhook, GitHub issue)
+  crm/                  model, mutations with undo, selectors (KPIs, funnel, forecast), seed, import/export
+  routes.ts             manifest route table -> lazy page registry
+scripts/emit-static.mjs sitemap, robots, per-route HTML shells with meta + JSON-LD, manifest, llms.txt
+```
+
+Key decisions:
+
+1. **Local-first, honest about it.** A static site has no server, so the CRM lives in the browser (`localStorage`, versioned, cross-tab synced, JSON/CSV export and import). In the demo the public forms and the console share an origin, so a submitted lead appears in the console immediately. In production a lead travels by a configured transport (mailto, webhook, GitHub issue with a pasted token) into the owner's console. The UI says which mode it is in; nothing pretends to be a server.
+2. **Pure core.** Pricing, recommendation, scoring, scheduling and CRM selectors are pure functions with unit tests in `tests/unit`. UI is a thin layer.
+3. **Route-level code splitting.** The console, quote builder and tools are lazy chunks, so the first-load budget holds.
+4. **Zod stays out of the browser** (as in round 2): schemas run in `check:content`.
+5. **Skins.** Theme presets are CSS variable sets (`[data-skin]`), each verified by `check:contrast`, so re-branding the template is a config change.
+6. **Accessibility is not optional:** native `<dialog>` for palette and drawers, keyboard alternatives to drag-and-drop, reduced-motion respected by every new effect.
+
+## 19. Suggested pricing structure
+
+Five tracks, three billing models, one price engine. Figures are **proposed** (see `docs/engine/PRICING.md`) and need the owner's sign-off before publishing; `pricing.json` carries `status: "proposed"`.
+
+| Track | Packages | Billing | Anchor |
+|---|---|---|---|
+| Advise | Discovery sprint, Architecture review | Fixed | from $5,000 |
+| Build | Launchpad, Automation and integration, Custom platform | Scoped (base + drivers x clarity x urgency) | from $15,000 |
+| Run | Care plans (Essential, Growth, Scale) | Monthly, term discounts | from $1,200/mo |
+| Embed | Fractional lead, Embedded senior | Monthly | from $12,500/mo |
+| Enable | Workshop, Adoption sprint, Enablement retainer | Fixed, monthly | from $2,400 |
+
+## 20. Work breakdown
+
+### Phase A: Foundation (sequential, mine)
+- [x] A1 Dependencies (vitest, playwright) and test harness in `tests/`
+- [x] A2 Content schemas split into `content/schemas/*` and new JSON files
+- [x] A3 Engine runtime: store, events, flags, actions, search, skins
+- [x] A4 Pricing engine, quote codec, timeline (+ tests)
+- [x] A5 Recommend, readiness, scheduling, leads (+ tests)
+- [x] A6 CRM model, mutations/undo, selectors, seed, io (+ tests)
+- [x] A7 Design tokens expansion and shared primitives
+- [x] A8 Shell: manifest routes, nav, palette, footer, mobile bar, page stubs
+
+### Phase B: Experiences (parallel where files are disjoint)
+- [x] B1 Home hub with live solution finder
+- [x] B2 Services hub and track pages, practice pages on the new catalog
+- [x] B3 Pricing page and quote builder (CPQ)
+- [x] B4 Toolkit: ROI calculator, readiness assessment, tech radar
+- [x] B5 Insights list and article, booking, trust, contact on the lead pipeline
+- [x] B6 CRM console: dashboard, pipeline, inbox, accounts, deal drawer, tasks, analytics, settings
+
+### Phase C: Static output, docs, verification
+- [x] C1 `emit-static.mjs`: sitemap, robots, route shells, JSON-LD, manifest, llms.txt
+- [x] C2 Docs: ENGINE.md, PRICING.md, CRM.md, README, PROMPT_HISTORY
+- [x] C3 `npm run verify` incl. unit tests; contrast for every skin
+- [x] C4 Playwright matrix (375/768/1024/1440, light/dark), keyboard pass, reduced motion, console clean, bundle budgets
+- [x] C5 Review section with evidence
+
+## 21. Spec Engine review (2026-12-02)
+
+**Outcome:** Round 3 is complete. Schema modules now live under `source/src/content/schemas/`; the
+local-first CRM and its production boundary are documented in `docs/engine/CRM.md`. The 375px
+responsive check exposed a mobile navigation overflow: the CTA's `hidden` utility was overridden by
+the `Button` component's base `inline-flex`. Wrapping it in a responsive block fixed the overflow
+without changing the desktop CTA.
+
+**Bundle budget decision:** the prior UI-only target was 120 kB gzip JS. For the expanded Spec Engine,
+the approved C4 cap is **200 kB gzip JS for the initial page, with CSS at 15 kB**. This measures all
+JavaScript assets requested on the home route before first contentful paint, not only the Vite entry
+chunk.
+
+| Check | Result |
+|---|---|
+| `cd source && npm run verify` | Pass: content validation, contrast, typecheck, lint, unit tests, production build and static emission |
+| Unit tests | 31 files, 553 tests passed |
+| Contrast | All light/dark and four-skin token pairs passed |
+| Lint | Exit 0; seven non-fatal oxlint warnings remain (three fast-refresh export warnings and four set-state-in-effect warnings) |
+| Static output | 27 HTML shells and 4 support files |
+| Browser matrix | Chromium 156: 26 routes × 4 widths (375/768/1024/1440) × 2 themes = 208 checks; no failed routes, theme mismatches, horizontal overflow, console errors or page errors |
+| Keyboard | Skip link receives visible focus and moves focus to main; mobile menu opens, Escape closes and returns focus; command palette opens and Escape closes |
+| Reduced motion | Emulated: scroll behavior is `auto`; transition and animation durations are `0.01ms` |
+| Bundle budget | Initial route JS 190,597 bytes gzip; CSS 13,579 bytes gzip—within the approved 200 kB / 15 kB caps |
+| Whitespace | `git diff --check` clean |

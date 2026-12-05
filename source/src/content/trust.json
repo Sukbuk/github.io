@@ -1,0 +1,66 @@
+{
+  "commitments": [
+    {
+      "id": "fixed-scope",
+      "icon": "badge-check",
+      "title": "Written scope and acceptance criteria",
+      "body": "Before work starts, you receive a document that says what is being built and how we both will know it is done.",
+      "points": [
+        "Milestones are accepted against the written criteria",
+        "Changes are written up and priced before work begins",
+        "Payment follows acceptance, not the calendar"
+      ]
+    },
+    {
+      "id": "ownership",
+      "icon": "handshake",
+      "title": "You own what is built",
+      "body": "Source code, documentation and intellectual property transfer to you when the invoice is paid.",
+      "points": [
+        "Work lives in your repository and your cloud accounts from day one",
+        "No proprietary runtime or hidden dependency on us",
+        "Third-party licences are listed in the handover"
+      ]
+    },
+    {
+      "id": "security",
+      "icon": "lock",
+      "title": "Security as a default",
+      "body": "Least-privilege access, secrets kept out of code, and dependencies patched on a schedule.",
+      "points": [
+        "Credentials are held in your secret manager, never in a repository",
+        "Dependency updates are reviewed monthly on care plans",
+        "Security review and threat modelling available as an add-on"
+      ]
+    },
+    {
+      "id": "warranty",
+      "icon": "life-buoy",
+      "title": "Four weeks of post-launch support",
+      "body": "If something we built does not work as specified after launch, we fix it at no charge for four weeks.",
+      "points": [
+        "Extend the window by eight weeks as an add-on",
+        "Care plans pick up where the warranty ends",
+        "Critical defects are prioritised ahead of new work"
+      ]
+    },
+    {
+      "id": "communication",
+      "icon": "message",
+      "title": "Plain, regular communication",
+      "body": "A short written status each week, a demo each release cycle, and one person who answers when you write.",
+      "points": [
+        "One named contact for the whole engagement",
+        "Risks are raised early and in writing",
+        "No jargon without an explanation"
+      ]
+    }
+  ],
+  "ownership": [
+    { "label": "Source code", "value": "Yours on payment" },
+    { "label": "Documentation", "value": "Yours on payment" },
+    { "label": "Hosting accounts", "value": "Created in your name" },
+    { "label": "Confidentiality", "value": "Mutual NDA available before any scoping call" }
+  ],
+  "disclosure": "This page lists commitments, not certifications. No third-party audit, SOC 2 report or industry certification is claimed. If your procurement process requires one, we will say so plainly and discuss options."
+}

@@ -2,6 +2,11 @@
   "name": "Suko Sulaimon",
   "title": "Sr. Applications Systems Engineer",
   "tagline": "Technologist. Developer. AECO tech specialist.",
+  "hero": {
+    "eyebrow": "Software and adoption consulting for AECO teams",
+    "headline": "Know what it costs, when it ships, and who builds it, before the first call.",
+    "lede": "Fixed-scope projects, monthly care plans and adoption coaching on Autodesk Platform Services, Revit and Forma. Answer four questions to find your fit, price a project in minutes, or book time directly."
+  },
   "email": "SukoSulaimon@gmail.com",
   "phone": "+1 (401) 919-0063",
   "location": "Greater Boston, MA",
