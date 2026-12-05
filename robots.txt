@@ -1,5 +1,5 @@
 User-agent: *
-Allow: /
-Disallow: /crm
+Allow: /github.io/
+Disallow: /github.io/crm
 
-Sitemap: https://suko.dev/sitemap.xml
+Sitemap: https://sukbuk.github.io/github.io/sitemap.xml
