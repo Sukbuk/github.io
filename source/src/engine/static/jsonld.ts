@@ -8,7 +8,12 @@ type Node = Record<string, unknown>;
 
 const SCHEMA = 'https://schema.org';
 
-const absolute = (c: Content, path: string): string => new URL(path, c.site.seo.url).toString();
+const absolute = (c: Content, path: string): string => {
+  const siteUrl = new URL(c.site.seo.url);
+  const basePath = siteUrl.pathname.replace(/\/+$/, '');
+  const routePath = path === '/' ? '/' : `/${path.replace(/^\/+/, '')}`;
+  return new URL(`${basePath}${routePath}`, siteUrl.origin).toString();
+};
 const businessId = (c: Content): string => `${absolute(c, '/')}#business`;
 
 function business(c: Content): Node {
@@ -67,7 +72,8 @@ function service(c: Content, name: string, description: string, url: string, pac
 
 /** Home, then every ancestor path that is itself a page, then this page. */
 function breadcrumbs(c: Content, meta: PageMeta): Node | null {
-  const pathname = new URL(meta.canonical).pathname.replace(/\/$/, '');
+  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const pathname = new URL(meta.canonical).pathname.slice(basePath.length).replace(/\/$/, '');
   if (!pathname) return null;
   const segments = pathname.split('/').filter(Boolean);
   const crumbs: { name: string; url: string }[] = [{ name: 'Home', url: absolute(c, '/') }];

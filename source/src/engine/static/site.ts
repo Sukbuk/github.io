@@ -20,17 +20,19 @@ const xml = escapeHtml;
 
 function noscriptFor(c: Content, meta: PageMeta): string {
   const features = c.engine.features;
+  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
+  const sitePath = (path: string) => `${basePath}${path}`;
   const heading = meta.route?.page === 'home' ? c.site.hero.headline : meta.name;
   const links = c.engine.nav.primary
     .filter((l) => !l.feature || features[l.feature])
-    .map((l) => `<li><a href="${escapeHtml(l.to)}">${escapeHtml(l.label)}</a></li>`)
+    .map((l) => `<li><a href="${escapeHtml(sitePath(l.to))}">${escapeHtml(l.label)}</a></li>`)
     .join('');
   return [
     '<main style="max-width:44rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.5">',
     `<p>${escapeHtml(c.site.name)}</p>`,
     `<h1>${escapeHtml(heading)}</h1>`,
     `<p>${escapeHtml(meta.description)}</p>`,
-    `<nav aria-label="Primary"><ul>${links}<li><a href="/contact">Contact</a></li></ul></nav>`,
+    `<nav aria-label="Primary"><ul>${links}<li><a href="${sitePath('/contact')}">Contact</a></li></ul></nav>`,
     `<p>The quote builder, booking and tools need JavaScript. You can also email <a href="mailto:${escapeHtml(c.site.email)}">${escapeHtml(c.site.email)}</a>.</p>`,
     '</main>',
   ].join('');
@@ -55,24 +57,32 @@ export function sitemapXml(c: Content = content): string {
 }
 
 export function robotsTxt(c: Content = content): string {
+  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
   const hidden = c.engine.routes
     .filter((r) => r.noindex)
-    .map((r) => r.path.replace(/\/\*$/, '') || '/');
-  const lines = ['User-agent: *', 'Allow: /', ...hidden.map((p) => `Disallow: ${p}`), '', `Sitemap: ${new URL('/sitemap.xml', c.site.seo.url).toString()}`];
+    .map((r) => `${basePath}${r.path.replace(/\/\*$/, '') || '/'}`);
+  const lines = [
+    'User-agent: *',
+    `Allow: ${basePath || '/'}/`,
+    ...hidden.map((p) => `Disallow: ${p}`),
+    '',
+    `Sitemap: ${new URL(`${basePath}/sitemap.xml`, new URL(c.site.seo.url).origin).toString()}`,
+  ];
   return `${lines.join('\n')}\n`;
 }
 
 export function webManifest(c: Content = content): string {
+  const basePath = new URL(c.site.seo.url).pathname.replace(/\/+$/, '');
   return `${JSON.stringify(
     {
       name: c.site.name,
       short_name: c.site.name.split(' ')[0],
       description: c.site.seo.description,
-      start_url: '/',
+      start_url: `${basePath}/`,
       display: 'minimal-ui',
       theme_color: MANIFEST_COLORS.theme,
       background_color: MANIFEST_COLORS.background,
-      icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+      icons: [{ src: `${basePath}/favicon.svg`, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
     },
     null,
     2,

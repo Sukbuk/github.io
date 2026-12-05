@@ -132,7 +132,7 @@ function App() {
     // reducedMotion="user": framer-motion drops transform/layout animation when the OS asks for less motion.
     <LazyMotion features={() => import('./lib/motionFeatures').then((mod) => mod.default)} strict>
       <MotionConfig reducedMotion="user">
-        <Router>
+        <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
           <a
             href="#main"
             className="fixed left-4 top-4 z-50 -translate-y-20 rounded-sm bg-accent px-4 py-2.5 font-semibold text-on-accent no-underline focus:translate-y-0 print:hidden"

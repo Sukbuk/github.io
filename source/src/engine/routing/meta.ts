@@ -24,7 +24,10 @@ export function pageMeta(url: string, features: Parameters<typeof enabledRoutes>
   const found = resolveUrl(url, routes, collections);
   const pathname = url.split(/[?#]/)[0] || '/';
   // Trailing slash: GitHub Pages serves each route as <route>/index.html and redirects the bare path to it.
-  const canonical = new URL(pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`, site.seo.url).toString();
+  const siteUrl = new URL(site.seo.url);
+  const basePath = siteUrl.pathname.replace(/\/+$/, '');
+  const canonicalPath = `${basePath}${pathname === '/' ? '/' : `${pathname.replace(/\/+$/, '')}/`}`;
+  const canonical = new URL(canonicalPath, siteUrl.origin).toString();
 
   if (!found) {
     return { title: `Page not found | ${site.name}`, name: 'Page not found', description: site.seo.description, canonical, noindex: true, route: null, params: {} };

@@ -21,7 +21,7 @@ function spaFallback() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), spaFallback()],
-  base: '/',
+  base: '/github.io/',
   test: {
     // Tests live at the repository root (./tests), outside the app folder.
     include: ['../tests/unit/**/*.test.ts'],

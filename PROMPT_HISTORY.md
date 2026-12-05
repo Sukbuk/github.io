@@ -137,3 +137,15 @@ docs/plan/
 > complete open tasks
 
 **Result**: Finished the remaining Spec Engine work, documented the local-first CRM, fixed a mobile navigation overflow found in the responsive browser matrix, and recorded verification in `docs/tasks/todo.md`.
+
+---
+
+## GitHub Pages project-site 404
+
+**Date**: 2026-12-05
+
+**Prompt**:
+
+> [Pasted Image showing a GitHub Pages 404 at `sukbuk.github.io/github.io/`]
+
+**Result**: Configured Vite, React Router and generated site metadata/assets for the repository's project URL, and removed the remaining `source/public/CNAME` custom-domain file.

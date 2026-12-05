@@ -66,8 +66,9 @@ describe('buildStaticSite', () => {
   it('marks the CRM noindex and hides it from crawlers', () => {
     expect(byPath('crm/index.html')).toContain('name="robots" content="noindex, nofollow"');
     expect(byPath('index.html')).not.toContain('noindex');
-    expect(sitemapXml()).not.toContain('/crm');
-    expect(robotsTxt()).toContain('Disallow: /crm');
+    expect(sitemapXml()).not.toContain('/github.io/crm');
+    expect(robotsTxt()).toContain('Allow: /github.io/');
+    expect(robotsTxt()).toContain('Disallow: /github.io/crm');
     expect(robotsTxt()).toContain(`Sitemap: ${content.site.seo.url}/sitemap.xml`);
   });
 
@@ -83,6 +84,13 @@ describe('buildStaticSite', () => {
   it('serves the not-found shell as the 404 page', () => {
     expect(byPath('404.html')).toContain('<title>Page not found');
     expect(byPath('404.html')).toContain('noindex');
+  });
+
+  it('keeps canonical URLs and the web manifest under the project-site path', () => {
+    expect(pageMeta('/services').canonical).toBe(`${content.site.seo.url}/services/`);
+    expect(byPath('manifest.webmanifest')).toContain('"start_url": "/github.io/"');
+    expect(byPath('manifest.webmanifest')).toContain('"src": "/github.io/favicon.svg"');
+    expect(byPath('index.html')).toContain('href="/github.io/contact"');
   });
 });
 
